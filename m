@@ -2,46 +2,46 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938E9606A31D
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A85606A321
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:05:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=bwpDYccN
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=lompQtj6
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id EF89E50361
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:04:47 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 2ED8F5035E
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:05:17 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=bwpDYccN;
+	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=lompQtj6;
 	dkim-atps=neutral
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 0022E44F5E
-	for <op-tee@lists.trustedfirmware.org>; Thu,  3 Dec 2026 19:20:37 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id D930B44F5E
+	for <op-tee@lists.trustedfirmware.org>; Thu,  3 Dec 2026 19:20:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=+X7e58GjEzFZFi0SXdPjfyBg89tTdbKIsAwTACFfP8s=; t=1796325637; x=1797189637;
-	b=bwpDYccNoLHN3xrzj8gOqlEukUP8eZDSfFQcckvptkTOXJu9snEU0Anq4eNh2miYrdvXGqzlgeP
-	fXlZbOQayPpU1G9M/2SiTc9WnWlEF7q0LTwp4XypynZT/VzwUVlkuBA38VG/PYvJ+xbhKdP8oLOKt
-	kiBNY6obFzmcT4Qsfirb5N6iLCoYtV61S3w5ZXtsat5HD9DL7PxU+LBqHyGf4EkXc1e/jhKDi/Rc0
-	UmTMgezhSsrlgA4JgzCoiiqrZ992F6hjWRHiFrg5JXZSWg5EzYU/QZ6VoUQDQcqJzUglv5Hk5ziF8
-	Nl+f92TglvI61UB3406RS+PLoUYWR+v0dHeA==;
+	bh=yrTXbSQYrF99+apKcZPb3VTsojJnNVmMqJO2YMlZu1s=; t=1796325654; x=1797189654;
+	b=lompQtj6cyKwt/K7+DJMFmvh9BD6tYHBttGA5O2SSAxSCQ+s+sZ5t4a4wV/bjLRgMwj0Lt9ko2z
+	m6UYfOJ1tXyYoehbHEB1De1TYiiR79QfC8mswzVPylDFZe8DQqaEh9goTG5gAtMmCo0XZWAckn9KC
+	TM1aiW4skKoM5+kYRFal7elqW2lDq9BFIA4MP5cp7KzV+5CvwVzw2+RBLv6NA7FI+Tnyox1OFsMCJ
+	Y3M0uM2vmmCIQ2+cxpvLZ9KMCpXJsVh3L5E0L0DSm/HTlCGmeDI6F+1t4QE286FFJ2gRHdDp0cMHV
+	eoVVNRJpPC/H0wSwf+5jcXrW4EvN1VdodUnA==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCLt-0028Iw-Dp;
-	Thu, 03 Dec 2026 14:20:21 -0500
+	id 1xZCMB-0028Iw-Ii;
+	Thu, 03 Dec 2026 14:20:39 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:43 +0530
-Subject: [PATCH 11/14] optee, cpu/hotplug: Update name to match the CPU
- hotplug state
+Date: Fri, 04 Dec 2026 00:46:44 +0530
+Subject: [PATCH 12/14] debugobjects, cpu/hotplug: Update name & callback to
+ match the hotplug state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fix-cpuhp-state-names-v1-11-32e62361ce1d@csail.mit.edu>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-12-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
@@ -92,8 +92,8 @@ To: Jassi Brar <jassisinghbrar@gmail.com>,
  Sven Schnelle <svens@linux.ibm.com>
 X-Mailer: b4 0.13.0
 X-Rspamd-Action: no action
-X-Spamd-Result: default: False [-2.30 / 15.00];
-	BAYES_HAM(-3.00)[99.99%];
+X-Spamd-Result: default: False [-1.99 / 15.00];
+	BAYES_HAM(-2.69)[98.66%];
 	SUSPICIOUS_RECIPS(1.50)[];
 	DMARC_POLICY_ALLOW(-0.50)[mit.edu,none];
 	ONCE_RECEIVED(0.20)[];
@@ -118,19 +118,19 @@ X-Spamd-Result: default: False [-2.30 / 15.00];
 	RCPT_COUNT_GT_50(0.00)[82];
 	DKIM_TRACE(0.00)[outgoing.csail.mit.edu:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 0022E44F5E
-X-Spamd-Bar: --
+X-Rspamd-Queue-Id: D930B44F5E
+X-Spamd-Bar: -
 X-MailFrom: srivatsa@csail.mit.edu
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
-Message-ID-Hash: CTPAWULFNKN5HYJ5UHXMEK2JC7SATQL3
-X-Message-ID-Hash: CTPAWULFNKN5HYJ5UHXMEK2JC7SATQL3
+Message-ID-Hash: Q7SOO4GHQ4EOMXGCFLNPISN4KQ2IIS3G
+X-Message-ID-Hash: Q7SOO4GHQ4EOMXGCFLNPISN4KQ2IIS3G
 X-Mailman-Approved-At: Mon, 07 Dec 2026 08:04:09 +0000
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/CTPAWULFNKN5HYJ5UHXMEK2JC7SATQL3/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/Q7SOO4GHQ4EOMXGCFLNPISN4KQ2IIS3G/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -143,37 +143,50 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The per-CPU notification IRQ callbacks are registered at
-CPUHP_AP_ONLINE_DYN, but their state name is
-"optee/pcpu-notif:starting". This is misleading because the 'starting'
-suffix denotes the earlier, interrupts-disabled STARTING section, and
-not the ONLINE section.
+The debugobjects teardown callback is registered at CPUHP_DEBUG_OBJ_DEAD,
+but its state name is "object:offline". This is misleading because the
+'offline' suffix denotes a teardown-only state in the ONLINE section,
+and not the PREPARE section where this callback actually runs.
 
-Rename it to "optee/pcpu-notif:online", following the naming convention
-documented in Documentation/core-api/cpu_hotplug.rst.
+Rename it to "object:dead", following the naming convention documented
+in Documentation/core-api/cpu_hotplug.rst.
+
+Also, rename the registered CPU hotplug teardown callback to match the
+state that it is associated with.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Fixes: b3b4ced12c1b ("optee: add per cpu asynchronous notification")
+Fixes: 88451f2cd3ce ("debugobjects: Free per CPU pool after CPU unplug")
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/tee/optee/smc_abi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/debugobjects.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
-index 51624443359b..152f51b526e6 100644
---- a/drivers/tee/optee/smc_abi.c
-+++ b/drivers/tee/optee/smc_abi.c
-@@ -1153,7 +1153,7 @@ static int init_pcpu_irq(struct optee *optee, u_int irq)
- 	optee->smc.notif_irq = irq;
+diff --git a/lib/debugobjects.c b/lib/debugobjects.c
+index 877f7675ba26..723fe9e42b31 100644
+--- a/lib/debugobjects.c
++++ b/lib/debugobjects.c
+@@ -569,7 +569,7 @@ static void put_objects(struct hlist_head *list)
+ }
  
- 	pcpu_irq_num = irq;
--	rc = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "optee/pcpu-notif:starting",
-+	rc = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "optee/pcpu-notif:online",
- 			       optee_cpuhp_enable_pcpu_irq,
- 			       optee_cpuhp_disable_pcpu_irq);
- 	if (!rc)
+ #ifdef CONFIG_HOTPLUG_CPU
+-static int object_cpu_offline(unsigned int cpu)
++static int object_cpu_dead(unsigned int cpu)
+ {
+ 	/* Remote access is safe as the CPU is dead already */
+ 	struct obj_pool *pcp = per_cpu_ptr(&pool_pcpu, cpu);
+@@ -1578,8 +1578,8 @@ void __init debug_objects_mem_init(void)
+ 	static_branch_enable(&obj_cache_enabled);
+ 
+ #ifdef CONFIG_HOTPLUG_CPU
+-	cpuhp_setup_state_nocalls(CPUHP_DEBUG_OBJ_DEAD, "object:offline", NULL,
+-				  object_cpu_offline);
++	cpuhp_setup_state_nocalls(CPUHP_DEBUG_OBJ_DEAD, "object:dead", NULL,
++				  object_cpu_dead);
+ #endif
+ 	return;
+ }
 
 -- 
 2.43.0
