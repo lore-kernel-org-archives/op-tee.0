@@ -2,46 +2,46 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79EE606A321
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:12:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90921606A326
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=OzS5By6D
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=Kgh1JnQy
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 07EA550373
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:12:32 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id E952F50392
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:13:00 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=OzS5By6D;
+	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=Kgh1JnQy;
 	dkim-atps=neutral
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id C5C2C44F32
-	for <op-tee@lists.trustedfirmware.org>; Thu,  3 Dec 2026 19:18:43 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 6FC0A44F32
+	for <op-tee@lists.trustedfirmware.org>; Thu,  3 Dec 2026 19:19:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=51XuldGQcgIfhWXFfr3bULo7/x62KTnKwWfnrp4s+wo=; t=1796325523; x=1797189523;
-	b=OzS5By6DGYOI7ifXOxcCjOfgmMRAWuJicoLaBWq6RUD/R63AfE8gMyUjC4bppfVW81/6qP/Nr26
-	rsCP/AA5J9+9ppdrsB+YzQfAn3wHmAClmaT9BaJOccpbz0tatvc6SckOCQYSwzNEIibZaIae9vbAZ
-	1IkKdzQrSvn8Cy5oA23lnQCnztovg6KlRiQsgErTuj7hhNVk9vWxGTBUP36bgMTv/bI4VGlSVo8oN
-	SKvb7Y2iopT9GLQc1Z7OJ3zIZN6rbISZu8LMsBvl+gTadtCjVqEdwTDNoD8GcwG31jeoegIRozA4t
-	wocSHPioiFx1jQRnmp1T5mIGTFhKQS9gxLuA==;
+	bh=xyaSRZBJh16krzh90IwJXYHfnDPGzt5gtk7qo59Nxog=; t=1796325540; x=1797189540;
+	b=Kgh1JnQyu5opoSEJify2zGB0Q6dHPvMJBJE4iilC+kXzUbI4PIaGhfcMoCO6GtJMpSvJoQWesQf
+	c9rJvWqeiVR1zZP7/NC0Ki3eLRseDmVuY0Lk3Ss1vWgJtpW+HPCVg2nK7lVRc02F4c1b/470a35Md
+	OPTCy1fzSZd7OOwiu+CIg/dJZrpFvMaSsCYQMUpNGNvTia7vbr2xas/9UCph76h6fdKyc1u83i08q
+	8MusbG2gdSeDy9t1tkVnMvGEAQo8Mh2ZkqJnoDI+GcEEg4cFl5EeBxl69gDzp1W0XGeSi9fmRfkeh
+	dDmQcs5Iw/SeHyNwXYpWlmcuaJLPr4sH+MYA==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCK8-0028Iw-DR;
-	Thu, 03 Dec 2026 14:18:32 -0500
+	id 1xZCKQ-0028Iw-Ik;
+	Thu, 03 Dec 2026 14:18:50 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:37 +0530
-Subject: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
- match their hotplug states
+Date: Fri, 04 Dec 2026 00:46:38 +0530
+Subject: [PATCH 06/14] firmware/arm_ffa, cpu/hotplug: Update name to match
+ the hotplug state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-6-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
@@ -118,19 +118,19 @@ X-Spamd-Result: default: False [-2.30 / 15.00];
 	RCPT_COUNT_GT_50(0.00)[82];
 	DKIM_TRACE(0.00)[outgoing.csail.mit.edu:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: C5C2C44F32
+X-Rspamd-Queue-Id: 6FC0A44F32
 X-Spamd-Bar: --
 X-MailFrom: srivatsa@csail.mit.edu
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
-Message-ID-Hash: VBGAZQ7FVKQAN32ABPHYBTL5TLRAFELI
-X-Message-ID-Hash: VBGAZQ7FVKQAN32ABPHYBTL5TLRAFELI
+Message-ID-Hash: INPIOD65VMOGB4BECZCULGLI3QJCQHJU
+X-Message-ID-Hash: INPIOD65VMOGB4BECZCULGLI3QJCQHJU
 X-Mailman-Approved-At: Mon, 07 Dec 2026 08:04:21 +0000
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/VBGAZQ7FVKQAN32ABPHYBTL5TLRAFELI/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/INPIOD65VMOGB4BECZCULGLI3QJCQHJU/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -143,98 +143,36 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
-CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
-This state belongs to the STARTING section, whose callbacks run with
-interrupts disabled, not to the ONLINE section.
+The per-CPU interrupt callbacks are registered at CPUHP_AP_ONLINE_DYN,
+but the state is named "ffa/pcpu-irq:starting". This is misleading
+because the 'starting' suffix denotes the earlier, interrupts-disabled
+STARTING section, and not the ONLINE section.
 
-Change both suffixes to ':starting', following the naming convention
+Rename it to "ffa/pcpu-irq:online", following the naming convention
 documented in Documentation/core-api/cpu_hotplug.rst.
-
-Also, rename the registered CPU hotplug startup and teardown callbacks
-to match the states that they are associated with.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarchical model")
-Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
+Fixes: 897e9e60c016 ("firmware: arm_ffa: Initial support for scheduler receiver interrupt")
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
- drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ drivers/firmware/arm_ffa/driver.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
-index 3c48876aef85..fbb349a53591 100644
---- a/drivers/cpuidle/cpuidle-psci.c
-+++ b/drivers/cpuidle/cpuidle-psci.c
-@@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct cpuidle_device *dev,
- 	return __psci_enter_domain_idle_state(dev, drv, idx, true);
- }
+diff --git a/drivers/firmware/arm_ffa/driver.c b/drivers/firmware/arm_ffa/driver.c
+index ae8cc3a2ba2e..47429830afa3 100644
+--- a/drivers/firmware/arm_ffa/driver.c
++++ b/drivers/firmware/arm_ffa/driver.c
+@@ -2048,7 +2048,7 @@ static int ffa_init_pcpu_irq(void)
+ 	if (!drv_info->notif_pcpu_wq)
+ 		return -EINVAL;
  
--static int psci_idle_cpuhp_up(unsigned int cpu)
-+static int psci_idle_cpu_starting(unsigned int cpu)
- {
- 	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
+-	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:starting",
++	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:online",
+ 				ffa_cpuhp_pcpu_irq_enable,
+ 				ffa_cpuhp_pcpu_irq_disable);
  
-@@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
- 	return 0;
- }
- 
--static int psci_idle_cpuhp_down(unsigned int cpu)
-+static int psci_idle_cpu_dying(unsigned int cpu)
- {
- 	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
- 
-@@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
- 	int err;
- 
- 	err = cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
--					"cpuidle/psci:online",
--					psci_idle_cpuhp_up,
--					psci_idle_cpuhp_down);
-+					"cpuidle/psci:starting",
-+					psci_idle_cpu_starting,
-+					psci_idle_cpu_dying);
- 	if (err)
- 		pr_warn("Failed %d while setup cpuhp state\n", err);
- }
-diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidle-riscv-sbi.c
-index eacffd4c02fe..94e9c54ebdd6 100644
---- a/drivers/cpuidle/cpuidle-riscv-sbi.c
-+++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
-@@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct cpuidle_device *dev,
- 	return __sbi_enter_domain_idle_state(dev, drv, idx, true);
- }
- 
--static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
-+static int sbi_cpuidle_cpu_starting(unsigned int cpu)
- {
- 	struct device *pd_dev = __this_cpu_read(sbi_cpuidle_data.dev);
- 
-@@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
- 	return 0;
- }
- 
--static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
-+static int sbi_cpuidle_cpu_dying(unsigned int cpu)
- {
- 	struct device *pd_dev = __this_cpu_read(sbi_cpuidle_data.dev);
- 
-@@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
- 		return;
- 
- 	err = cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
--					"cpuidle/sbi:online",
--					sbi_cpuidle_cpuhp_up,
--					sbi_cpuidle_cpuhp_down);
-+					"cpuidle/sbi:starting",
-+					sbi_cpuidle_cpu_starting,
-+					sbi_cpuidle_cpu_dying);
- 	if (err)
- 		pr_warn("Failed %d while setup cpuhp state\n", err);
- }
 
 -- 
 2.43.0
