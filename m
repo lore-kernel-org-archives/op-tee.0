@@ -2,46 +2,46 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1777B606A321
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DF7606A31D
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=yTojv7fS
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=ffV0hus9
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 6488450398
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:13:30 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 0486E50391
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:14:02 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=yTojv7fS;
+	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=ffV0hus9;
 	dkim-atps=neutral
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 0090644F32
-	for <op-tee@lists.trustedfirmware.org>; Thu,  3 Dec 2026 19:19:23 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id D24DD44F32
+	for <op-tee@lists.trustedfirmware.org>; Thu,  3 Dec 2026 19:19:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=uytXcLn+/j5r1vuVSpxg0HYGQ2oRSq6pLH26vgwfcN4=; t=1796325563; x=1797189563;
-	b=yTojv7fShpfBk3Ep4pLL5EaaPmY/LQ6DzGWooU+RMlAVmBT2uTtO5pqqbpwOkfV8JDb4djlJB4a
-	/I9miVerZlA3ddt6BXPAcWTnpDvGWsgRBPl5KYhlhfb1VY/g9VJFJJiJ8oJlpyNIrVNSGNN+i3iqR
-	t7Qjya1baO5JwfuILJZmr+srDSYfS5lMOVSTs/3+jGCumXkqB81xNFvd0LpmOUQvY8S616UkgFW51
-	/uGrFsfVoWNmXQtdxqcLZeRcgTA2PUoFX+ttIRWadxSnGMB/IaH4GCG6D0b6fhWvWe0j3fiqFNKQ1
-	hzCqN9AJ4WErtvSpeNh0f5m2ipOcvk+kmcsA==;
+	bh=+1BaYi3pBy+bU4syX7UW0KCuBK1S1qaIE0BC0JDfSBQ=; t=1796325578; x=1797189578;
+	b=ffV0hus9CX1mzUjdJo0p2hP1npa/PmY/M1XBswaw9zyNMdiPOPzIqYfvCbx6EZHt7GC1UrTHAaA
+	PrfnhdZCaU6zOl5bKnmJV4rwENlRCpQdUwNfcSx0jEfAIcLgj3fYBy2z/YZa/h6bAd3Ep/L/iUrje
+	FlJu/pgPBEB4KtRNfHR2tf7/YG8plT9/X/gzKebfulOyQJ4UASLBFSP77TAaUtcynqXd/QURenOVl
+	sfxoZ6lwQKJraOEy4b4cM4tjRQa96vSMYLV0LeqTIxVWGc8Bq3mvDsBZCnuMHJUT+3T/h2YPs0tG7
+	6Ce75mjuppuoBREP2UvkjhbegowT7z8Nvlaw==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCKi-0028Iw-OT;
-	Thu, 03 Dec 2026 14:19:09 -0500
+	id 1xZCL0-0028Iw-U9;
+	Thu, 03 Dec 2026 14:19:27 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:39 +0530
-Subject: [PATCH 07/14] coresight, cpu/hotplug: Update name & callbacks to
- match their hotplug states
+Date: Fri, 04 Dec 2026 00:46:40 +0530
+Subject: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
+ callbacks to match their hotplug states
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fix-cpuhp-state-names-v1-7-32e62361ce1d@csail.mit.edu>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
@@ -118,19 +118,19 @@ X-Spamd-Result: default: False [-2.30 / 15.00];
 	RCPT_COUNT_GT_50(0.00)[82];
 	DKIM_TRACE(0.00)[outgoing.csail.mit.edu:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 0090644F32
+X-Rspamd-Queue-Id: D24DD44F32
 X-Spamd-Bar: --
 X-MailFrom: srivatsa@csail.mit.edu
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
-Message-ID-Hash: XZRHOUIKWVZCXZGC5FXFUKDFMSAFN3XK
-X-Message-ID-Hash: XZRHOUIKWVZCXZGC5FXFUKDFMSAFN3XK
+Message-ID-Hash: AA6HTOT2ZCI3NOBO4XGUCBGUIAUUD375
+X-Message-ID-Hash: AA6HTOT2ZCI3NOBO4XGUCBGUIAUUD375
 X-Mailman-Approved-At: Mon, 07 Dec 2026 08:04:21 +0000
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/XZRHOUIKWVZCXZGC5FXFUKDFMSAFN3XK/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/AA6HTOT2ZCI3NOBO4XGUCBGUIAUUD375/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -143,51 +143,60 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CPUHP_AP_ARM_CORESIGHT_ONLINE belongs to the ONLINE section, but the
-CoreSight state is named "arm/coresight-core:dying". This is misleading
-because the 'dying' suffix denotes the teardown-only states in the
-earlier, interrupts-disabled STARTING section, and not the ONLINE
-section.
+The APLIC direct-mode driver registers its CPU hotplug callbacks at
+CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
+This is misleading because the 'starting' suffix denotes the earlier,
+interrupts-disabled STARTING section, and not the ONLINE section.
 
-Rename it to "arm/coresight-core:offline" (since it only registers a
-teardown callback), following the naming convention documented in
-Documentation/core-api/cpu_hotplug.rst.
+Rename it to "irqchip/riscv/aplic:online", following the naming
+convention documented in Documentation/core-api/cpu_hotplug.rst.
 
-Also, rename the registered CPU hotplug teardown callback to match the
-state that it is associated with.
+Also, rename the registered CPU hotplug startup and teardown callbacks
+to match the states that they are associated with.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Fixes: 7105d2aa76d8 ("coresight: Move CPU hotplug callbacks to core layer")
+Fixes: 2333df5ae51e ("irqchip: Add RISC-V advanced PLIC driver for direct-mode")
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/hwtracing/coresight/coresight-core.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/irqchip/irq-riscv-aplic-direct.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/hwtracing/coresight/coresight-core.c b/drivers/hwtracing/coresight/coresight-core.c
-index d2f9c1fb77d9..cfddf21e29d8 100644
---- a/drivers/hwtracing/coresight/coresight-core.c
-+++ b/drivers/hwtracing/coresight/coresight-core.c
-@@ -2014,7 +2014,7 @@ static struct notifier_block coresight_cpu_pm_nb = {
- 	.notifier_call = coresight_cpu_pm_notify,
- };
+diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/irq-riscv-aplic-direct.c
+index bfd11a884316..2b58db452824 100644
+--- a/drivers/irqchip/irq-riscv-aplic-direct.c
++++ b/drivers/irqchip/irq-riscv-aplic-direct.c
+@@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *priv)
+ 		aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
+ }
  
--static int coresight_dying_cpu(unsigned int cpu)
-+static int coresight_cpu_offline(unsigned int cpu)
+-static int aplic_direct_dying_cpu(unsigned int cpu)
++static int aplic_direct_cpu_offline(unsigned int cpu)
  {
- 	struct coresight_path *path;
+ 	if (aplic_direct_parent_irq)
+ 		disable_percpu_irq(aplic_direct_parent_irq);
+@@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
+ 	return 0;
+ }
  
-@@ -2039,8 +2039,8 @@ static int __init coresight_pm_setup(void)
- 		return ret;
- 
- 	ret = cpuhp_setup_state_nocalls(CPUHP_AP_ARM_CORESIGHT_ONLINE,
--					"arm/coresight-core:dying",
--					NULL, coresight_dying_cpu);
-+					"arm/coresight-core:offline",
-+					NULL, coresight_cpu_offline);
- 	if (ret)
- 		cpu_pm_unregister_notifier(&coresight_cpu_pm_nb);
+-static int aplic_direct_starting_cpu(unsigned int cpu)
++static int aplic_direct_cpu_online(unsigned int cpu)
+ {
+ 	if (aplic_direct_parent_irq) {
+ 		enable_percpu_irq(aplic_direct_parent_irq,
+@@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iomem *regs)
+ 			 * interrupt on all CPUs
+ 			 */
+ 			cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+-					  "irqchip/riscv/aplic:starting",
+-					  aplic_direct_starting_cpu,
+-					  aplic_direct_dying_cpu);
++					  "irqchip/riscv/aplic:online",
++					  aplic_direct_cpu_online,
++					  aplic_direct_cpu_offline);
+ 		}
+ 	}
  
 
 -- 
