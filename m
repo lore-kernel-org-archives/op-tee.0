@@ -2,46 +2,46 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C85E606A31D
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD94606A322
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:11:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=SVD4yI04
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=x3YrSpba
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id F0F725038A
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:11:05 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 1300B5037B
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:11:34 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=SVD4yI04;
+	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=x3YrSpba;
 	dkim-atps=neutral
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 3EA3F44F90
-	for <op-tee@lists.trustedfirmware.org>; Thu,  3 Dec 2026 19:17:49 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 642D044F90
+	for <op-tee@lists.trustedfirmware.org>; Thu,  3 Dec 2026 19:18:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=s5FxKngy20ouE0B8KEns3ykb/ShxIILDng/sOMSho6I=; t=1796325469; x=1797189469;
-	b=SVD4yI04ti5OSDxerh+Tiy1Qj3cKAfspO6832WC3wGn7p1yw+Nn9x9oksV4VdmBbYWjYcne3rhl
-	+MWeYqlvpHPei+GVG8FYyuSUb3HP5+1DrEtrpazpN7wSBb9T94W//1QoECRbB93QNcRNat2gFNwRu
-	qwGVj6VfWry2tNPdQwXWkzlBh6bxH7bKLwuBWnNTvEIrZLrOk7IYY+bgcxUoMVS6U69vvgxxoePdG
-	D6NbeehLU7UL2LWR9yBLjjgEAW2s3+4xgLSovNDrQr6qqecrDmqv4T6Wl5H92gVleoE2yVLzEcPSi
-	AML39wM7Lu8mJRmtsbmAB5pvzi4KUmf9su3A==;
+	bh=kLyXFIULIvYzcLcnX/DWhXHbc7CtK/aWSjhIAi5p6ak=; t=1796325486; x=1797189486;
+	b=x3YrSpbaGzaac4QW48RjcVfVWNzhAbzvTYx86/vISfj/4lh/kB49/4nCynVVqCx61qM8Z4ZCwdY
+	et86aDSGKvJmpeFFbROjIUAnG/BVi4yVkz+6JaSsmxgJ1ChVVTTIDuX18QbRUViBFhFBKT5YkwoCt
+	8OfoBQlte29vgYu5ObXRsXboCKdzKjl+7frL2LYIj4SjWAkVyzms1xLU0flrZYXfuoTOocMbcSH/W
+	H/UWRv8XvT+HGLzlotrV36SuQei7JYR+O4kYnVyyWR6ulaQwxG8u0JHhNHSofm3U1mouEvnLqvcVU
+	7r5SQorE7PWa5FbEjfMnJXHmyAiiqy1qWjAA==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCJF-0028Iw-Q6;
-	Thu, 03 Dec 2026 14:17:38 -0500
+	id 1xZCJX-0028Iw-UG;
+	Thu, 03 Dec 2026 14:17:56 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:34 +0530
-Subject: [PATCH 02/14] soc/xilinx, cpu/hotplug: Update name & callbacks to
- match their hotplug states
+Date: Fri, 04 Dec 2026 00:46:35 +0530
+Subject: [PATCH 03/14] riscv, cpu/hotplug: Update name & callbacks to match
+ their hotplug states
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fix-cpuhp-state-names-v1-2-32e62361ce1d@csail.mit.edu>
+Message-Id: <20261204-fix-cpuhp-state-names-v1-3-32e62361ce1d@csail.mit.edu>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
@@ -118,19 +118,19 @@ X-Spamd-Result: default: False [-2.30 / 15.00];
 	RCPT_COUNT_GT_50(0.00)[82];
 	DKIM_TRACE(0.00)[outgoing.csail.mit.edu:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 3EA3F44F90
+X-Rspamd-Queue-Id: 642D044F90
 X-Spamd-Bar: --
 X-MailFrom: srivatsa@csail.mit.edu
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
-Message-ID-Hash: RQVOG64IGQSERHKLQ67CYAGO2JYP5MWI
-X-Message-ID-Hash: RQVOG64IGQSERHKLQ67CYAGO2JYP5MWI
+Message-ID-Hash: MNGVI2H2A5CVWBSHOFWOIPNTDWUFTXEU
+X-Message-ID-Hash: MNGVI2H2A5CVWBSHOFWOIPNTDWUFTXEU
 X-Mailman-Approved-At: Mon, 07 Dec 2026 08:04:21 +0000
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/RQVOG64IGQSERHKLQ67CYAGO2JYP5MWI/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/MNGVI2H2A5CVWBSHOFWOIPNTDWUFTXEU/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -143,12 +143,12 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The event manager registers its SGI callbacks at CPUHP_AP_ONLINE_DYN,
-but names the state "soc/event:starting". This is misleading because the
-'starting' suffix denotes the earlier, interrupts-disabled STARTING
-section, and not the ONLINE section.
+The cpuinfo CPU hotplug callback is registered at CPUHP_AP_ONLINE_DYN,
+but its state name is "riscv/cpuinfo:starting". This is misleading
+because the 'starting' suffix denotes the earlier, interrupts-disabled
+STARTING section, and not the ONLINE section.
 
-Rename it to "soc/event:online", following the naming convention
+Rename it to "riscv/cpuinfo:online", following the naming convention
 documented in Documentation/core-api/cpu_hotplug.rst.
 
 Also, rename the registered CPU hotplug startup and teardown callbacks
@@ -157,44 +157,36 @@ to match the states that they are associated with.
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Fixes: c7fdb2404f66 ("drivers: soc: xilinx: add xilinx event management driver")
+Fixes: 3baca1a4d490 ("RISC-V: Add mvendorid, marchid, and mimpid to /proc/cpuinfo output")
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/soc/xilinx/xlnx_event_manager.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/riscv/kernel/cpu.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
-index f733dc42b3b1..41ea6774a851 100644
---- a/drivers/soc/xilinx/xlnx_event_manager.c
-+++ b/drivers/soc/xilinx/xlnx_event_manager.c
-@@ -550,14 +550,14 @@ static irqreturn_t xlnx_event_handler(int irq, void *dev_id)
- 	return IRQ_HANDLED;
+diff --git a/arch/riscv/kernel/cpu.c b/arch/riscv/kernel/cpu.c
+index af84b97af3a1..2eb4bd346f30 100644
+--- a/arch/riscv/kernel/cpu.c
++++ b/arch/riscv/kernel/cpu.c
+@@ -192,7 +192,7 @@ unsigned long riscv_cached_mimpid(unsigned int cpu_id)
  }
+ EXPORT_SYMBOL(riscv_cached_mimpid);
  
--static int xlnx_event_cpuhp_start(unsigned int cpu)
-+static int xlnx_event_cpu_online(unsigned int cpu)
+-static int riscv_cpuinfo_starting(unsigned int cpu)
++static int riscv_cpuinfo_cpu_online(unsigned int cpu)
  {
- 	enable_percpu_irq(virq_sgi, IRQ_TYPE_NONE);
+ 	struct riscv_cpuinfo *ci = this_cpu_ptr(&riscv_cpuinfo);
  
- 	return 0;
- }
- 
--static int xlnx_event_cpuhp_down(unsigned int cpu)
-+static int xlnx_event_cpu_offline(unsigned int cpu)
+@@ -221,8 +221,8 @@ static int __init riscv_cpuinfo_init(void)
  {
- 	disable_percpu_irq(virq_sgi);
+ 	int ret;
  
-@@ -660,8 +660,8 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
- 	}
- 
- 	/* Setup function for the CPU hot-plug cases */
--	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
--			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
-+	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:online",
-+			  xlnx_event_cpu_online, xlnx_event_cpu_offline);
- 
- 	ret = zynqmp_pm_register_sgi(sgi_num, 0);
- 	if (ret) {
+-	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:starting",
+-				riscv_cpuinfo_starting, NULL);
++	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:online",
++				riscv_cpuinfo_cpu_online, NULL);
+ 	if (ret < 0) {
+ 		pr_err("cpuinfo: failed to register hotplug callbacks.\n");
+ 		return ret;
 
 -- 
 2.43.0
