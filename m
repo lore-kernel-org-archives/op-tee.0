@@ -2,48 +2,49 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C2B606A31D
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D461606A31D
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:10:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=EYlGjitT
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=U6XmvPL7
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 0B36650379
-	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:10:07 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 9AB9650388
+	for <op-tee@archiver.kernel.org>; Mon,  7 Dec 2026 08:10:37 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=EYlGjitT;
+	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=U6XmvPL7;
 	dkim-atps=neutral
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 5A59F44F90
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id D573E453B8
 	for <op-tee@lists.trustedfirmware.org>; Thu,  3 Dec 2026 19:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=pq+xZMBo4Xc9fk/NNHbBkbvHhGZFZ96z7icBjy/qc/4=; t=1796325452; x=1797189452;
-	b=EYlGjitTDlxe7ru4CTB3Ny2wQrhImNDVwRqtZkuOWkhuere1pYD7t04sAvHCYSkXPcid42Jzdzv
-	iFpBeEQNA1l4V8aRI7FmChM+xroSkeCSOoPJnyXIDg9LwQBKhm6XujubFfQrjbNrWnHrJRJam81JR
-	vvhSwkpQx6Gzy5NABXUuEdXhz/6VeM7vvyoiNyfUIBhgDO6EE6Wa319Or3cMFzF55giqJbr9GVm5F
-	rtHqVAs2j8lAMvozO3DWu1dCV4tDxImpEbohRQgPAXb2ufTJKwCg09IREunGR4xIo8M28k9hSpqGP
-	POnflFtndVWKFqYubRGmVewQF1U7JtHplZsQ==;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-Id:Date:Subject:From:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=8JF5+c5/oqYg6pPvufuYihbbXZjh7XQ35v+Fc1oYMfw=; t=1796325452; x=1797189452;
+	b=U6XmvPL7mOhXirX9gC5jJBCjfECE9ZotrIHzMKRLo4EJqfDqE5+xoIAK95/w7muZ/rlTqZpo8ft
+	WLwE10Sb2wWudcHAgVWpFPy3s89dINzXjI0ZGc86mPt6kf+l4+M5KOStcyOeEB3qW4UPge70by0ca
+	+ERDAq07qfRT5K53gYnPRofBlg4/B8kSBzk8oS05tqkz20oLmta1NKFacTG15O0HeVn3XIL8/GiU9
+	4rgy6efzLnj49vzSd5kl0kz7mlnuo/s6HfDBREydZFzFJQhKcO9twioYyjk8GyMhM0mVCVASsEZpw
+	tw1HX2wmH9PwyjRyfmD/VN6h3M8T6z4ntZTA==;
 Received: from [49.207.236.52] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCIx-0028Iw-Kk;
-	Thu, 03 Dec 2026 14:17:19 -0500
+	id 1xZCIf-0028Iw-Ex;
+	Thu, 03 Dec 2026 14:17:01 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:33 +0530
-Subject: [PATCH 01/14] mailbox/zynqmp, cpu/hotplug: Update name & callbacks
- to match their hotplug states
+Subject: [PATCH 00/14] treewide, cpu/hotplug: Align state and callback
+ names with their sections
+Date: Fri, 04 Dec 2026 00:46:32 +0530
+Message-Id: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fix-cpuhp-state-names-v1-1-32e62361ce1d@csail.mit.edu>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+X-B4-Tracking: v=1; b=H4sIABHAEWsC/x2MSwqAMAwFryJZG6jFD3gVcdHWqFlYS6MiFO9uK
+ cxmYN5LIBSZBMYqQaSHhU+fpakrcLvxGyEv2UEr3Tdatbjyiy7ce0C5zEXozUGCnbVGFwYLeRs
+ i5bD8TvP3/SFNKuJnAAAA
 To: Jassi Brar <jassisinghbrar@gmail.com>,
  Michal Simek <michal.simek@amd.com>,
  Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
@@ -118,85 +119,96 @@ X-Spamd-Result: default: False [-2.30 / 15.00];
 	RCPT_COUNT_GT_50(0.00)[82];
 	DKIM_TRACE(0.00)[outgoing.csail.mit.edu:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 5A59F44F90
+X-Rspamd-Queue-Id: D573E453B8
 X-Spamd-Bar: --
 X-MailFrom: srivatsa@csail.mit.edu
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
-Message-ID-Hash: ODYHA6R3WONZLX2ZGWSXFW6N2RQXROUV
-X-Message-ID-Hash: ODYHA6R3WONZLX2ZGWSXFW6N2RQXROUV
+Message-ID-Hash: IZCQRQYU3AIKYKNEG4NWI733LM2THBYM
+X-Message-ID-Hash: IZCQRQYU3AIKYKNEG4NWI733LM2THBYM
 X-Mailman-Approved-At: Mon, 07 Dec 2026 08:04:20 +0000
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/ODYHA6R3WONZLX2ZGWSXFW6N2RQXROUV/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/IZCQRQYU3AIKYKNEG4NWI733LM2THBYM/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
 List-Post: <mailto:op-tee@lists.trustedfirmware.org>
 List-Subscribe: <mailto:op-tee-join@lists.trustedfirmware.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SGI setup registers its CPU hotplug callbacks at
-CPUHP_AP_ONLINE_DYN, but names the state "mailbox/sgi:starting".
-This is misleading because the 'starting' suffix denotes the earlier,
-interrupts-disabled STARTING section, and not the ONLINE section.
+CPU hotplug state names should identify the section in which their
+callbacks execute. Documentation/core-api/cpu_hotplug.rst distinguishes
+PREPARE callbacks on a control CPU, STARTING callbacks on the hotplugged
+CPU with interrupts disabled, and ONLINE callbacks in that CPU's hotplug
+thread with interrupts and preemption enabled.
 
-Rename it to "mailbox/sgi:online", following the naming convention
-documented in Documentation/core-api/cpu_hotplug.rst.
+Currently, several CPU hotplug state registrations use name suffixes
+that are mismatched from the sections where their callbacks actually
+run. For example, the ZynqMP IPI mailbox driver registers
+CPUHP_AP_ONLINE_DYN callbacks under "mailbox/sgi:starting". Hence, such
+names can be misleading (ex: as viewed from
+/sys/devices/system/cpu/hotplug/states) about the callbacks' execution
+context. Callback function names can be similarly misleading even when
+the registered state-name strings match with their hotplug state and
+section.
 
-Also, rename the registered CPU hotplug startup and teardown callbacks
-to match the states that they are associated with.
+This series corrects state-name strings and related callback identifiers
+across the tree to fix mismatched instances.
 
-No functional change intended, except for the update to the name string,
-which gets reflected in sysfs output and instrumentation.
+No functional change is intended, apart from the renamed strings and
+symbols appearing in sysfs output and instrumentation.
 
-Fixes: 6ffb1635341b ("mailbox: zynqmp: handle SGI for shared IPI")
-Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+Thank you very much!
+
 ---
- drivers/mailbox/zynqmp-ipi-mailbox.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Srivatsa S. Bhat (Microsoft) (14):
+      mailbox/zynqmp, cpu/hotplug: Update name & callbacks to match their hotplug states
+      soc/xilinx, cpu/hotplug: Update name & callbacks to match their hotplug states
+      riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+      clocksource/drivers, hotplug: Update name & callbacks to match their hotplug states
+      cpuidle, cpu/hotplug: Update name & callbacks to match their hotplug states
+      firmware/arm_ffa, cpu/hotplug: Update name to match the hotplug state
+      coresight, cpu/hotplug: Update name & callbacks to match their hotplug states
+      irqchip/riscv-aplic, hotplug: Update name & callbacks to match their hotplug states
+      leds/trigger/cpu, hotplug: Update name & callbacks to match their hotplug states
+      powercap/dtpm_cpu, hotplug: Update name & callback to match the hotplug state
+      optee, cpu/hotplug: Update name to match the CPU hotplug state
+      debugobjects, cpu/hotplug: Update name & callback to match the hotplug state
+      csky, cpu/hotplug: Update name & callbacks to match their hotplug state
+      cpuidle/s390, cpu/hotplug: Update teardown callback to match its hotplug state
 
-diff --git a/drivers/mailbox/zynqmp-ipi-mailbox.c b/drivers/mailbox/zynqmp-ipi-mailbox.c
-index 2b81bedf0653..5492c2e49f6d 100644
---- a/drivers/mailbox/zynqmp-ipi-mailbox.c
-+++ b/drivers/mailbox/zynqmp-ipi-mailbox.c
-@@ -775,7 +775,7 @@ static int versal_ipi_setup(struct zynqmp_ipi_mbox *ipi_mbox,
- 	return 0;
- }
- 
--static int xlnx_mbox_cpuhp_start(unsigned int cpu)
-+static int xlnx_mbox_cpu_online(unsigned int cpu)
- {
- 	struct zynqmp_ipi_pdata *pdata;
- 
-@@ -786,7 +786,7 @@ static int xlnx_mbox_cpuhp_start(unsigned int cpu)
- 	return 0;
- }
- 
--static int xlnx_mbox_cpuhp_down(unsigned int cpu)
-+static int xlnx_mbox_cpu_offline(unsigned int cpu)
- {
- 	struct zynqmp_ipi_pdata *pdata;
- 
-@@ -863,8 +863,8 @@ static int xlnx_mbox_init_sgi(struct platform_device *pdev,
- 	irq_set_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
- 
- 	/* Setup function for the CPU hot-plug cases */
--	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:starting",
--			  xlnx_mbox_cpuhp_start, xlnx_mbox_cpuhp_down);
-+	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:online",
-+			  xlnx_mbox_cpu_online, xlnx_mbox_cpu_offline);
- 
- 	return ret;
- }
+ arch/csky/kernel/perf_event.c                | 10 +++++-----
+ arch/riscv/kernel/cpu.c                      |  6 +++---
+ drivers/clocksource/timer-econet-en751221.c  |  6 +++---
+ drivers/clocksource/timer-nxp-pit.c          |  6 +++---
+ drivers/clocksource/timer-nxp-stm.c          |  6 +++---
+ drivers/clocksource/timer-rtl-otto.c         |  2 +-
+ drivers/clocksource/timer-rzn1.c             | 10 +++++-----
+ drivers/cpuidle/cpuidle-psci.c               | 10 +++++-----
+ drivers/cpuidle/cpuidle-riscv-sbi.c          | 10 +++++-----
+ drivers/cpuidle/cpuidle-s390.c               |  4 ++--
+ drivers/firmware/arm_ffa/driver.c            |  2 +-
+ drivers/hwtracing/coresight/coresight-core.c |  6 +++---
+ drivers/irqchip/irq-riscv-aplic-direct.c     | 10 +++++-----
+ drivers/leds/trigger/ledtrig-cpu.c           |  8 ++++----
+ drivers/mailbox/zynqmp-ipi-mailbox.c         |  8 ++++----
+ drivers/powercap/dtpm_cpu.c                  |  6 +++---
+ drivers/soc/xilinx/xlnx_event_manager.c      |  8 ++++----
+ drivers/tee/optee/smc_abi.c                  |  2 +-
+ lib/debugobjects.c                           |  6 +++---
+ 19 files changed, 63 insertions(+), 63 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261204-fix-cpuhp-state-names-5bba2ba2ba7b
 
--- 
-2.43.0
+Regards,
+Srivatsa
 
