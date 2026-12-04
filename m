@@ -2,37 +2,37 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D12606A32C
-	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 07:20:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF85606A32F
+	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 07:21:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UEjUpHnw
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=A21YUgbK
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id A3B734DA3B
-	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 07:20:18 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 5BF9D456EE
+	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 07:21:56 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UEjUpHnw;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=A21YUgbK;
 	dkim-atps=neutral
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 07AEA43A65
-	for <op-tee@lists.trustedfirmware.org>; Fri,  4 Dec 2026 07:20:14 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id F240143A65
+	for <op-tee@lists.trustedfirmware.org>; Fri,  4 Dec 2026 07:21:50 +0000 (UTC)
 Received: from [10.94.176.68] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 4614520B716C;
-	Thu,  3 Dec 2026 23:19:53 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 4614520B716C
+	by linux.microsoft.com (Postfix) with ESMTPSA id 9F92C20B716D;
+	Thu,  3 Dec 2026 23:21:29 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9F92C20B716D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796368813;
-	bh=z72DBFXMi7FxVWe3OgZW3QW1oyxYXevDOfmc/WO+Ko4=;
+	s=default; t=1796368910;
+	bh=eMVFNzWfHrPJFXGTrVFyxunu4kM5Sj24wD0ih3U6HxU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=UEjUpHnwQlC/GTNSR88tOuoF3Lh+jMacgR9E73IyxNBL+DO3zrQv1rsjt/BdzafAV
-	 zGpfq3/t1Ez1s5+ACRSYW/nNDKjVXXbqbvdrXvjxUeloTOWlWFPb/2UW3dvKz68I1X
-	 tv/j3afQKiwVUo4iTbya4zAw+WgaDyseWCFTR/xs=
-Message-ID: <d2989325-1709-4226-b2ad-5cfcf116d808@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:49:51 +0530
+	b=A21YUgbK8A3Ij6lNMI+V55W5ZssSsaR8PYlNHutKO48aEoeI8iv/LgmeK5xeisX9u
+	 7F8yuETSsnlKlzvDFUxbcvF1r5ZtKO0o4soCYoZ1+u6vI9ePme4U5BV6BleoHLS/yR
+	 jpOkNvZZWBIhpTwyZpHALok8DNr7BqclCjR2+U+Y=
+Message-ID: <111acb39-eadc-42ab-a74d-7ad95cc232a4@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 12:51:27 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
- callbacks to match their hotplug states
+Subject: Re: [PATCH 09/14] leds/trigger/cpu, hotplug: Update name & callbacks
+ to match their hotplug states
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
  Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
@@ -79,10 +79,10 @@ To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Christian Borntraeger <borntraeger@linux.ibm.com>,
  Sven Schnelle <svens@linux.ibm.com>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-9-32e62361ce1d@csail.mit.edu>
 Content-Language: en-US
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-9-32e62361ce1d@csail.mit.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -122,17 +122,17 @@ X-Spamd-Result: default: False [-6.90 / 15.00];
 	MID_RHS_MATCH_FROM(0.00)[];
 	FROM_HAS_DN(0.00)[]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 07AEA43A65
+X-Rspamd-Queue-Id: F240143A65
 X-Spamd-Bar: ------
-Message-ID-Hash: C4ZSV6Y2VTBLHSYJZWKMFM5TFZXHJVXI
-X-Message-ID-Hash: C4ZSV6Y2VTBLHSYJZWKMFM5TFZXHJVXI
+Message-ID-Hash: 3CR7U6J6253B7YQ6LI57ONYKXNEQBLY5
+X-Message-ID-Hash: 3CR7U6J6253B7YQ6LI57ONYKXNEQBLY5
 X-MailFrom: ptsm@linux.microsoft.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/C4ZSV6Y2VTBLHSYJZWKMFM5TFZXHJVXI/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/3CR7U6J6253B7YQ6LI57ONYKXNEQBLY5/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -142,13 +142,13 @@ List-Subscribe: <mailto:op-tee-join@lists.trustedfirmware.org>
 
 
 On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The APLIC direct-mode driver registers its CPU hotplug callbacks at
-> CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
+> The CPU LED trigger registers its CPU hotplug callbacks at
+> CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
 > This is misleading because the 'starting' suffix denotes the earlier,
 > interrupts-disabled STARTING section, and not the ONLINE section.
 > 
-> Rename it to "irqchip/riscv/aplic:online", following the naming
-> convention documented in Documentation/core-api/cpu_hotplug.rst.
+> Rename it to "leds/trigger:online", following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
 > 
 > Also, rename the registered CPU hotplug startup and teardown callbacks
 > to match the states that they are associated with.
@@ -156,47 +156,43 @@ On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
 > No functional change intended, except for the update to the name string,
 > which gets reflected in sysfs output and instrumentation.
 > 
-> Fixes: 2333df5ae51e ("irqchip: Add RISC-V advanced PLIC driver for direct-mode")
+> Fixes: 73c1b41e63f0 ("cpu/hotplug: Cleanup state names")
 > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
->   drivers/irqchip/irq-riscv-aplic-direct.c | 10 +++++-----
->   1 file changed, 5 insertions(+), 5 deletions(-)
+>   drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
+>   1 file changed, 4 insertions(+), 4 deletions(-)
 > 
-> diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/irq-riscv-aplic-direct.c
-> index bfd11a884316..2b58db452824 100644
-> --- a/drivers/irqchip/irq-riscv-aplic-direct.c
-> +++ b/drivers/irqchip/irq-riscv-aplic-direct.c
-> @@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *priv)
->   		aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
->   }
+> diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
+> index 679323c2ccda..5e3cb6c98843 100644
+> --- a/drivers/leds/trigger/ledtrig-cpu.c
+> +++ b/drivers/leds/trigger/ledtrig-cpu.c
+> @@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
+>   	.ops = &ledtrig_cpu_syscore_ops,
+>   };
 >   
-> -static int aplic_direct_dying_cpu(unsigned int cpu)
-> +static int aplic_direct_cpu_offline(unsigned int cpu)
+> -static int ledtrig_online_cpu(unsigned int cpu)
+> +static int ledtrig_cpu_online(unsigned int cpu)
 >   {
->   	if (aplic_direct_parent_irq)
->   		disable_percpu_irq(aplic_direct_parent_irq);
-> @@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
+>   	ledtrig_cpu(CPU_LED_START);
 >   	return 0;
 >   }
 >   
-> -static int aplic_direct_starting_cpu(unsigned int cpu)
-> +static int aplic_direct_cpu_online(unsigned int cpu)
+> -static int ledtrig_prepare_down_cpu(unsigned int cpu)
+> +static int ledtrig_cpu_offline(unsigned int cpu)
 >   {
->   	if (aplic_direct_parent_irq) {
->   		enable_percpu_irq(aplic_direct_parent_irq,
-> @@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iomem *regs)
->   			 * interrupt on all CPUs
->   			 */
->   			cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> -					  "irqchip/riscv/aplic:starting",
-> -					  aplic_direct_starting_cpu,
-> -					  aplic_direct_dying_cpu);
-> +					  "irqchip/riscv/aplic:online",
-> +					  aplic_direct_cpu_online,
-> +					  aplic_direct_cpu_offline);
->   		}
->   	}
+>   	ledtrig_cpu(CPU_LED_STOP);
+>   	return 0;
+> @@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
 >   
+>   	register_syscore(&ledtrig_cpu_syscore);
+>   
+> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
+> -				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
+> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
+> +				ledtrig_cpu_online, ledtrig_cpu_offline);
+>   	if (ret < 0)
+>   		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
+>   		       ret);
 > 
 
 Looks good to me.
