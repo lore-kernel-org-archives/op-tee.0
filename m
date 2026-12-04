@@ -1,38 +1,38 @@
 Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.189])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B93606A322
-	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 06:36:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00AC606A69D
+	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 06:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=TKFsOZ4f
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=g4fjAu24
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id B0BA14DA3B
-	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 06:36:47 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 1201D456EE
+	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 06:46:07 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=TKFsOZ4f;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=g4fjAu24;
 	dkim-atps=neutral
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 8B6CD4504D
-	for <op-tee@lists.trustedfirmware.org>; Fri,  4 Dec 2026 06:36:43 +0000 (UTC)
-Received: from [10.94.176.68] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 12A4C20B7169;
-	Thu,  3 Dec 2026 22:36:21 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 12A4C20B7169
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 29BB94504D
+	for <op-tee@lists.trustedfirmware.org>; Fri,  4 Dec 2026 06:46:02 +0000 (UTC)
+Received: from [10.94.176.68] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id CD86720B716A;
+	Thu,  3 Dec 2026 22:45:40 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com CD86720B716A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796366202;
-	bh=AdwAbrXu9k8IxzuC37lLJZp5RHtFlX0YXxDFBjwSgPQ=;
+	s=default; t=1796366760;
+	bh=LPlR0wz5719Z3rE5LgTY0KN/eQwdQY0iBBA+T6EFwcA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=TKFsOZ4fWnDBkGog0upPkKS4bjMjGib1uJNTtkBjtxWB6Q26mBhbkiCZ9AVukSGix
-	 QHPg5T+Utw87Fq55f/1HOiY10rJpSL40ULuDvNamAIYjPBZyvnd86wemY4BUy+VCTm
-	 U/wlFdcr363G2dm5k6J/CmmrUeFNZw1qW9Cr8I3w=
-Message-ID: <ac7f8117-fcf8-486f-be6e-2bb52128c7ff@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:06:19 +0530
+	b=g4fjAu24tA0eMu/4+T/hcQEclfVyB2Brm/zt8ctWQ2fN9Z94mF+uEXQQokb8teHP3
+	 wsAaS0VpiifzIN7P2Ufmy2NtCka+dF5huyxBLxIvp+Lj4Fghazoc6V5O6WYU2Y4JGF
+	 okwWjq+Psf8o0gGwQpYXisn1bRA66FwCY7rKn9fU=
+Message-ID: <7abbbe32-3c89-4a59-964a-a18cde767996@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 12:15:38 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
- callbacks to match their hotplug states
+Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
  Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
@@ -79,10 +79,10 @@ To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Christian Borntraeger <borntraeger@linux.ibm.com>,
  Sven Schnelle <svens@linux.ibm.com>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
 Content-Language: en-US
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -94,8 +94,8 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Rspamd-Action: no action
 X-Spamd-Result: default: False [-6.90 / 15.00];
-	BAYES_HAM(-3.00)[100.00%];
 	WHITELIST_SPF_DKIM(-3.00)[microsoft.com:d:+,microsoft.com:s:+];
+	BAYES_HAM(-3.00)[99.99%];
 	SUSPICIOUS_RECIPS(1.50)[];
 	DWL_DNSWL_LOW(-1.00)[microsoft.com:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[linux.microsoft.com,none];
@@ -122,17 +122,17 @@ X-Spamd-Result: default: False [-6.90 / 15.00];
 	MID_RHS_MATCH_FROM(0.00)[];
 	FROM_HAS_DN(0.00)[]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 8B6CD4504D
+X-Rspamd-Queue-Id: 29BB94504D
 X-Spamd-Bar: ------
-Message-ID-Hash: HMRNTQMFYQ72HMHNY2PGDB4RAWQG7W67
-X-Message-ID-Hash: HMRNTQMFYQ72HMHNY2PGDB4RAWQG7W67
+Message-ID-Hash: TUWKWDBP5GXMLAEFSD7KKVQNZBDNFSCK
+X-Message-ID-Hash: TUWKWDBP5GXMLAEFSD7KKVQNZBDNFSCK
 X-MailFrom: ptsm@linux.microsoft.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/HMRNTQMFYQ72HMHNY2PGDB4RAWQG7W67/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/TUWKWDBP5GXMLAEFSD7KKVQNZBDNFSCK/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -142,15 +142,13 @@ List-Subscribe: <mailto:op-tee-join@lists.trustedfirmware.org>
 
 
 On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
-> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
-> Conversely, the Realtek Otto timer labels
-> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
+> The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
+> CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
+> This state belongs to the STARTING section, whose callbacks run with
+> interrupts disabled, not to the ONLINE section.
 > 
-> Use ':online' for the ONLINE states and ':starting' for the STARTING
-> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
-> makes the hotplug state names describe the actual callback execution
-> sections.
+> Change both suffixes to ':starting', following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
 > 
 > Also, rename the registered CPU hotplug startup and teardown callbacks
 > to match the states that they are associated with.
@@ -158,140 +156,84 @@ On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
 > No functional change intended, except for the update to the name string,
 > which gets reflected in sysfs output and instrumentation.
 > 
-> Fixes: 3b4c33ac87d0 ("clocksource/drivers: Add EcoNet Timer HPT driver")
-> Fixes: bee33f22d7c3 ("clocksource/drivers/nxp-pit: Add NXP Automotive s32g2 / s32g3 support")
-> Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Module for the s32gx platforms")
-> Fixes: 4bdc3eaa102b ("clocksource/drivers/realtek: Add timer driver for rtl-otto platforms")
-> Fixes: 435167b4f301 ("clocksource/drivers: Add support for the Renesas RZ/N1 timers")
+> Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarchical model")
+> Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
 > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
->   drivers/clocksource/timer-econet-en751221.c |  6 +++---
->   drivers/clocksource/timer-nxp-pit.c         |  6 +++---
->   drivers/clocksource/timer-nxp-stm.c         |  6 +++---
->   drivers/clocksource/timer-rtl-otto.c        |  2 +-
->   drivers/clocksource/timer-rzn1.c            | 10 +++++-----
->   5 files changed, 15 insertions(+), 15 deletions(-)
+>   drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
+>   drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
+>   2 files changed, 10 insertions(+), 10 deletions(-)
 > 
-> diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
-> index 1859335345b5..9faa54becba2 100644
-> --- a/drivers/clocksource/timer-econet-en751221.c
-> +++ b/drivers/clocksource/timer-econet-en751221.c
-> @@ -93,7 +93,7 @@ static int cevt_set_next_event(ulong delta, struct clock_event_device *dev)
+> diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psci.c
+> index 3c48876aef85..fbb349a53591 100644
+> --- a/drivers/cpuidle/cpuidle-psci.c
+> +++ b/drivers/cpuidle/cpuidle-psci.c
+> @@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct cpuidle_device *dev,
+>   	return __psci_enter_domain_idle_state(dev, drv, idx, true);
+>   }
+>   
+> -static int psci_idle_cpuhp_up(unsigned int cpu)
+> +static int psci_idle_cpu_starting(unsigned int cpu)
+>   {
+>   	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
+>   
+> @@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
 >   	return 0;
 >   }
 >   
-> -static int cevt_init_cpu(uint cpu)
-> +static int cevt_cpu_online(uint cpu)
+> -static int psci_idle_cpuhp_down(unsigned int cpu)
+> +static int psci_idle_cpu_dying(unsigned int cpu)
 >   {
->   	struct clock_event_device *cd = &per_cpu(econet_timer_pcpu, cpu);
->   	u32 reg;
-> @@ -159,8 +159,8 @@ static int __init cevt_init(struct device_node *np)
->   	}
+>   	struct device *pd_dev = __this_cpu_read(psci_cpuidle_data.dev);
 >   
->   	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> -			  "clockevents/econet/timer:starting",
-> -			  cevt_init_cpu, NULL);
-> +			  "clockevents/econet/timer:online",
-> +			  cevt_cpu_online, NULL);
->   	return 0;
+> @@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
+>   	int err;
 >   
->   err_unmap_irq:
-> diff --git a/drivers/clocksource/timer-nxp-pit.c b/drivers/clocksource/timer-nxp-pit.c
-> index 2f70d1d5e21b..e446f5fe691e 100644
-> --- a/drivers/clocksource/timer-nxp-pit.c
-> +++ b/drivers/clocksource/timer-nxp-pit.c
-> @@ -240,7 +240,7 @@ static void pit_clockevent_per_cpu_exit(struct pit_timer *pit, unsigned int cpu)
->   	per_cpu(pit_timers, cpu) = NULL;
+>   	err = cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -					"cpuidle/psci:online",
+> -					psci_idle_cpuhp_up,
+> -					psci_idle_cpuhp_down);
+> +					"cpuidle/psci:starting",
+> +					psci_idle_cpu_starting,
+> +					psci_idle_cpu_dying);
+>   	if (err)
+>   		pr_warn("Failed %d while setup cpuhp state\n", err);
+>   }
+> diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidle-riscv-sbi.c
+> index eacffd4c02fe..94e9c54ebdd6 100644
+> --- a/drivers/cpuidle/cpuidle-riscv-sbi.c
+> +++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
+> @@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct cpuidle_device *dev,
+>   	return __sbi_enter_domain_idle_state(dev, drv, idx, true);
 >   }
 >   
-> -static int pit_clockevent_starting_cpu(unsigned int cpu)
-> +static int pit_clockevent_cpu_online(unsigned int cpu)
+> -static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_starting(unsigned int cpu)
 >   {
->   	struct pit_timer *pit = per_cpu(pit_timers, cpu);
->   	int ret;
-> @@ -326,8 +326,8 @@ static int pit_timer_init(struct device_node *np)
->   	pit_instances++;
+>   	struct device *pd_dev = __this_cpu_read(sbi_cpuidle_data.dev);
 >   
->   	if (pit_instances == max_pit_instances) {
-> -		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:starting",
-> -					pit_clockevent_starting_cpu, NULL);
-> +		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:online",
-> +					pit_clockevent_cpu_online, NULL);
->   		if (ret < 0) {
->   			pit_clockevent_per_cpu_exit(pit, pit_instances);
->   			goto out_pit_clocksource_unregister;
-> diff --git a/drivers/clocksource/timer-nxp-stm.c b/drivers/clocksource/timer-nxp-stm.c
-> index ca6c0df0e548..043c0dfec021 100644
-> --- a/drivers/clocksource/timer-nxp-stm.c
-> +++ b/drivers/clocksource/timer-nxp-stm.c
-> @@ -324,7 +324,7 @@ static int nxp_stm_clockevent_per_cpu_init(struct device *dev, struct stm_timer
+> @@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
 >   	return 0;
 >   }
 >   
-> -static int nxp_stm_clockevent_starting_cpu(unsigned int cpu)
-> +static int nxp_stm_clockevent_cpu_online(unsigned int cpu)
+> -static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_dying(unsigned int cpu)
 >   {
->   	struct stm_timer *stm_timer = per_cpu(stm_timers, cpu);
->   	int ret;
-> @@ -467,8 +467,8 @@ static int nxp_stm_timer_probe(struct platform_device *pdev)
->   	 * initialization by registering the clockevents
->   	 */
->   	if (stm_instances == num_possible_cpus()) {
-> -		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:starting",
-> -					nxp_stm_clockevent_starting_cpu, NULL);
-> +		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:online",
-> +					nxp_stm_clockevent_cpu_online, NULL);
->   		if (ret < 0)
->   			return ret;
->   	}
-> diff --git a/drivers/clocksource/timer-rtl-otto.c b/drivers/clocksource/timer-rtl-otto.c
-> index 0d1b9a01a94c..6522f548de07 100644
-> --- a/drivers/clocksource/timer-rtl-otto.c
-> +++ b/drivers/clocksource/timer-rtl-otto.c
-> @@ -286,7 +286,7 @@ static int __init rttm_probe(struct device_node *np)
->   		pr_err(" setup of timer %d as clocksource failed", clkidx);
+>   	struct device *pd_dev = __this_cpu_read(sbi_cpuidle_data.dev);
 >   
->   	return cpuhp_setup_state(CPUHP_AP_REALTEK_TIMER_STARTING,
-> -				"timer/realtek:online",
-> +				"timer/realtek:starting",
->   				rttm_cpu_starting, NULL);
->   rollback:
->   	pr_err("timer registration failed\n");
-> diff --git a/drivers/clocksource/timer-rzn1.c b/drivers/clocksource/timer-rzn1.c
-> index 918e80ce5c62..1f6ad647c7aa 100644
-> --- a/drivers/clocksource/timer-rzn1.c
-> +++ b/drivers/clocksource/timer-rzn1.c
-> @@ -176,7 +176,7 @@ static struct clocksource rzn1_clocksource = {
->   /* Timers table where 16-bit timers will be assigned per-cpu */
->   static struct rzn1_timer *rzn1_tab_timers;
+> @@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
+>   		return;
 >   
-> -static int rzn1_local_timer_starting_cpu(unsigned int cpu)
-> +static int rzn1_local_timer_cpu_online(unsigned int cpu)
->   {
->   	struct rzn1_timer *timer;
->   
-> @@ -200,7 +200,7 @@ static int rzn1_local_timer_starting_cpu(unsigned int cpu)
->   	return 0;
+>   	err = cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -					"cpuidle/sbi:online",
+> -					sbi_cpuidle_cpuhp_up,
+> -					sbi_cpuidle_cpuhp_down);
+> +					"cpuidle/sbi:starting",
+> +					sbi_cpuidle_cpu_starting,
+> +					sbi_cpuidle_cpu_dying);
+>   	if (err)
+>   		pr_warn("Failed %d while setup cpuhp state\n", err);
 >   }
->   
-> -static int rzn1_local_timer_dying_cpu(unsigned int cpu)
-> +static int rzn1_local_timer_cpu_offline(unsigned int cpu)
->   {
->   	struct rzn1_timer *timer;
->   
-> @@ -366,9 +366,9 @@ static int rzn1_timer_probe_first(struct platform_device *pdev,
->   	 */
->   	rzn1_tab_timers = tab_timers;
->   	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> -				"clockevents/rzn1/global_timer:starting",
-> -				rzn1_local_timer_starting_cpu,
-> -				rzn1_local_timer_dying_cpu);
-> +				"clockevents/rzn1/global_timer:online",
-> +				rzn1_local_timer_cpu_online,
-> +				rzn1_local_timer_cpu_offline);
->   	if (ret < 0)
->   		return dev_err_probe(dev, ret, "Setup CPU hotplug state failed\n");
->   
 > 
 
 Looks good to me.
