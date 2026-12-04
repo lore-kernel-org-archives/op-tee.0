@@ -2,36 +2,36 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AFD606A32C
-	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 05:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FBB606A338
+	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 06:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=L1gatg11
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=DpOj70J2
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id E2DD945543
-	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 05:59:31 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 886B345543
+	for <op-tee@archiver.kernel.org>; Fri,  4 Dec 2026 06:00:21 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (1024-bit key; unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=L1gatg11;
+	dkim=pass (1024-bit key; unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=DpOj70J2;
 	dkim-atps=neutral
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id E803A43A65
-	for <op-tee@lists.trustedfirmware.org>; Fri,  4 Dec 2026 05:59:27 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 4A46B44F1D
+	for <op-tee@lists.trustedfirmware.org>; Fri,  4 Dec 2026 06:00:17 +0000 (UTC)
 Received: from [10.94.176.68] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 65D1720B7167;
-	Thu,  3 Dec 2026 21:59:06 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 65D1720B7167
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6DAA520B7168;
+	Thu,  3 Dec 2026 21:59:56 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6DAA520B7168
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796363966;
-	bh=s8azYgSaUEoDxoqBxPaRZyisapO4bKxMrsKo4mR3SSs=;
+	s=default; t=1796364016;
+	bh=/QP7oTMyqQygHQ8Y1KZiHqWD+b8l0mPh2eF7f253GUM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=L1gatg11vXYNNb5vXkK+Eun3uTkKy6p1bPPGlV5v3xuGEJ2Btwawwb0idin/jhIAR
-	 PlCcwQYkZb+G68kUaiWf8PgUcpUX3+5c3+5S/TUvtH1qkak3EHevPww02hTKvk7MEx
-	 vW7eYy65dvzITIUh9ygEUxUCeNtH2HreBTiIK1k8=
-Message-ID: <b17d3252-ce8e-4d5b-8b7a-ede04be10e69@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 11:29:02 +0530
+	b=DpOj70J2CWOuPksRBhNETjI1pLVKRgHYCwf300bGj6Tv5A6JywwnEK0SaFWA928mZ
+	 xdK7+/B8LRQv2AHkilQ+3K2bf+pFLjE1/BpNYpSALirPGB2tKioMVl+9fue9ShdkCq
+	 DlEX8NNdXHfBTkPVoi2uosP7QNIKlgXwcBKQkbFo=
+Message-ID: <cb99fa9e-9d49-48a3-9862-2da85cc6981a@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 11:29:54 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/14] soc/xilinx, cpu/hotplug: Update name & callbacks to
+Subject: Re: [PATCH 03/14] riscv, cpu/hotplug: Update name & callbacks to
  match their hotplug states
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
@@ -79,10 +79,10 @@ To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
  Christian Borntraeger <borntraeger@linux.ibm.com>,
  Sven Schnelle <svens@linux.ibm.com>
 References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-2-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-3-32e62361ce1d@csail.mit.edu>
 Content-Language: en-US
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-2-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-3-32e62361ce1d@csail.mit.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -122,17 +122,17 @@ X-Spamd-Result: default: False [-6.90 / 15.00];
 	MID_RHS_MATCH_FROM(0.00)[];
 	FROM_HAS_DN(0.00)[]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: E803A43A65
+X-Rspamd-Queue-Id: 4A46B44F1D
 X-Spamd-Bar: ------
-Message-ID-Hash: FG4NGXSMYWZ7M5DF7T2EIBVEADRI65CP
-X-Message-ID-Hash: FG4NGXSMYWZ7M5DF7T2EIBVEADRI65CP
+Message-ID-Hash: 3Y5XHFASHCSRFJERYLNACQS7HYCLDGBP
+X-Message-ID-Hash: 3Y5XHFASHCSRFJERYLNACQS7HYCLDGBP
 X-MailFrom: ptsm@linux.microsoft.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/FG4NGXSMYWZ7M5DF7T2EIBVEADRI65CP/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/3Y5XHFASHCSRFJERYLNACQS7HYCLDGBP/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -142,12 +142,12 @@ List-Subscribe: <mailto:op-tee-join@lists.trustedfirmware.org>
 
 
 On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The event manager registers its SGI callbacks at CPUHP_AP_ONLINE_DYN,
-> but names the state "soc/event:starting". This is misleading because the
-> 'starting' suffix denotes the earlier, interrupts-disabled STARTING
-> section, and not the ONLINE section.
+> The cpuinfo CPU hotplug callback is registered at CPUHP_AP_ONLINE_DYN,
+> but its state name is "riscv/cpuinfo:starting". This is misleading
+> because the 'starting' suffix denotes the earlier, interrupts-disabled
+> STARTING section, and not the ONLINE section.
 > 
-> Rename it to "soc/event:online", following the naming convention
+> Rename it to "riscv/cpuinfo:online", following the naming convention
 > documented in Documentation/core-api/cpu_hotplug.rst.
 > 
 > Also, rename the registered CPU hotplug startup and teardown callbacks
@@ -156,44 +156,36 @@ On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
 > No functional change intended, except for the update to the name string,
 > which gets reflected in sysfs output and instrumentation.
 > 
-> Fixes: c7fdb2404f66 ("drivers: soc: xilinx: add xilinx event management driver")
+> Fixes: 3baca1a4d490 ("RISC-V: Add mvendorid, marchid, and mimpid to /proc/cpuinfo output")
 > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
->   drivers/soc/xilinx/xlnx_event_manager.c | 8 ++++----
->   1 file changed, 4 insertions(+), 4 deletions(-)
+>   arch/riscv/kernel/cpu.c | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
-> index f733dc42b3b1..41ea6774a851 100644
-> --- a/drivers/soc/xilinx/xlnx_event_manager.c
-> +++ b/drivers/soc/xilinx/xlnx_event_manager.c
-> @@ -550,14 +550,14 @@ static irqreturn_t xlnx_event_handler(int irq, void *dev_id)
->   	return IRQ_HANDLED;
+> diff --git a/arch/riscv/kernel/cpu.c b/arch/riscv/kernel/cpu.c
+> index af84b97af3a1..2eb4bd346f30 100644
+> --- a/arch/riscv/kernel/cpu.c
+> +++ b/arch/riscv/kernel/cpu.c
+> @@ -192,7 +192,7 @@ unsigned long riscv_cached_mimpid(unsigned int cpu_id)
 >   }
+>   EXPORT_SYMBOL(riscv_cached_mimpid);
 >   
-> -static int xlnx_event_cpuhp_start(unsigned int cpu)
-> +static int xlnx_event_cpu_online(unsigned int cpu)
+> -static int riscv_cpuinfo_starting(unsigned int cpu)
+> +static int riscv_cpuinfo_cpu_online(unsigned int cpu)
 >   {
->   	enable_percpu_irq(virq_sgi, IRQ_TYPE_NONE);
+>   	struct riscv_cpuinfo *ci = this_cpu_ptr(&riscv_cpuinfo);
 >   
->   	return 0;
->   }
->   
-> -static int xlnx_event_cpuhp_down(unsigned int cpu)
-> +static int xlnx_event_cpu_offline(unsigned int cpu)
+> @@ -221,8 +221,8 @@ static int __init riscv_cpuinfo_init(void)
 >   {
->   	disable_percpu_irq(virq_sgi);
+>   	int ret;
 >   
-> @@ -660,8 +660,8 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
->   	}
->   
->   	/* Setup function for the CPU hot-plug cases */
-> -	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
-> -			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
-> +	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:online",
-> +			  xlnx_event_cpu_online, xlnx_event_cpu_offline);
->   
->   	ret = zynqmp_pm_register_sgi(sgi_num, 0);
->   	if (ret) {
+> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:starting",
+> -				riscv_cpuinfo_starting, NULL);
+> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:online",
+> +				riscv_cpuinfo_cpu_online, NULL);
+>   	if (ret < 0) {
+>   		pr_err("cpuinfo: failed to register hotplug callbacks.\n");
+>   		return ret;
 > 
 
 Looks good to me.
