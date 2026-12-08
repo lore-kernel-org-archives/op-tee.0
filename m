@@ -2,46 +2,46 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E679606A31D
-	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:50:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305EB606A31D
+	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:51:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=m72ZTXDl
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=gGpd6FQF
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 0F07850365
-	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:50:55 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 90B8450397
+	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:51:23 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=m72ZTXDl;
+	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=gGpd6FQF;
 	dkim-atps=neutral
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id B69C44551E
-	for <op-tee@lists.trustedfirmware.org>; Tue,  8 Dec 2026 08:34:00 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 1C2854551E
+	for <op-tee@lists.trustedfirmware.org>; Tue,  8 Dec 2026 08:34:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=HRBpi3yksq7F3fsWKVStqk9VRSogz7X5/f9AomvUWP0=; t=1796718840; x=1797582840;
-	b=m72ZTXDlJmCddT5lCvT2ifcK+XgTMresCaMzNGRmO0fO8FF54M/18U9nrWgTPhgJ6IG+IaS3HyE
-	F8RkMTVXMLu9rH70eX3IUCshgliCTjS0Qdk8HYEoFoKI1ntdyd/xnPBAhA9kVgiY9Qg4R+CHNquJF
-	s0kvBpKPSVLGFnK/Bj5P+/b4sGjSu37Rwq7/U3vO67bDqTiILJxSfbM6dQXZZb/hQ6DRm+tn3Joc9
-	+bKTXJiZYFSUQDOzqPtt69LoSL1W5TqVhEsgF564ErFuyyLPzmKPvMLWQuvbepKS12ofcUBHuf4YS
-	+V4COkXA/SWWeUPfBuMeurMSU+cnqjajE+QA==;
+	bh=P3pOsh04LfD24piKzBQ/A/p/m8r2iQgyfaAAN9fYCZg=; t=1796718859; x=1797582859;
+	b=gGpd6FQFP8bo/Y6c3Dxg8k+26xRQKtleEo3vteBvaw7GFi/VCdo90GIuEmEnl4O9lHJuONYLOM6
+	EjFsDoeCABAb2xhbPjnj0NT9QfOeSnP+0wE4Q+6l6GutMa6biDyCAX3KYvWC5HGeqXtkla1MFGzbC
+	AWOjK+tDqGxhysjmfJW9OUEI0tXnpTuPDKuud9Q1w1StR2MIwoACBBj0R3pZw0atAyS9mKWaw5s/W
+	vBGudxSd+WxUkkrd82485jYR0D0ZyFvhsRJzqTBS13MyhcLnp4YG5EWreCdm5t7TPmEWCPiT3cazC
+	Cb+9cNN6waOSiQpwz6zMrKP+MuILyDQmFL4g==;
 Received: from [167.220.238.219] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqds-005w1B-2F;
-	Tue, 08 Dec 2026 03:33:44 -0500
+	id 1xaqeC-005w1B-Oq;
+	Tue, 08 Dec 2026 03:34:05 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:32 +0530
-Subject: [PATCH v2 14/15] csky, cpu/hotplug: Update name & callbacks to
- match their hotplug state
+Date: Tue, 08 Dec 2026 13:47:33 +0530
+Subject: [PATCH v2 15/15] cpuidle/s390, cpu/hotplug: Update teardown
+ callback to match its hotplug state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fix-cpuhp-state-names-v2-14-c358f263e6de@csail.mit.edu>
+Message-Id: <20261208-fix-cpuhp-state-names-v2-15-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
@@ -116,19 +116,19 @@ X-Spamd-Result: default: False [-2.30 / 15.00];
 	ALIAS_RESOLVED(0.00)[];
 	DKIM_TRACE(0.00)[outgoing.csail.mit.edu:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: B69C44551E
+X-Rspamd-Queue-Id: 1C2854551E
 X-Spamd-Bar: --
 X-MailFrom: srivatsa@csail.mit.edu
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
-Message-ID-Hash: UFHQGQ5ME3LY2LRKXPVSFF5CWWCE2RHQ
-X-Message-ID-Hash: UFHQGQ5ME3LY2LRKXPVSFF5CWWCE2RHQ
+Message-ID-Hash: HHMWD6YFL7V5YGTTY4RG4BFRNFEWHO4Z
+X-Message-ID-Hash: HHMWD6YFL7V5YGTTY4RG4BFRNFEWHO4Z
 X-Mailman-Approved-At: Tue, 08 Dec 2026 08:43:59 +0000
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/UFHQGQ5ME3LY2LRKXPVSFF5CWWCE2RHQ/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/HHMWD6YFL7V5YGTTY4RG4BFRNFEWHO4Z/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -141,64 +141,45 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The C-SKY PMU callbacks are registered at CPUHP_AP_PERF_CSKY_ONLINE, but
-their callback function names include "starting" and "dying". This is
-misleading because they suggest the earlier, interrupts-disabled
-STARTING section, and not the ONLINE section where these callbacks
-actually run.
+The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
+which belongs to the ONLINE section. However, its dead suffix suggests
+that it runs in the PREPARE section on a control CPU, rather than in the
+ONLINE section on the hotplugged CPU.
 
-Rename csky_pmu_starting_cpu() to csky_pmu_cpu_online() and
-csky_pmu_dying_cpu() to csky_pmu_cpu_offline(), to match the states that
-they are associated with.
+Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
+the section where it runs.
 
-Also, the state is named "AP_PERF_ONLINE", which is confusing, because
-there is another state that is actually CPUHP_AP_PERF_ONLINE, which maps
-to "perf:online". So, rename the C-SKY PMU state to "perf/csky:online"
-following the naming convention documented in
-Documentation/core-api/cpu_hotplug.rst.
+No functional change intended.
 
-No functional change intended, except for the update to the name string,
-which gets reflected in sysfs output and instrumentation.
-
+Reviewed-by: Mete Durlu <meted@linux.ibm.com>
 Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- arch/csky/kernel/perf_event.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/cpuidle/cpuidle-s390.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/csky/kernel/perf_event.c b/arch/csky/kernel/perf_event.c
-index e0a36acd265b..1f786534832a 100644
---- a/arch/csky/kernel/perf_event.c
-+++ b/arch/csky/kernel/perf_event.c
-@@ -1277,13 +1277,13 @@ int init_hw_perf_events(void)
- 	return 0;
+diff --git a/drivers/cpuidle/cpuidle-s390.c b/drivers/cpuidle/cpuidle-s390.c
+index 1d02a77ebce0..c07a42a7362d 100644
+--- a/drivers/cpuidle/cpuidle-s390.c
++++ b/drivers/cpuidle/cpuidle-s390.c
+@@ -55,7 +55,7 @@ static int s390_cpuidle_cpu_online(unsigned int cpu)
+ 	return rc;
  }
  
--static int csky_pmu_starting_cpu(unsigned int cpu)
-+static int csky_pmu_cpu_online(unsigned int cpu)
+-static int s390_cpuidle_cpu_dead(unsigned int cpu)
++static int s390_cpuidle_cpu_offline(unsigned int cpu)
  {
- 	enable_percpu_irq(csky_pmu_irq, 0);
- 	return 0;
- }
+ 	struct cpuidle_device *dev = &per_cpu(cpuidle_dev, cpu);
  
--static int csky_pmu_dying_cpu(unsigned int cpu)
-+static int csky_pmu_cpu_offline(unsigned int cpu)
- {
- 	disable_percpu_irq(csky_pmu_irq);
- 	return 0;
-@@ -1318,9 +1318,9 @@ int csky_pmu_device_probe(struct platform_device *pdev,
- 		pr_notice("[perf] PMU request irq fail!\n");
- 	}
- 
--	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "AP_PERF_ONLINE",
--				csky_pmu_starting_cpu,
--				csky_pmu_dying_cpu);
-+	ret = cpuhp_setup_state(CPUHP_AP_PERF_CSKY_ONLINE, "perf/csky:online",
-+				csky_pmu_cpu_online,
-+				csky_pmu_cpu_offline);
- 	if (ret) {
- 		csky_pmu_free_irq();
- 		free_percpu(csky_pmu.hw_events);
+@@ -104,7 +104,7 @@ static int __init s390_cpuidle_init(void)
+ 	rc = cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
+ 				       "cpuidle/s390:online",
+ 				       s390_cpuidle_cpu_online,
+-				       s390_cpuidle_cpu_dead);
++				       s390_cpuidle_cpu_offline);
+ 	if (rc < 0) {
+ 		cpuidle_unregister(&s390_cpuidle_driver);
+ 		pr_err("Failed to allocate hotplug state: cpuidle/s390:online\n");
 
 -- 
 2.43.0
