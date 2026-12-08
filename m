@@ -2,46 +2,46 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4628C606A31D
-	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B483606A31D
+	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:49:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=luYV4wJ4
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=lOQpsmME
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id A2E1350369
-	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:48:59 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 9D2B9503A8
+	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:49:28 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=luYV4wJ4;
+	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=lOQpsmME;
 	dkim-atps=neutral
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 762D04551E
-	for <op-tee@lists.trustedfirmware.org>; Tue,  8 Dec 2026 08:32:41 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 2FBA04551E
+	for <op-tee@lists.trustedfirmware.org>; Tue,  8 Dec 2026 08:33:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=c+iB25QhR+8paC4yRtJt8E+Dn3H9g+jISRo/x752hgU=; t=1796718761; x=1797582761;
-	b=luYV4wJ4uoV+aC8Hn7EYhFgI41h2g7VLUxM/SYDVJ2BDqaV12jgWMqE5Mr32+F4yUzWOlj/JwEO
-	Yxst0ktYwlc0v9j8HK00LGZuj6je10pufNOSy05LhehreATQlFj8j+vQTSZ0v1ChpXu7EWRx7ZnAh
-	/Y1pmEfXGLADS+aTnx+fwSa9CEzTgsXdc43nj/enCQNBA45N1kQc+7otTIWAlATtY4VTdbO4YIFzj
-	PC4IMxyf0hBo2IZvUuLUaFUtZmie+pN03S+UA+fOkoEDajiPLhl5j7NHM8dgs040e8QtfI9e8Yr1C
-	Pl7+rZ9Tz/0J7Pbiah+lkeX/a4/yYJFTI1tw==;
+	bh=847r3u4ctIBwJakf3kve6UzBUN8tBZQJEiSRHtXBUF0=; t=1796718780; x=1797582780;
+	b=lOQpsmMEIcVGxb2LGKPehj+sKitfVhM3/s7EcwnFSuuYdf3NULHCm+y2otmAvkW3KVOna0TXocJ
+	Od6oVGr5Gc26Kb4zJ4PH4jIStvm2+R8cXftoXq+CEeNY3L+VK/4I3U8DJo2B1CtyFidujJQ+9weNA
+	425FhfUGcMMSDXVWeaNpksPzAdro8ZFObJ4SLCxv/NjQ0fuUkAzI9gGp6gRQOGoE2lq5ztjYpwKu7
+	wnFnt3PbVNuwvIk6mRQkVxHTm5mrKmhLcvsFgqB3yaEniA0bx2TJEXStUVAZ13UbYUx1gP1UAwwC5
+	u4ZfwrbcKoEtyduqbJBW5coIWkoTcUvhsRGw==;
 Received: from [167.220.238.219] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqcd-005w1B-7E;
-	Tue, 08 Dec 2026 03:32:27 -0500
+	id 1xaqcx-005w1B-AV;
+	Tue, 08 Dec 2026 03:32:47 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:28 +0530
-Subject: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
- callbacks to match their hotplug states
+Date: Tue, 08 Dec 2026 13:47:29 +0530
+Subject: [PATCH v2 11/15] powercap/dtpm_cpu, hotplug: Update name &
+ callback to match the hotplug state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
+Message-Id: <20261208-fix-cpuhp-state-names-v2-11-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
@@ -116,19 +116,19 @@ X-Spamd-Result: default: False [-2.30 / 15.00];
 	ALIAS_RESOLVED(0.00)[];
 	DKIM_TRACE(0.00)[outgoing.csail.mit.edu:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 762D04551E
+X-Rspamd-Queue-Id: 2FBA04551E
 X-Spamd-Bar: --
 X-MailFrom: srivatsa@csail.mit.edu
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
-Message-ID-Hash: 6VDPJ3MOFQJLL5NZ2L7TKZ3DC2UPB7PS
-X-Message-ID-Hash: 6VDPJ3MOFQJLL5NZ2L7TKZ3DC2UPB7PS
+Message-ID-Hash: BU3SZZF5M7HBCPETXP24PGJFKBTIOILI
+X-Message-ID-Hash: BU3SZZF5M7HBCPETXP24PGJFKBTIOILI
 X-Mailman-Approved-At: Tue, 08 Dec 2026 08:43:59 +0000
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/6VDPJ3MOFQJLL5NZ2L7TKZ3DC2UPB7PS/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/BU3SZZF5M7HBCPETXP24PGJFKBTIOILI/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -141,16 +141,17 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The CPU LED trigger registers its CPU hotplug callbacks at
-CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
-This is misleading because the 'starting' suffix denotes the earlier,
-interrupts-disabled STARTING section, and not the ONLINE section.
+The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
+at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
+is misleading because the 'offline' suffix denotes the (teardown-only
+state within the) ONLINE section, and not the PREPARE section where this
+callback actually runs.
 
-Rename it to "leds/trigger:online", following the naming convention
-documented in Documentation/core-api/cpu_hotplug.rst.
+Rename it to "dtpm_cpu:dead", following the naming convention documented
+in Documentation/core-api/cpu_hotplug.rst.
 
-Also, rename the registered CPU hotplug startup and teardown callbacks
-to match the states that they are associated with.
+Also, rename the registered CPU hotplug teardown callback to match the
+state that it is associated with.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
@@ -158,40 +159,33 @@ which gets reflected in sysfs output and instrumentation.
 Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/powercap/dtpm_cpu.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
-index 679323c2ccda..5e3cb6c98843 100644
---- a/drivers/leds/trigger/ledtrig-cpu.c
-+++ b/drivers/leds/trigger/ledtrig-cpu.c
-@@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
- 	.ops = &ledtrig_cpu_syscore_ops,
+diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
+index 21355db6419d..39dd07bf0380 100644
+--- a/drivers/powercap/dtpm_cpu.c
++++ b/drivers/powercap/dtpm_cpu.c
+@@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops = {
+ 	.release	 = pd_release,
  };
  
--static int ledtrig_online_cpu(unsigned int cpu)
-+static int ledtrig_cpu_online(unsigned int cpu)
+-static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
++static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
  {
- 	ledtrig_cpu(CPU_LED_START);
- 	return 0;
- }
+ 	struct dtpm_cpu *dtpm_cpu;
  
--static int ledtrig_prepare_down_cpu(unsigned int cpu)
-+static int ledtrig_cpu_offline(unsigned int cpu)
- {
- 	ledtrig_cpu(CPU_LED_STOP);
- 	return 0;
-@@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
- 
- 	register_syscore(&ledtrig_cpu_syscore);
- 
--	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
--				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
-+	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
-+				ledtrig_cpu_online, ledtrig_cpu_offline);
+@@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
+ 	 * callbacks at different moments when the CPU online mask is
+ 	 * consistent with the power numbers we want to update.
+ 	 */
+-	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offline",
+-				NULL, cpuhp_dtpm_cpu_offline);
++	ret = cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead",
++				NULL, cpuhp_dtpm_cpu_dead);
  	if (ret < 0)
- 		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
- 		       ret);
+ 		return ret;
+ 
 
 -- 
 2.43.0
