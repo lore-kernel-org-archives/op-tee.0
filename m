@@ -2,46 +2,46 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA4A606A31D
-	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:47:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D82606A680
+	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=lvow8P3Y
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=SoNj/7Or
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 7B5CE503B7
-	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:47:29 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id C858A503E2
+	for <op-tee@archiver.kernel.org>; Tue,  8 Dec 2026 08:47:58 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=lvow8P3Y;
+	dkim=fail reason="signature verification failed" (2048-bit key; unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=SoNj/7Or;
 	dkim-atps=neutral
 Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 280CE45311
-	for <op-tee@lists.trustedfirmware.org>; Tue,  8 Dec 2026 08:31:43 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 119CC45311
+	for <op-tee@lists.trustedfirmware.org>; Tue,  8 Dec 2026 08:32:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=+AmXj5DOrS6+ZhNdEvzz3dL9O4LHP2XUEMSzmNvFAu0=; t=1796718703; x=1797582703;
-	b=lvow8P3Yw2XNWK5GFxM98fQ7Ltt0D3mIzhjFK3Y38L7Jv4K/LJ+4sQtqZXe9JCINOEhSfv0IoEs
-	z8g1Ec1feSYlw5kKyh2J3O012k/qoS2VFupYv/IX5S942sdZDHqUoamFKiS2UM0LsRwbEG8hzQpQ6
-	4QokayYDrR8rgFPT9vw2Q/HX4d7jGPrDgOWyKv0fyiQBJ+kVZvbozEDXlVx75MvM7uoCDDX/sUh3i
-	RAhRwRwoxYTktWSSLVjUCDhcrrRSdKHLxM8DwciZBnt7pNZ2MKQ6d/libabTjbyT1Hi65GiOp1CgM
-	w9B9H7cB7wdpxghqbSN6bL+p2MBOgMgAUDMg==;
+	bh=u2nzvuMHmWu28/F3EENIh9KjMH5QBV8kUZIofvIZkE0=; t=1796718724; x=1797582724;
+	b=SoNj/7OrpNzeKpNzbPWoMKPLDPWU5bqY99/qV0zPQkNe2o3KX1YhbHCh/8q/GwpO60DVhkg+I+Q
+	ttgDQKYNTcojlPOpjUhrfIwG0B9g8uQwbCCtHaIAjJ+kMjqCqmHLCYQOgHIQwVefWG6FUxGWQonoT
+	CXIyF13+1Ov/hzKFitCec/+ePwTpzVts4Z2jTHj3juhyWqqW9+4giv8rf3PDefNJG6G6+5wGBIYfJ
+	uPXc0WjhoSPRvQftiCGTOG7YPKYZ9n0RyAmLFO6UaylwmsU5Km4NrmOJJKinp3DBWYiFYIBQcnTM4
+	MoCy+/DdCkmEBqD8B1ar0lDMpAG4FpUcGIpQ==;
 Received: from [167.220.238.219] (helo=[127.0.1.1])
 	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.95)
 	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xaqbi-005w1B-QI;
-	Tue, 08 Dec 2026 03:31:31 -0500
+	id 1xaqc1-005w1B-Ft;
+	Tue, 08 Dec 2026 03:31:49 -0500
 From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Tue, 08 Dec 2026 13:47:25 +0530
-Subject: [PATCH v2 07/15] firmware/arm_ffa, cpu/hotplug: Update name to
- match the hotplug state
+Date: Tue, 08 Dec 2026 13:47:26 +0530
+Subject: [PATCH v2 08/15] coresight, cpu/hotplug: Update name & callbacks
+ to match their hotplug states
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fix-cpuhp-state-names-v2-7-c358f263e6de@csail.mit.edu>
+Message-Id: <20261208-fix-cpuhp-state-names-v2-8-c358f263e6de@csail.mit.edu>
 References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 In-Reply-To: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
@@ -90,7 +90,7 @@ To: Jassi Brar <jassisinghbrar@gmail.com>,
 X-Mailer: b4 0.13.0
 X-Rspamd-Action: no action
 X-Spamd-Result: default: False [-2.30 / 15.00];
-	BAYES_HAM(-3.00)[100.00%];
+	BAYES_HAM(-3.00)[99.99%];
 	SUSPICIOUS_RECIPS(1.50)[];
 	DMARC_POLICY_ALLOW(-0.50)[mit.edu,none];
 	R_DKIM_ALLOW(-0.20)[outgoing.csail.mit.edu:s=test20231205];
@@ -116,19 +116,19 @@ X-Spamd-Result: default: False [-2.30 / 15.00];
 	ALIAS_RESOLVED(0.00)[];
 	DKIM_TRACE(0.00)[outgoing.csail.mit.edu:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 280CE45311
+X-Rspamd-Queue-Id: 119CC45311
 X-Spamd-Bar: --
 X-MailFrom: srivatsa@csail.mit.edu
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
-Message-ID-Hash: 6FZCG6VLI4FZ53ZEYGOYRADAUMPRUING
-X-Message-ID-Hash: 6FZCG6VLI4FZ53ZEYGOYRADAUMPRUING
+Message-ID-Hash: 525XTYCEPAORZVJP4KD3LDEJKTRSZLIK
+X-Message-ID-Hash: 525XTYCEPAORZVJP4KD3LDEJKTRSZLIK
 X-Mailman-Approved-At: Tue, 08 Dec 2026 08:43:50 +0000
 CC: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, coresight@lists.linaro.org, linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, Thara Gopinath <tgopinath@linux.microsoft.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/6FZCG6VLI4FZ53ZEYGOYRADAUMPRUING/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/525XTYCEPAORZVJP4KD3LDEJKTRSZLIK/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -141,35 +141,50 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The per-CPU interrupt callbacks are registered at CPUHP_AP_ONLINE_DYN,
-but the state is named "ffa/pcpu-irq:starting". This is misleading
-because the 'starting' suffix denotes the earlier, interrupts-disabled
-STARTING section, and not the ONLINE section.
+CPUHP_AP_ARM_CORESIGHT_ONLINE belongs to the ONLINE section, but the
+CoreSight state is named "arm/coresight-core:dying". This is misleading
+because the 'dying' suffix denotes the teardown-only states in the
+earlier, interrupts-disabled STARTING section, and not the ONLINE
+section.
 
-Rename it to "ffa/pcpu-irq:online", following the naming convention
-documented in Documentation/core-api/cpu_hotplug.rst.
+Rename it to "arm/coresight-core:offline" (since it only registers a
+teardown callback), following the naming convention documented in
+Documentation/core-api/cpu_hotplug.rst.
+
+Also, rename the registered CPU hotplug teardown callback to match the
+state that it is associated with.
 
 No functional change intended, except for the update to the name string,
 which gets reflected in sysfs output and instrumentation.
 
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 ---
- drivers/firmware/arm_ffa/driver.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hwtracing/coresight/coresight-core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/firmware/arm_ffa/driver.c b/drivers/firmware/arm_ffa/driver.c
-index ae8cc3a2ba2e..47429830afa3 100644
---- a/drivers/firmware/arm_ffa/driver.c
-+++ b/drivers/firmware/arm_ffa/driver.c
-@@ -2048,7 +2048,7 @@ static int ffa_init_pcpu_irq(void)
- 	if (!drv_info->notif_pcpu_wq)
- 		return -EINVAL;
+diff --git a/drivers/hwtracing/coresight/coresight-core.c b/drivers/hwtracing/coresight/coresight-core.c
+index d2f9c1fb77d9..cfddf21e29d8 100644
+--- a/drivers/hwtracing/coresight/coresight-core.c
++++ b/drivers/hwtracing/coresight/coresight-core.c
+@@ -2014,7 +2014,7 @@ static struct notifier_block coresight_cpu_pm_nb = {
+ 	.notifier_call = coresight_cpu_pm_notify,
+ };
  
--	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:starting",
-+	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "ffa/pcpu-irq:online",
- 				ffa_cpuhp_pcpu_irq_enable,
- 				ffa_cpuhp_pcpu_irq_disable);
+-static int coresight_dying_cpu(unsigned int cpu)
++static int coresight_cpu_offline(unsigned int cpu)
+ {
+ 	struct coresight_path *path;
+ 
+@@ -2039,8 +2039,8 @@ static int __init coresight_pm_setup(void)
+ 		return ret;
+ 
+ 	ret = cpuhp_setup_state_nocalls(CPUHP_AP_ARM_CORESIGHT_ONLINE,
+-					"arm/coresight-core:dying",
+-					NULL, coresight_dying_cpu);
++					"arm/coresight-core:offline",
++					NULL, coresight_cpu_offline);
+ 	if (ret)
+ 		cpu_pm_unregister_notifier(&coresight_cpu_pm_nb);
  
 
 -- 
