@@ -2,86 +2,86 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA73606A31A
-	for <op-tee@archiver.kernel.org>; Thu, 10 Dec 2026 17:53:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE009606A330
+	for <op-tee@archiver.kernel.org>; Thu, 10 Dec 2026 17:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=Iy8buHgX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KDSOhb1K
+	dkim=pass (2048-bit key) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=k86Qapnt;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XyVFclzL
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 5275D44A43
-	for <op-tee@archiver.kernel.org>; Thu, 10 Dec 2026 17:53:58 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 51A7C4DA3B
+	for <op-tee@archiver.kernel.org>; Thu, 10 Dec 2026 17:54:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=lists.trustedfirmware.org; s=2024; t=1796925238;
-	bh=Uj5eijf2wMRXQYM186LAoICZb5LsDQSlnCx805FS71Q=;
+	d=lists.trustedfirmware.org; s=2024; t=1796925267;
+	bh=JU/XDxCavAAqY9i95faE84JLf6VfqYd0dl69/FGy8uU=;
 	h=Date:In-Reply-To:References:Subject:To:CC:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From:Reply-To:From;
-	b=Iy8buHgX6W3BjvGzppvOBkVAOCOkiIw9BpOjW6DfAoBsjTWnc+6Ao6NOi5Wb2Ih5g
-	 JmD1B+sq37/Hu4yngOAkXSntbtiQ1pSmYPhxUzO9rl+N3h4V4D94ncrmtUp664+nZi
-	 HcxDspATFOOn5wcP6BGbm//nCaPQcnX9KcAY2NTmwHO3sH6mx0+fdNwa2FpjCV5JxS
-	 Updq+K9FQe0V1JaniOLdfK9rvg3xYglTptW1DByeCBRUspUDt1YBGn+XZF4pbRDnyj
-	 6GvDrTEjn86WMyPih23eMO6h3S+S/bMN3nUiN1YImpQ5iyIXw8tqM+SIJDTlYtGD/t
-	 d3ybl5NZCRHow==
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 0C018454E0
+	b=k86QapntuE9YoY/bVHt1gwoD404K7wLiU/jFPRVSLFNAGNTH2+C8PDOtFviJgtAGk
+	 42CxtIJvz2smK2xrWUbuK/A6BSMl98wXqrYI/6SoPRhjol49vK/Ey1LlbA03ekKdOB
+	 GpS5S2KUJHf70MOnTRF5Y6emJzTqIZQTlaNgTq+1LPEhss1mBc3IPHI7No74IleAN/
+	 g9urXd3i1kwZSUoRPn9CJbWNUAv4tPTYPi5MiQWRpqWwkJ9gz7LDhowhxz3Gg2437L
+	 nnGC2hmC4ux366osCTJ7ufsul+isxyROnCQKujsqBaTpKdBf1y2seNBfIT7Bn8Ny1F
+	 MhfmDAdaFokeA==
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 8A9F244E0B
 	for <op-tee@lists.trustedfirmware.org>; Thu, 10 Dec 2026 17:52:28 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KDSOhb1K;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XyVFclzL;
 	dkim-atps=neutral
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc07bcb7ebso560115e9.0
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bc1be418c4so536915e9.3
         for <op-tee@lists.trustedfirmware.org>; Thu, 10 Dec 2026 09:52:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796925147; x=1797529947; darn=lists.trustedfirmware.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=67hZ2DXa3XgPS+jAA+2lidRFIk+N7wdxWSZW7QN3qr0=;
-        b=KDSOhb1KbBd6GZe+fyUp/VMVGBJN9J7h5DcN0MRSuDFonB3X6hzjouuml+RrWxJ7Jg
-         JuzNctTU7Dh7n0Eh4XQthiJnVvNrYXUqb4fqenlOcdJWInUj/kPEOfJZZDwQ138dJTGl
-         Oau5RRCq5Y6AMWO65yJkylxzPip4A2aAta1UAcu7fDQgCL7zEVofgOH1hoBOAf2fAQsU
-         Ztk24HarAQiUcEQS1qItdzqS2egbtVGkPztKNR1D9jnvAEFfCt0o1GRGS9qV8K5lnMLK
-         yCBwLFXdkZu2q0FqaK6jVXxVJoePJGkjXCAdmctDEED9TgAXg0v7YZj4lzlRNQt5flp/
-         /11w==
+        bh=yXiiywiOulW7bagSOlu1vTvJpsDSOyFyLg7v7LpQdYI=;
+        b=XyVFclzLMRXgr098Py/+SJX2ArY/nX+n0AWcfv3bHfisZ4nIh//cx0Kn+958BIAi1G
+         ToEGINPk/bKR6eu12iA+OWcKN39kJLoAXj9s04GCnbRJyKA31TshXcy6lwLIQ803xuUZ
+         howNJyry4i3MLyahK+VH8jRiLy2JlD9pieMDIlIOLD/Wjo87eN/2V8885/Lae2Z8GZLa
+         qEpIAJon8QLjApKeN19BhCa8IV0JP5VYt8CtOsR2j1s5P9LYtU5ifpwnAVgc5rz9d+dd
+         J3WzxcfmiDY9RmWIyzv9QskfrBo/ox0gtaxW829ImmYUQ6cfb2dPIdLkIA6a728QqnHA
+         e7ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796925147; x=1797529947;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=67hZ2DXa3XgPS+jAA+2lidRFIk+N7wdxWSZW7QN3qr0=;
-        b=Qnmi/jRDg8BBQJbMykbtjMzM14/N5zRTpvbcJ83ABA4zkq9o3XwUFta15ilsawk4Wm
-         0p3lf6PQjD2RFMzYDZZyOi47sNgIC5QfJWttWn+umwWZ2jCHCK2d9mwUdhEFr5ToVDza
-         8oFBW52O02caV+I+OOJ2wQTdH4JI4LYuOCYPliGW1OblazdE9g0YGjwVzgfQExgYGRj9
-         oSG7o2FpmKeUqwEBP7Ml0k03o9hz6NQ1SB/Wc7ydU4OMTCs/6T/gZUi7mRMKXdFES8hE
-         fV0qqTx5UWtvY9ziMspaEfheAwTwAysDvejljOAz4aDYRyUCVZJEjRdRvmXCGW4bSRsy
-         UrGw==
-X-Forwarded-Encrypted: i=1; AL+hErE6X7PJWycS3+5/AOuNjRGltzxj2Rgvoi61MhscYSai2m6SZ1pPtOWXL38syh5Gb2Zhm2sYe18=@lists.trustedfirmware.org
-X-Gm-Message-State: APuU4Z8PgmddEWDjQ1CRmLfT0ZnsUAHUNxLzcQv0+J4cTteHTioYeJuf
-	IiPeRiTNfdwmYX3nYFpgesy7/Z1Ju5ezNZ+HAz+qD7M3jFFpW3hx3rQJ79VFX6byLDt/OB1URNW
-	zfF/qA7rKxqtmPbULNBzbsw==
-X-Received: from wmtf12.prod.google.com ([2002:a05:600c:8b4c:b0:4bc:1a56:a102])
+        bh=yXiiywiOulW7bagSOlu1vTvJpsDSOyFyLg7v7LpQdYI=;
+        b=TEV7s7m2IoAkzX2kLjXOiUrw/N/xJGvogMpeBH2hnGLAgoqZx5OL+5gxyY7lQcwImX
+         IZFZbEG7DRDTexbEIxbbAbJXunJtPN8zB0ZVmY6ga/IHMKXlXu02iiKHNN51wVA0apdG
+         Uyig1v6pcsea5IbiAngYCiBhFxwo97QLQ/B2xBV3IQVkcGXqZuOb/0tyC/JGm+gDXxqm
+         8SsNJyyECbMIQbMw46T7iKqthfKzmJ8un8Bwql0p1pPZ0h46fUzbfGtLOU1VVsJNhmHy
+         QcoLSoTFfY/gkJW2k4yV1vuaJ/GKXLyaWDVK2jw1cfqWEJNeQBvAOY1aN8SQXDovik0F
+         Essw==
+X-Forwarded-Encrypted: i=1; AL+hErG4sw2D7uO3ZVLvm9BpxiSsHVfsQMCu+q1fcIYPmfADbGjnFBICR/TfSzrecP1GrkLL1+Q7sLY=@lists.trustedfirmware.org
+X-Gm-Message-State: APuU4Z9fH8MXIbzx/C9N36uIRdo58FcFbkVuxgqqsTTHdqZraALzqGgz
+	u0xYsGMWL/dTnWYAuz7bmPercgEDnxpFSCpiRwRsHn2JJB2+P8IMSFdmHjnp0CLdT5iZPlxMlXu
+	1Q75udihCCDu76NQjAZdetg==
+X-Received: from wmbc19.prod.google.com ([2002:a7b:c013:0:b0:4a1:f1e1:c6d6])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:6c8f:b0:4bc:1aec:987d with SMTP id 5b1f17b1804b1-4bc27a2e318mr1394465e9.14.1796925146457;
- Thu, 10 Dec 2026 09:52:26 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:52:03 +0000
+ 2002:a05:600c:354b:b0:4bb:679a:86ee with SMTP id 5b1f17b1804b1-4bc27a4e4c5mr1805045e9.29.1796925147338;
+ Thu, 10 Dec 2026 09:52:27 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:52:04 +0000
 In-Reply-To: <20261210175209.224169-1-vdonnefort@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210175209.224169-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210175209.224169-4-vdonnefort@google.com>
-Subject: [PATCH v4 3/9] dma-contiguous: Expose rmem_cma_ops
+Message-ID: <20261210175209.224169-5-vdonnefort@google.com>
+Subject: [PATCH v4 4/9] dt-bindings: reserved-memory: Add lendable-dma-pool
 To: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
 	akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org,
 	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 X-Rspamd-Action: no action
-X-Spamd-Result: default: False [-0.70 / 15.00];
-	BAYES_HAM(-3.00)[99.99%];
+X-Spamd-Result: default: False [-0.64 / 15.00];
+	BAYES_HAM(-2.94)[99.73%];
 	SUSPICIOUS_RECIPS(1.50)[];
 	MID_CONTAINS_FROM(1.00)[];
 	MV_CASE(0.50)[];
 	DMARC_POLICY_ALLOW(-0.50)[google.com,reject];
-	FORGED_SENDER(0.30)[vdonnefort@google.com,32uyaawokbnmmufeevwfikxffxcv.tfdfg-kvvczjkj.kiljkvuwzidnriv.fix@flex--vdonnefort.bounces.google.com];
+	FORGED_SENDER(0.30)[vdonnefort@google.com,32-yaawokbnqnvgffwxgjlyggydw.ugegh-lwwdaklk.ljmklwvxajeosjw.gjy@flex--vdonnefort.bounces.google.com];
 	R_DKIM_ALLOW(-0.20)[google.com:s=20260707];
 	R_SPF_ALLOW(-0.20)[+ip4:209.85.128.0/17:c];
 	MIME_GOOD(-0.10)[text/plain];
@@ -95,26 +95,26 @@ X-Spamd-Result: default: False [-0.70 / 15.00];
 	ASN(0.00)[asn:15169, ipnet:209.85.128.0/17, country:US];
 	PREVIOUSLY_DELIVERED(0.00)[op-tee@lists.trustedfirmware.org];
 	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[vdonnefort@google.com,32uyaawokbnmmufeevwfikxffxcv.tfdfg-kvvczjkj.kiljkvuwzidnriv.fix@flex--vdonnefort.bounces.google.com];
+	FROM_NEQ_ENVFROM(0.00)[vdonnefort@google.com,32-yaawokbnqnvgffwxgjlyggydw.ugegh-lwwdaklk.ljmklwvxajeosjw.gjy@flex--vdonnefort.bounces.google.com];
 	TO_DN_SOME(0.00)[];
 	ALIAS_RESOLVED(0.00)[];
 	NEURAL_HAM(-0.00)[-1.000];
 	DWL_DNSWL_BLOCKED(0.00)[google.com:dkim];
-	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.128.70:from];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[209.85.128.72:from];
 	TAGGED_RCPT(0.00)[dt];
-	RCVD_IN_DNSWL_NONE(0.00)[209.85.128.70:from]
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.128.72:from]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 0C018454E0
+X-Rspamd-Queue-Id: 8A9F244E0B
 X-Spamd-Bar: /
-Message-ID-Hash: W7ETBUY5YFQTJBCYPGCLID2ZTRTCFGZK
-X-Message-ID-Hash: W7ETBUY5YFQTJBCYPGCLID2ZTRTCFGZK
-X-MailFrom: 32uYaawoKBnMmUfeeVWfikXffXcV.Tfdfg-kVVcZjkj.kiljkVUWZidnRiV.fiX@flex--vdonnefort.bounces.google.com
+Message-ID-Hash: SUD33BXSOHDF5I2YJH47HV3NM2O4XCSO
+X-Message-ID-Hash: SUD33BXSOHDF5I2YJH47HV3NM2O4XCSO
+X-MailFrom: 32-YaawoKBnQnVgffWXgjlYggYdW.Ugegh-lWWdaklk.ljmklWVXajeoSjW.gjY@flex--vdonnefort.bounces.google.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
 CC: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/W7ETBUY5YFQTJBCYPGCLID2ZTRTCFGZK/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/SUD33BXSOHDF5I2YJH47HV3NM2O4XCSO/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -129,55 +129,81 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose rmem_cma_ops via a kernel/dma-private header so the upcoming
-lendable-dma-pool reserved-memory handler can wrap the CMA callbacks
-instead of duplicating them.
+Add bindings for the "lendable-dma-pool" reserved-memory CMA pool, used
+to dynamically unmap pages from the kernel direct map before lending
+them to a secure world.
 
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- kernel/dma/contiguous.c |  4 +++-
- kernel/dma/contiguous.h | 10 ++++++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
- create mode 100644 kernel/dma/contiguous.h
+ .../reserved-memory/lendable-dma-pool.yaml    | 58 +++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
 
-diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
-index 90937dc7c627..22d6e54aea35 100644
---- a/kernel/dma/contiguous.c
-+++ b/kernel/dma/contiguous.c
-@@ -46,6 +46,8 @@
- #include <linux/cma.h>
- #include <linux/nospec.h>
- 
-+#include "contiguous.h"
-+
- #ifdef CONFIG_CMA_SIZE_MBYTES
- #define CMA_SIZE_MBYTES CONFIG_CMA_SIZE_MBYTES
- #else
-@@ -578,7 +580,7 @@ static int __init rmem_cma_setup(unsigned long node, struct reserved_mem *rmem)
- 	return 0;
- }
- 
--static const struct reserved_mem_ops rmem_cma_ops = {
-+const struct reserved_mem_ops rmem_cma_ops = {
- 	.node_validate  = rmem_cma_validate,
- 	.node_fixup	= rmem_cma_fixup,
- 	.node_init	= rmem_cma_setup,
-diff --git a/kernel/dma/contiguous.h b/kernel/dma/contiguous.h
+diff --git a/Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml b/Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
 new file mode 100644
-index 000000000000..9b1fdbfc794f
+index 000000000000..6c9aef45eff2
 --- /dev/null
-+++ b/kernel/dma/contiguous.h
-@@ -0,0 +1,10 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _KERNEL_DMA_CONTIGUOUS_H
-+#define _KERNEL_DMA_CONTIGUOUS_H
++++ b/Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
+@@ -0,0 +1,58 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/reserved-memory/lendable-dma-pool.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+#ifdef CONFIG_OF_RESERVED_MEM
-+struct reserved_mem_ops;
-+extern const struct reserved_mem_ops rmem_cma_ops;
-+#endif
++title: /reserved-memory Lendable DMA Pool
 +
-+#endif /* _KERNEL_DMA_CONTIGUOUS_H */
++maintainers:
++  - Vincent Donnefort <vdonnefort@google.com>
++
++description: |
++  This indicates a region of memory meant to be used as a pool of DMA buffers
++  that can be dynamically unmapped from the kernel direct map (e.g. before
++  lending to a secure world such as via Arm FF-A).
++
++  On architectures where the direct map cannot be arbitrarily modified at
++  runtime (such as arm64 without rodata=on), the operating system ensures this
++  pool is mapped using last-level (PTE) page table entries.
++
++  The reusable property must be set, and no-map must not be set.
++
++allOf:
++  - $ref: reserved-memory.yaml
++
++properties:
++  compatible:
++    const: lendable-dma-pool
++
++  linux,cma-default:
++    type: boolean
++    description: >
++      If this property is present, then Linux will use the region for
++      the default pool of the contiguous memory allocator.
++
++  no-map: false
++
++required:
++  - compatible
++  - reusable
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    reserved-memory {
++        #address-cells = <1>;
++        #size-cells = <1>;
++        ranges;
++
++        linux,cma {
++            compatible = "lendable-dma-pool";
++            reusable;
++            size = <0x4000000>;
++            alignment = <0x200000>;
++            linux,cma-default;
++        };
++    };
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
