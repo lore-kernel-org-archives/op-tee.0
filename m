@@ -2,56 +2,56 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41680606A325
-	for <op-tee@archiver.kernel.org>; Fri, 11 Dec 2026 10:43:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EAA606A31A
+	for <op-tee@archiver.kernel.org>; Fri, 11 Dec 2026 10:44:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=ak9onYm4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGpJio0N
+	dkim=pass (2048-bit key) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=EkqxclW6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFDK2+8
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 94DCE50373
-	for <op-tee@archiver.kernel.org>; Fri, 11 Dec 2026 10:43:38 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 0239E50369
+	for <op-tee@archiver.kernel.org>; Fri, 11 Dec 2026 10:44:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=lists.trustedfirmware.org; s=2024; t=1796985818;
-	bh=pfmBh/bJHj0GWict6nkCgjdV03C1Kt32AkIxpoNYmZI=;
+	d=lists.trustedfirmware.org; s=2024; t=1796985847;
+	bh=sBfsXdbLUGGoFj9bJ+8HnuCLrXEiBJLELh+9KZK/Dyk=;
 	h=To:Subject:Date:In-Reply-To:References:CC:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From:Reply-To:From;
-	b=ak9onYm4VCYsTiOb5p9tv1mAtqBSR+X/WFPTcak822wRIJ+PdjWRI0VOZWqn2jURl
-	 UbThuI8v7yMPNuPMeLxP4AedO22KpwAj+NYawlQdTC3TQzUFrjy8l/ARWQ7rkeUu3p
-	 6vtByn0SnpRY+xMkjkO/lgaeYokqxJyMvKf3Iph5goQvUlcUzP7pqt8SgSQbf/YaLQ
-	 WcOEuhlKY+ZTAD0nPGzMdnsE4iL4O1qwFnTkYScgLSEWtSD2eilPkHKUq7gW6WTDLA
-	 Ggi80Q/dGOZsg+ICXXSAlNITyzhbXK6fnSBfrDEDayG8YqKKp8Hgc4MDzgRY9GIb5W
-	 /Q27GTqep044w==
+	b=EkqxclW6fPG8TMvBFJYbQ59gry5Q44WYWYHOCLvWkDoWZ30yH94A/L9SGr5yEeOsz
+	 lA0goNEdjG9wmH68tyu7XkcgdoT9cBGrKCV9eV7e/MZwcG5NoZHpF3/bHqfEAqpcd4
+	 Ok/pokXMtiQZdia3gM5QuO8earbCAVw6qhJ+k4JNCH4ODYHft+M6nCd1o6e8aYuZiX
+	 d+ktigIoIl5ZVGwfgw3So3yoMucie/qgJgmCiNqbjuSjggQncdUHBgfUqAnUSXY+Om
+	 VBYsP4nCjc8WV7M2qDXIuKafrthVYuyjeAA+v0PobaJLLAD48gHq994xF5htYwD1RO
+	 5e8h93CgQexJg==
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id BD2C95037B
-	for <op-tee@lists.trustedfirmware.org>; Fri, 11 Dec 2026 10:42:27 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id F03BE50373
+	for <op-tee@lists.trustedfirmware.org>; Fri, 11 Dec 2026 10:42:34 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGpJio0N;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFDK2+8;
 	dkim-atps=neutral
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1DBC8456D2;
-	Fri, 11 Dec 2026 10:42:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968881F0092B;
-	Fri, 11 Dec 2026 10:42:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7626742E1B;
+	Fri, 11 Dec 2026 10:42:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA291F0093B;
+	Fri, 11 Dec 2026 10:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985747;
-	bh=PuCmrXtY0FR9q8BkR05HpASwaSKOkgwtrZydBOj3894=;
+	s=k20260515; t=1796985754;
+	bh=HzD0KDVvoXscuLS9fpyIEyBkjhP5WyZEMYkTtlib/pE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FGpJio0NuOh0H9mIDKacvQdfWPoCwyQHW1J9gPuG0kHkeabFL4mD6WKjjo78/8Fau
-	 Y33149WG+pOol2tkItYX8AWbXiz/ayUDQug4SwY4q0eSUldYhwTFofSyQzEaQParwI
-	 7NBgEOmm7x/wCITn2aCbr0HTztEo8DRIAZzp3t8caaVWJaMbCSf0AJH34R+8ZL9KJc
-	 xdwkkV5xv1+ku4NbAFbDY0gpjosG+gRvOjG+0IWzsGUHQcEQZhsk2uJPv4v2U2rSO6
-	 H/yVpRSew6LM2SsB1gEbJvflYVgI/cG5hBhenytKqEzCl3ZCnAvLpsbl07EUtLh1pd
-	 NoGIEnJuAWXEQ==
+	b=WzFDK2+8Trn237Jg12tyB4laNEb2wJmhN7MhXBBs94YIMGimsUPkK6oa7fokBY5MB
+	 1ZPyTKv/GKcOuVbAbyELtvgCCS/1DPwTZEsw3sniGnO4wjzO5ESesLq6Qk52zFKnN9
+	 V7VHPrh0cRQewzC9hK3I18zK1lqoen3vA586VT8hYHKElHYz+kES8MtB34Ved/8WhL
+	 ll4BMlLqeZfLEmdIMmmxpuJPHF6gL9Fmq+ikRXwrUX+S1KB+0IKqye+5w+cfCTeqWV
+	 IeLutnQuG2H342opZwnv9BH38Hlp+cSAdYw/JaNp6aW+QIuKJVBNfuJjFsR2G3l6jV
+	 jEHNE2ROgPKqA==
 To: lee@kernel.org,
 	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
 	Jens Wiklander <jenswi@kernel.org>,
 	Sumit Garg <sumit.garg@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
 	op-tee@lists.trustedfirmware.org
-Subject: [PATCH 03/10] tee: qcomtee: Validate QTEE message buffer offsets and sizes
-Date: Fri, 11 Dec 2026 10:40:32 +0000
-Message-ID: <20261211104200.3403178-4-lee@kernel.org>
+Subject: [PATCH 04/10] tee: qcomtee: Defer tee_device_register() until probe initialisation completes
+Date: Fri, 11 Dec 2026 10:40:33 +0000
+Message-ID: <20261211104200.3403178-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211104200.3403178-1-lee@kernel.org>
 References: <20261211104200.3403178-1-lee@kernel.org>
@@ -69,32 +69,33 @@ X-Spamd-Result: default: False [-5.60 / 15.00];
 	R_DKIM_ALLOW(-0.20)[kernel.org:s=k20260515];
 	MIME_GOOD(-0.10)[text/plain];
 	RCVD_IN_DNSWL_LOW(-0.10)[172.234.252.31:from];
-	ARC_NA(0.00)[];
 	TO_DN_SOME(0.00)[];
+	ARC_NA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	ASN(0.00)[asn:63949, ipnet:172.234.224.0/19, country:SG];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
+	NEURAL_HAM(-0.00)[-0.992];
 	DWL_DNSWL_BLOCKED(0.00)[kernel.org:dkim];
-	NEURAL_HAM(-0.00)[-1.000];
 	FROM_EQ_ENVFROM(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	RCPT_COUNT_SEVEN(0.00)[8];
 	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_LAST(0.00)[];
+	DNSWL_BLOCKED(0.00)[100.103.45.18:received];
 	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
 	DKIM_TRACE(0.00)[kernel.org:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: BD2C95037B
+X-Rspamd-Queue-Id: F03BE50373
 X-Spamd-Bar: -----
-Message-ID-Hash: GRN6D6HUKN4K6UWDELUVRFZ4KTYVU3WA
-X-Message-ID-Hash: GRN6D6HUKN4K6UWDELUVRFZ4KTYVU3WA
+Message-ID-Hash: RW6WZYKYZ6R43JMQH2URP6ZF55ZDJGNQ
+X-Message-ID-Hash: RW6WZYKYZ6R43JMQH2URP6ZF55ZDJGNQ
 X-MailFrom: lee@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
 CC: linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/GRN6D6HUKN4K6UWDELUVRFZ4KTYVU3WA/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/RW6WZYKYZ6R43JMQH2URP6ZF55ZDJGNQ/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -109,106 +110,58 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-qcomtee_update_args() copies output buffers using the offset and size
-returned in the QTEE message without checking that the size fits in the
-caller's destination buffer or that offset + size stays within
-oic->in_msg.size.  Similarly, qcomtee_prepare_args() parses callback
-arguments from oic->out_msg without validating the total argument count
-or checking that each buffer's offset + size fits within
-oic->out_msg.size.
+qcomtee_probe() registers qcomtee->teedev before allocating
+qcomtee->wq, opening qcomtee->ctx, initialising
+qcomtee->xa_local_objects, and querying the QTEE version.  If user
+space opens the device during that window, ioctls can dereference the
+uninitialised workqueue or xarray.
 
-Validate buffer sizes, offsets (using check_add_overflow()), and
-callback argument counts against the backing message and caller buffer
-bounds.
+Register qcomtee->teedev only after all driver state is initialised,
+and close qcomtee->ctx on the registration error path.
 
 Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
-Closes: https://sashiko.dev/#/bug/linux-d85a2dc7-1b6f-419e-9487-a52f763aeb3f
+Closes: https://sashiko.dev/#/bug/linux-3f8363f0-a31c-45d7-93bd-4688fa9eb7f1
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/tee/qcomtee/core.c | 54 ++++++++++++++++++++++++++++++++------
- 1 file changed, 46 insertions(+), 8 deletions(-)
+ drivers/tee/qcomtee/call.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/tee/qcomtee/core.c b/drivers/tee/qcomtee/core.c
-index 2f85fbaad4f6..8567d2954a31 100644
---- a/drivers/tee/qcomtee/core.c
-+++ b/drivers/tee/qcomtee/core.c
-@@ -495,11 +495,23 @@ static int qcomtee_update_args(struct qcomtee_arg *u,
+diff --git a/drivers/tee/qcomtee/call.c b/drivers/tee/qcomtee/call.c
+index c891226fb626..bc8c8aa02bda 100644
+--- a/drivers/tee/qcomtee/call.c
++++ b/drivers/tee/qcomtee/call.c
+@@ -726,10 +726,6 @@ static int qcomtee_probe(struct platform_device *pdev)
  
- 	ob = ib;
- 	qcomtee_arg_for_each_output_buffer(i, u) {
-+		size_t offset = msg->args[ob].b.offset;
-+		size_t size = msg->args[ob].b.size;
-+		size_t end;
- 		void *msgptr; /* Address of buffer payload: */
-+
-+		if (size > u[i].b.size ||
-+		    check_add_overflow(offset, size, &end) ||
-+		    end > oic->in_msg.size) {
-+			ret = -EINVAL;
-+			ob++;
-+			continue;
-+		}
-+
- 		/* QTEE can override the size to a smaller value. */
--		u[i].b.size = msg->args[ob].b.size;
-+		u[i].b.size = size;
+ 	qcomtee->teedev = teedev;
+ 	qcomtee->pool = pool;
+-	err = tee_device_register(qcomtee->teedev);
+-	if (err)
+-		goto err_unreg_teedev;
+-
+ 	platform_set_drvdata(pdev, qcomtee);
+ 	/* Start async wq. */
+ 	async_wq = alloc_ordered_workqueue("qcomtee_wq", 0);
+@@ -757,6 +753,10 @@ static int qcomtee_probe(struct platform_device *pdev)
+ 				      QCOMTEE_FEATURE_VER_OP_GET_QTEE_ID,
+ 				      &qcomtee->qtee_version);
  
--		msgptr = qcomtee_msg_offset_to_ptr(msg, msg->args[ob].b.offset);
-+		msgptr = qcomtee_msg_offset_to_ptr(msg, offset);
- 		/* Userspace client or kernel client!? */
- 		if (!(u[i].flags & QCOMTEE_ARG_FLAGS_UADDR))
- 			memcpy(u[i].b.addr, msgptr, u[i].b.size);
-@@ -545,17 +557,43 @@ static int qcomtee_prepare_args(struct qcomtee_object_invoke_ctx *oic)
- 	/* Use the output message buffer in 'oic'. */
- 	msg = oic->out_msg.addr;
- 
-+	if (qcomtee_msg_args(msg) > QCOMTEE_ARGS_MAX ||
-+	    struct_size(msg, args, qcomtee_msg_args(msg)) > oic->out_msg.size) {
-+		oic->u[0].type = QCOMTEE_ARG_TYPE_INV;
-+		return -EINVAL;
-+	}
++	err = tee_device_register(qcomtee->teedev);
++	if (err)
++		goto err_close_ctx;
 +
- 	qcomtee_msg_for_each_input_buffer(i, msg) {
--		oic->u[i].b.addr =
--			qcomtee_msg_offset_to_ptr(msg, msg->args[i].b.offset);
--		oic->u[i].b.size = msg->args[i].b.size;
-+		size_t offset = msg->args[i].b.offset;
-+		size_t size = msg->args[i].b.size;
-+		size_t end;
-+
-+		if (check_add_overflow(offset, size, &end) ||
-+		    end > oic->out_msg.size) {
-+			oic->u[i].b.addr = NULL;
-+			oic->u[i].b.size = 0;
-+			ret = -EINVAL;
-+		} else {
-+			oic->u[i].b.addr = qcomtee_msg_offset_to_ptr(msg, offset);
-+			oic->u[i].b.size = size;
-+		}
- 		oic->u[i].type = QCOMTEE_ARG_TYPE_IB;
- 	}
+ 	pr_info("QTEE version %u.%u.%u\n",
+ 		QTEE_VERSION_GET_MAJOR(qcomtee->qtee_version),
+ 		QTEE_VERSION_GET_MINOR(qcomtee->qtee_version),
+@@ -764,6 +764,8 @@ static int qcomtee_probe(struct platform_device *pdev)
  
- 	qcomtee_msg_for_each_output_buffer(i, msg) {
--		oic->u[i].b.addr =
--			qcomtee_msg_offset_to_ptr(msg, msg->args[i].b.offset);
--		oic->u[i].b.size = msg->args[i].b.size;
-+		size_t offset = msg->args[i].b.offset;
-+		size_t size = msg->args[i].b.size;
-+		size_t end;
-+
-+		if (check_add_overflow(offset, size, &end) ||
-+		    end > oic->out_msg.size) {
-+			oic->u[i].b.addr = NULL;
-+			oic->u[i].b.size = 0;
-+			ret = -EINVAL;
-+		} else {
-+			oic->u[i].b.addr = qcomtee_msg_offset_to_ptr(msg, offset);
-+			oic->u[i].b.size = size;
-+		}
- 		oic->u[i].type = QCOMTEE_ARG_TYPE_OB;
- 	}
+ 	return 0;
  
++err_close_ctx:
++	teedev_close_context(qcomtee->ctx);
+ err_dest_wq:
+ 	destroy_workqueue(qcomtee->wq);
+ err_unreg_teedev:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
