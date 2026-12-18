@@ -2,201 +2,388 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF94B606A31D
-	for <op-tee@archiver.kernel.org>; Thu, 17 Dec 2026 16:39:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73C2606A32D
+	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 07:08:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hURSSU1g;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hURSSU1g
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=pR/OIWoi;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsWNU2d3
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 4F45244F5D
-	for <op-tee@archiver.kernel.org>; Thu, 17 Dec 2026 16:39:35 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id EE51150372
+	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 07:08:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=lists.trustedfirmware.org; s=2024; t=1797577698;
+	bh=FVf2oPIMh01hnMstY8raWHzP5LIsGo5o6weYPoSl5LA=;
+	h=Subject:To:In-Reply-To:References:Date:CC:List-Id:List-Archive:
+	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
+	 From:Reply-To:From;
+	b=pR/OIWoi1UAMYqJP0ti/8ckCLYKDK3rM+1jSBWpYsIyMoLLJpqTi0Qhb2TvZ21kc7
+	 HMFGidU6lKdE/y0tty1ZN3nxxznVURdXcoQ6S8raGjc0TyE4FEX7W+4ADlLEeSxcKq
+	 8ABdkHNtVEuVfSGE0LFPBaaD7LtPUIbrjiCyat9iBSVaJMM4gZ1CJUZW7/axEzn7CD
+	 tf8FFKRMg985kH1h6haU5jdnHSsQ3VyQfzOBSqcCV5A0RGeVikNq5H4BNHvy2zYSXx
+	 QwHqrvxdFBRgxQ8aMDKhzgubZAIv92uwEFvGoa+jAa4aO9Cn6fCj8GdlBOjI4YWuQV
+	 l6EqfwrRq55+g==
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 5686A4388E
+	for <op-tee@lists.trustedfirmware.org>; Fri, 18 Dec 2026 07:08:12 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=fail reason="signature verification failed" (1024-bit key; unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hURSSU1g;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=hURSSU1g;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsWNU2d3;
 	dkim-atps=neutral
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012033.outbound.protection.outlook.com [52.101.66.33])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id B79DC50380
-	for <op-tee@lists.trustedfirmware.org>; Thu, 17 Dec 2026 16:39:09 +0000 (UTC)
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=dqKY/48HNOEw7OoOdfL4t014MqzGagkZX4ovlpjFFoSKayDV2yyhQBOuC8sfi6Mz/XnDzwGGAH0WZ4dYt3BvrCrjrSzIwzRcCkPR5F+D9snyrBN447mUuEH7+PjByn4h0HyuRzc1ocjkDB2gcix7NVw/b0sYE3O2gclFI3cH21RxmHlEnWBOw5d550CPEha/e/ef+2rd9sCwGtbmb1U1JG7hyTTyQIkVwsstW1dyLToWJ7CxKyMijqhF3TTGjytB/8bjo5KA0wkbAtXlZEAKwBm8FSrr/VQgMRKxHC9D7AUrIPUNmk+LGVbYnSszWSJHssqbL3q7xZA0fNhsxUQHQA==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FuznsDhj30i31Q6IeWcHx16Cr0xO38MDsxRVdHzLJFU=;
- b=D5SJnumIjkB8toUtKhOAbZchf+kl8Po8iABiw6YV5UexhjJEbECUsLmRMEW1Y5dHRbDXICmV6VMCAoeSlauf6eNbxF0EE+Z9FPM5f4+Xq1tE1cFqcpQ/LkyOx/LM/oGTumkFVpSLV3ovdKIRgSKUBwb13Wb2I8slkI1Ef7V6lbQXGnlfEY1Aab85xCKxIlfVpavEx7vfVhzQ5qjPlB5VQG+Xb7NZLtD+RZWHyQPj7agN10ZfL7kvc7zGwHM+B9t9wcdNzz5IpJ6eXm+/vRyLpyrb1rR5o0qkcFJsgkv3m+IGLTAsq9cHbJSPAFWGtiPHuDfBGsuXTwwnwuMun4VJkQ==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=lists.trustedfirmware.org
- smtp.mailfrom=arm.com; dmarc=pass (p=none sp=none pct=100) action=none
- header.from=arm.com; dkim=pass (signature was verified) header.d=arm.com;
- arc=pass (0 oda=1 ltdi=1 spf=[1,1,smtp.mailfrom=arm.com]
- dkim=[1,1,header.d=arm.com] dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FuznsDhj30i31Q6IeWcHx16Cr0xO38MDsxRVdHzLJFU=;
- b=hURSSU1gUyTGJPJ7IN5UKZTGfwiXg78bF0gdNH2yP0iSl4q4ycXfp2Orn6XxILQ6dMqgQwJ8Lnk+yHkQynx1arYhHAIXlayDqOp1Kq8z+dMq1OUOQe/9a0qM+bNeeJFWllKBRnr1Z8mYXpQiMhQUAct1wAbz4SaS+KEfnhO+8Ho=
-Received: from PA7P264CA0063.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:2de::18)
- by GV1PR08MB8378.eurprd08.prod.outlook.com (2603:10a6:150:a7::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
- 2026 16:39:05 +0000
-Received: from MAD0EPF000008C2.eurprd05.prod.outlook.com
- (2603:10a6:102:2de:cafe::43) by PA7P264CA0063.outlook.office365.com
- (2603:10a6:102:2de::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 16:39:05 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MAD0EPF000008C2.mail.protection.outlook.com (10.167.241.198) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Thu, 17 Dec 2026 16:39:04 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Lxa11znYneXuPF2e79e93wIs/E2zdMXm3KLafbjLS0+nL1o5hG3gBRvP9iAxy8eDRPxOcxLBs08vHkQeI+9P7k6/Kt/yQsDsSC3nU1Oop+oygcISUBgGauM3CNw1vdY49GFQ+KsoB5drUERJAY74wF9ukK7eSvqBd4VGm+umj259Ljg3WVoB+NIVU3DsB2Auco+IgXfqKOImn3Wo/3iAy58xm1GWgvHuPKxzc4PWB2ouSe42ttAARQtOKGVMUlkawBnY7uSgy0Bf5S0F6iburYFvTfvedm8wYnK0oY8T/tgfNQ6dgXs0MEpYQtuO9B//l9pXVgxE9PDB8g6zF5nRlg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FuznsDhj30i31Q6IeWcHx16Cr0xO38MDsxRVdHzLJFU=;
- b=IdUAA0h6kZcIYJMUdRPIxER5nfw/FK+Qos4txqKppPXUAszD5bgtLBjW33ipO6VnOCEklPGK25p5D3UseuxAOrj7+c5SgVfE2NwPNLP+z7plDt/d4J0zQ4G3/xyitlJoWvQePoJ66E6x2pf+VxCcylya4OoEoAH0DXAarK+Vr00QKuNS3qVYlGe/MMoysnVZwwNGvHuBhsQzIgTTEOYJF89y8r6wK0DY1qhj7As7gnHn+k0hp2HOiCiMBq6ZqeeNNd8h0cjLYo0Unp65x7TdAhjMhIxHjdckzpWj+k61Usm0VZTYvtmqDGXy+5UlC00iy8du1DOwcI4Unz1uPW29Kg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FuznsDhj30i31Q6IeWcHx16Cr0xO38MDsxRVdHzLJFU=;
- b=hURSSU1gUyTGJPJ7IN5UKZTGfwiXg78bF0gdNH2yP0iSl4q4ycXfp2Orn6XxILQ6dMqgQwJ8Lnk+yHkQynx1arYhHAIXlayDqOp1Kq8z+dMq1OUOQe/9a0qM+bNeeJFWllKBRnr1Z8mYXpQiMhQUAct1wAbz4SaS+KEfnhO+8Ho=
-Received: from VI3PR08MB011133.eurprd08.prod.outlook.com
- (2603:10a6:800:378::15) by DBBPR08MB10410.eurprd08.prod.outlook.com with HTTP
- via P2P; Thu, 17 Dec 2026 16:38:31 +0000
-Received: from VI3PR08MB011133.eurprd08.prod.outlook.com
- ([fe80::71e5:cea7:824:205d]) by VI3PR08MB011133.eurprd08.prod.outlook.com
- ([fe80::71e5:cea7:824:205d%4]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 16:38:31 +0000
-From: Dan Handley <Dan.Handley@arm.com>
-To: "op-tee@lists.trustedfirmware.org" <op-tee@lists.trustedfirmware.org>
-Subject: Significant updates to the TF.org security incident handling process
-Thread-Topic: Significant updates to the TF.org security incident handling
- process
-Thread-Index: AQHdjkT1xr/XXW4vrECWAzsrGZ0QXA==
-Date: Thu, 17 Dec 2026 16:38:31 +0000
-Message-ID: 
- <VI3PR08MB0111332EDDC4A6F796F4CFF861FD5D2@VI3PR08MB011133.eurprd08.prod.outlook.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-GB
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-reactions: allow
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic: 
-	VI3PR08MB011133:EE_|DBBPR08MB10410:EE_|MAD0EPF000008C2:EE_|GV1PR08MB8378:EE_
-client-request-id: a3d9e81c-9692-4acd-a814-0b7a4febc25e
-request-id: 6b22d3c8-bb4b-432f-f447-08df5c5c2fc6
-X-MS-Office365-Filtering-Correlation-Id: ffe6b244-c214-40d5-9a85-08df5c5c4386
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted: 
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|8096899003|13003099007|38070700021|18002099003|261026121527099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info-Original: 
- ym3LqWeEkETo7w9wTXsinxL0QHvqn757TQsWm1AmzuAWDfLoZ+0rEDO6IZU1OK1N4cVvvRnGSTaAeyHG3N0VVdDtnKNA/lWNrIFJ9MuMljwcQ3MO85B9uFQa2SeN7M5U5zVtCBVYvH7t2sJmnnC0iljEBu1mVJNgt4H2l2OVxrc/VKRu38IazjLbD5vVOMckdnEE+JZLUzogffl5AEKGaoM9bcHYt3T4jJm1wy5lhacCRd9XqAw0uY+7IiZqQWcCWIzyaCcCPDvzcCW6ux4NqN6/nOW+icJI/43AgP2o+MYIy5mv/kyC3OgYXd8WUt+RS96priqhnmD2TYjQ2Up+SizgrgDf316wQvfbV/EzXecAqB07cxUDp+LUqWpbVlLECOAg7udcayP83ulNGdh453dtaGFrmArNz7Bp4om2CbykD5b88J7OYxuCAG7kC/RTWTD4bTGMwLnCa/xqEazk7Vxwd3+hpK3xxtNPpSaA4eHJhKDw1F0Lh4/yPFNPHIk56hzj7xKkqAwnrp/3vtQKnEk/G6lfayyg36QP0wojLlToTWLY1LOvmyuo0sgY1MKrhTdnTazAY+qryy0ySl1asAfUvHYofl9sTb+ef8gWTV1PfJz9PlFg2w7WiM17tM+eEyTCbilDjAQnspFKAruIxKgKcx++a2VYTrolP2re5NUzb6OCFZyxbNTuzNiKN4iQTmsTuxu/wd4VSHEK2cbU1HnHN6d7wg2g9dBqu4krQe4=
-X-Forefront-Antispam-Report-Untrusted: 
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(8096899003)(13003099007)(38070700021)(18002099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9A7C0457F7;
+	Fri, 18 Dec 2026 07:08:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639151F000D9;
+	Fri, 18 Dec 2026 07:07:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797577691;
+	bh=I6TKy5OQm5KJX3EV4BLBR6eC7Ocj7exfzmq8Nws1Tp4=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=UsWNU2d3avG0Y8OG1HepkNAUUXro8It1u//t4xlNIr/5BkDu7F8Og+jnoKQh5NAyx
+	 UIj260rPYnVUtQqcXjgf3+BgLXyO2GiQFf34I8wY6Irw+rNf7MZVjZjxdHbvs2EoTa
+	 0T95F6GC8MjqMGR86CYyYuRSvZtnbrHx2qAHHxjqbjq+DvwNo9c6dnqXDK+OSgYuD8
+	 7HmRPTQE+mYAUCRiLte5junWhvDL75hft9N9xs5zx9/ftLpF8nJR0oNbhEevSGaFTz
+	 tpV3kolHA75XT4TJG99nv1EsAgPDatG4X7orxzKXki4QZ0z9HBx4np4/oM4cC1I+mT
+	 0oVsbbe9HNvyg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: 
- e5lc6NLCs0QWsDYnF3PiXM/LSu2YxVgKawFOik83+MtHrnL7V6ouGe5J03PwxKooCu4/S4Dby9y3AqYXdGpJXsVdIl2gwOFzQ7JQCDaFejBMaoR8nvQYb2ZUcmhOPvhw465NKHJTZSPWkLwGJrLqOGi1gCcoqFwixz17O05GR4saFmUCUcqH/cSbslmQn8AGBVlIHV3gPPa+IsmPm6PMNPDTD8W76IbFkVbxSM/HWQjW6QcfvERS8Mu7A2XzGkVXJmqSWMrFe9nOJT5h7ArJgpEjOMRlsOgp60K2mMpihrSANzZVAKaRVJXgwhPbiK/ixJ5soPwiO7q1C7oWmeJUWw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR08MB10410
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: 
- MAD0EPF000008C2.eurprd05.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: 
-	6b22d3c8-bb4b-432f-f447-08df5c5c2fc6
-X-Microsoft-Antispam: 
-	BCL:0;ARA:13230040|82310400026|35042699022|1800799024|23010399003|376014|36860700016|14060799003|18002099003|56012099006|11063799006|10067099003|8096899003|261028144727099003|13003099007|261009223027099003|261026140227099003|261022105027099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: 
-	fpCziNOLc/rJkZrg42bwlsG+m9wiKCWLwQYFwVTheWgcTwYQ+TRu0/Q9viw0yAocOat7w84CrYv3IFB9pUQ6eoy9dVZhDhhGnHxNK0FsYmmdUG+k9/BVf5BsbzmHOhH3INN63Re0piHHO+zhrgmir4Jdm4fHKox7iSfP9y/Va7fd86ZX81g1OQ0Kx7Ww6W+sYpEfTV67PVC/Jw3amNGkmVwR/UpvQ209VdyjBUZ32Z5lJiRingWeGdKPvWH4G/MsZaltEHEQACAsr+eVWwu6tJewrqiXBcQdy7M/VcYELHbzartONaL6YZtiNzc4AjpdKecVuBbdtdG0mICUutHrtf2oP0ALWEp5xE7SDwwyR2FDd6a5zqXNnd7pSVJsenhx+UDZB2kSUnLMI4UcNe4BPtsQE9pfF1UnVOLIakSIcT0tHXFcIPSzR6GFuGQAw17AIwYcmyc54nzRKwuJWr50DEODH6Dr6B1+dzqYo/cS2P9ic+AoaaGjxrtZyUtT9y81SzH8bqbdNtMgXubaPfx1AtUabztYIbDKhTEIn2nQuOIspXO9sdYkF1mmTR/Dv5HGItDni5laT0Lin55OwFW1fdtYN87GG3+4pUtIfx86nzdZxoyFFdaU1xP4ARijrWXipOJC7SWbaftK7JZDdYj3yrjemAudeGX5JKrUpfLvAhhxxJMjCD82i1RFf6+e44IlHUYb+1R1rKGjK1QuAWrKxA==
-X-Forefront-Antispam-Report: 
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(35042699022)(1800799024)(23010399003)(376014)(36860700016)(14060799003)(18002099003)(56012099006)(11063799006)(10067099003)(8096899003)(261028144727099003)(13003099007)(261009223027099003)(261026140227099003)(261022105027099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 
-	aB6g0tviXtEt/8ODy3XsCYBjVrhnaDu5KPhnvEMlsgL6NEzOtfrp9NNg2g81092/zsI+9TPRl4BBdL1HBO547Rv6odY6G+/+VH7GnKn9PaYOeagcnZKH3pnyn0NWbClxJs76cewqOboiz8MwTOJk2h8eDOqACvnz3esUDdO5az3QU+G2YAWizyPmqoIiR8Ycwl9981iA5KFXtgLIR/QN/Jv9UsVSqYLJx/RUDIXrjTsTxUtMEOYh/f5oTnjXnpArcYXJjOEy9l/Kt8c6B4TwVB22pNqfFqKOzeo+dqlV4l6JXyvWg10iH2b0+b/rZ8g6R2Gs2Zc+s3Bj5Ob07AI7KYkyskWXcDg5PTgfEwAcmKLWF3WE9v9sWM5+/u86HL21lsxWZXuqRH830kN9ZGiGu0bclrzkain4CxA+udQKrXDaoyYxgiLURpI0ZT7YGogm
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 16:39:04.8802
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ffe6b244-c214-40d5-9a85-08df5c5c4386
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource: 
-	MAD0EPF000008C2.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR08MB8378
-X-Rspamd-Action: no action
-X-Spamd-Result: default: False [-4.94 / 15.00];
-	BAYES_HAM(-2.94)[99.76%];
-	ARC_ALLOW(-1.00)[microsoft.com:s=arcselector10001:i=2];
-	DMARC_POLICY_ALLOW(-0.50)[arm.com,none];
-	R_DKIM_ALLOW(-0.20)[arm.com:s=selector1];
-	R_SPF_ALLOW(-0.20)[+ip4:52.100.0.0/15];
-	MIME_GOOD(-0.10)[multipart/alternative,text/plain];
-	RWL_MAILSPIKE_POSSIBLE(0.00)[52.101.66.33:from];
-	MISSING_XM_UA(0.00)[];
-	ASN(0.00)[asn:8075, ipnet:52.96.0.0/12, country:US];
-	RCPT_COUNT_ONE(0.00)[1];
-	MIME_TRACE(0.00)[0:+,1:+,2:~];
-	NEURAL_HAM(-0.00)[-1.000];
-	DNSWL_BLOCKED(0.00)[2603:10a6:102:2de::18:received,52.101.66.33:from];
-	ALIAS_RESOLVED(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DWL_DNSWL_BLOCKED(0.00)[arm.com:dkim];
-	TO_DN_EQ_ADDR_ALL(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_FIVE(0.00)[5];
-	RCVD_TLS_LAST(0.00)[];
-	DKIM_TRACE(0.00)[arm.com:+]
-X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: B79DC50380
-X-Spamd-Bar: ----
-Message-ID-Hash: CG56IVMGJMS4TGNMB2XZ4VWFMETK6CUS
-X-Message-ID-Hash: CG56IVMGJMS4TGNMB2XZ4VWFMETK6CUS
-X-MailFrom: Dan.Handley@arm.com
-X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"
-X-Content-Filtered-By: Mailman/MimeDel 3.3.5
+Subject: Re: [PATCH v6 2/7] dma-heap: charge dma-buf memory via explicit
+ memcg
+To: Albert Esteve <aesteve@redhat.com>
+In-Reply-To: <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
+References: <20261124-v2_20230123_tjmercier_google_com-v6-0-dce12fa03ad6@redhat.com>
+ <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
+Date: Fri, 18 Dec 2026 12:37:51 +0530
+Message-Id: <179757767120.126338.6845410529077089945.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10307;
+ i=sumit.garg@kernel.org; h=from:subject:message-id;
+ bh=FVf2oPIMh01hnMstY8raWHzP5LIsGo5o6weYPoSl5LA=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVbp96mDQ1evd0nvj3QVtVOI488mMNTPtx1ufdv3ca2
+ 7we39ia01HKwiDGxSArpsiS+vXbtG1C/2pDrU7wwMxhZQIZwsDFKQATMZZlZLjrkn5Fe9ptH65r
+ XYc0GK42xrt+i+dyWJS0XG3hyuyaKU2MDA/39TK84vyg4MUWF3/p7TSlInbpDXfYtq35vb7/dKv
+ kNWYA
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+X-Rspamd-Action: no action
+X-Spamd-Result: default: False [-6.00 / 15.00];
+	WHITELIST_SPF_DKIM(-3.00)[kernel.org:d:+,kernel.org:s:+];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	DWL_DNSWL_LOW(-1.00)[kernel.org:dkim];
+	DMARC_POLICY_ALLOW(-0.50)[kernel.org,quarantine];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[kernel.org:s=k20260515];
+	R_SPF_ALLOW(-0.20)[+ip4:172.234.252.31];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_LAST(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[42];
+	FREEMAIL_CC(0.00)[kernel.org,cmpxchg.org,suse.com,lwn.net,linuxfoundation.org,linaro.org,amd.com,linux.dev,linux-foundation.org,collabora.com,arm.com,google.com,paul-moore.com,namei.org,hallyn.com,gmail.com,infradead.org,vger.kernel.org,lists.freedesktop.org,lists.linaro.org,kvack.org,lists.trustedfirmware.org,redhat.com];
+	DKIM_TRACE(0.00)[kernel.org:+];
+	ASN(0.00)[asn:63949, ipnet:172.234.224.0/19, country:SG];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[100.103.45.18:received];
+	NEURAL_HAM(-0.00)[-1.000];
+	ALIAS_RESOLVED(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[172.234.252.31:from]
+X-Rspamd-Server: lists.trustedfirmware.org
+X-Rspamd-Queue-Id: 5686A4388E
+X-Spamd-Bar: ------
+Message-ID-Hash: 5MYH7EFBZIMR5EPWTNVP7TCGAOTRYEDE
+X-Message-ID-Hash: 5MYH7EFBZIMR5EPWTNVP7TCGAOTRYEDE
+X-MailFrom: sumit.garg@kernel.org
+X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
+CC: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Sumit Semwal <sumit.semwal@linaro.org>, =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, Benjamin Gaignard <benjamin.gaignard@collabora.com>, Brian Starkey <Brian.Starkey@arm.com>, John Stultz <jstultz@google.com>, "T.J. Mercier" <tjmercier@google.com>, Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, =?utf-8?q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>, Jens Wiklander <
+ jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, Philipp Stanner <phasta@kernel.org>, airlied@gmail.com, cgroups@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, op-tee@lists.trustedfirmware.org, echanude@redhat.com, mripard@kernel.org
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/Z3F3YAA2ZWPV4TUDJEUX544NO4ROYO3E/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/5MYH7EFBZIMR5EPWTNVP7TCGAOTRYEDE/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
 List-Post: <mailto:op-tee@lists.trustedfirmware.org>
 List-Subscribe: <mailto:op-tee-join@lists.trustedfirmware.org>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+From: Sumit Garg via OP-TEE <op-tee@lists.trustedfirmware.org>
+Reply-To: Sumit Garg <sumit.garg@kernel.org>
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all
+> On embedded platforms a central process often allocates dma-buf
+> memory on behalf of client applications. Without a way to
+> attribute the charge to the requesting client's cgroup, the
+> cost lands on the allocator, making per-cgroup memory limits
+> ineffective for the actual consumers.
+> 
+> Add charge_fd to struct dma_heap_allocation_data. When set to
+> a valid pidfd or cgroupfd, DMA_HEAP_IOCTL_ALLOC resolves the target
+> task's or cgroup's memcg and charges the buffer there via
+> obj_cgroup_reserve_dmabuf() inside heap's allocate() callback.
+> In the system heap, the object cgroup is passed through
+> dma_buf_export_info so that dma_buf_export() stores it and updates
+> the MEMCG_DMABUF stat. Without charge_fd, and with the mem_accounting
+> module parameter enabled, the buffer is charged to the allocator's own
+> cgroup. The __GFP_ACCOUNT flag is removed from system heap allocations
+> to avoid double counting. CMA and TEE heaps accept the objcg in the
+> callback but ignore it.
+> 
+> Resolving a charge target outside the caller's own memcg subtree
+> requires CAP_SYS_RESOURCE. Without it, any process could charge the
+> root cgroup to escape its own limits, or push reclaim and OOM onto
+> unrelated cgroups. Charging within the caller's subtree cannot escape
+> limits, since descendant usage counts toward the ancestor, and needs
+> no privilege.
+> 
+> Usage examples:
+> 
+>   1. Central allocator charging to a client at allocation time.
+>      The allocator knows the client's PID (e.g., from binder's
+>      sender_pid) and uses pidfd to attribute the charge:
+> 
+>        pid_t client_pid = txn->sender_pid;
+>        int pidfd = pidfd_open(client_pid, 0);
+> 
+>        struct dma_heap_allocation_data alloc = {
+>            .len         = buffer_size,
+>            .fd_flags    = O_RDWR | O_CLOEXEC,
+>            .charge_fd   = pidfd,
+>        };
+>        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
+>        close(pidfd);
+>        /* alloc.fd is now charged to client's cgroup */
+> 
+>   2. Default allocation (no pidfd, mem_accounting=1).
+>      When charge_fd is not set and the mem_accounting module
+>      parameter is enabled, the buffer is charged to the allocator's
+>      own cgroup:
+> 
+>        struct dma_heap_allocation_data alloc = {
+>            .len      = buffer_size,
+>            .fd_flags = O_RDWR | O_CLOEXEC,
+>        };
+>        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
+>        /* charged to current process's cgroup */
+> 
+> Current limitations:
+> 
+>  - Single-owner model: a dma-buf carries one memcg charge regardless of
+>    how many processes share it. Means only the first owner (and exporter)
+>    of the shared buffer bears the charge.
+>  - Only memcg accounting supported. While this makes sense for system
+>    heap buffers, other heaps (e.g., CMA heaps) will require selectively
+>    charging also for the dmem controller.
+> 
+> Signed-off-by: Albert Esteve <aesteve@redhat.com>
+>
+> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+> index f1f6808c5600..c6bf2e435d74 100644
+> --- a/Documentation/admin-guide/cgroup-v2.rst
+> +++ b/Documentation/admin-guide/cgroup-v2.rst
+> @@ -1667,8 +1667,10 @@ The following nested keys are defined.
+>  		structures.
+>  
+>  	  dmabuf (npn)
+> -		Amount of memory used for exported DMA buffers allocated by the cgroup.
+> -		Stays with the allocating cgroup regardless of how the buffer is shared.
+> +		Amount of memory used for exported DMA buffers allocated by or on
+> +		behalf of the cgroup, this currently includes system heap
+> +		allocations. Stays with the cgroup regardless of how the buffer
+> +		is shared.
+>  
+>  	  workingset_refault_anon
+>  		Number of refaults of previously evicted anonymous pages.
+> diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
+> index 945438b88fab..3184e31d9e4c 100644
+> --- a/drivers/dma-buf/dma-buf.c
+> +++ b/drivers/dma-buf/dma-buf.c
+> @@ -750,6 +750,7 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
+>  	dmabuf->size = exp_info->size;
+>  	dmabuf->exp_name = exp_info->exp_name;
+>  	dmabuf->owner = exp_info->owner;
+> +	dmabuf->objcg = exp_info->objcg;
+>  	spin_lock_init(&dmabuf->name_lock);
+>  	init_waitqueue_head(&dmabuf->poll);
+>  	dmabuf->cb_in.poll = dmabuf->cb_out.poll = &dmabuf->poll;
+> @@ -771,6 +772,8 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
+>  
+>  	DMA_BUF_TRACE(trace_dma_buf_export, dmabuf);
+>  
+> +	mem_cgroup_commit_dmabuf(dmabuf);
+> +
+>  	return dmabuf;
+>  
+>  err_file:
+> diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
+> index 8a6c2b6e0cc6..2f53bc95a45a 100644
+> --- a/drivers/dma-buf/dma-heap.c
+> +++ b/drivers/dma-buf/dma-heap.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/device.h>
+>  #include <linux/dma-buf.h>
+>  #include <linux/dma-heap.h>
+> +#include <linux/memcontrol.h>
+>  #include <linux/err.h>
+>  #include <linux/export.h>
+>  #include <linux/list.h>
+> @@ -78,6 +79,7 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
+>  	struct dma_heap_allocation_data *heap_allocation = data;
+>  	struct dma_heap *heap = file->private_data;
+>  	struct dma_buf *dmabuf;
+> +	struct obj_cgroup *objcg = NULL;
+>  	int fd;
+>  	size_t len;
+>  
+> @@ -90,15 +92,34 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
+>  	if (heap_allocation->heap_flags & ~DMA_HEAP_VALID_HEAP_FLAGS)
+>  		return ERR_PTR(-EINVAL);
+>  
+> +	if (heap_allocation->__padding != 0)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	if (heap_allocation->charge_fd) {
+> +		objcg = get_obj_cgroup_from_fd(heap_allocation->charge_fd);
+> +		if (IS_ERR(objcg))
+> +			return ERR_CAST(objcg);
+> +	}
+> +
+> +	if (!objcg && mem_accounting && !mem_cgroup_disabled())
+> +		objcg = get_obj_cgroup_from_current();
+> +
+>  	len = PAGE_ALIGN(heap_allocation->len);
+> -	if (!len)
+> +	if (!len) {
+> +		obj_cgroup_put(objcg);
+>  		return ERR_PTR(-EINVAL);
+> +	}
+>  
+>  	dmabuf = heap->ops->allocate(heap, len, heap_allocation->fd_flags,
+> -				     heap_allocation->heap_flags);
+> +				     heap_allocation->heap_flags, objcg);
+>  
+> -	if (IS_ERR(dmabuf))
+> +	if (IS_ERR(dmabuf)) {
+> +		obj_cgroup_put(objcg);
+>  		return dmabuf;
+> +	}
+> +
+> +	if (!dmabuf->objcg)
+> +		obj_cgroup_put(objcg);
+>  
+>  	fd = get_unused_fd_flags(heap_allocation->fd_flags);
+>  	if (fd < 0) {
+> diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
+> index 3fb4b946c91a..6c08dc25b177 100644
+> --- a/drivers/dma-buf/heaps/cma_heap.c
+> +++ b/drivers/dma-buf/heaps/cma_heap.c
+> @@ -281,7 +281,8 @@ static const struct dma_buf_ops cma_heap_buf_ops = {
+>  static struct dma_buf *cma_heap_allocate(struct dma_heap *heap,
+>  					 unsigned long len,
+>  					 u32 fd_flags,
+> -					 u64 heap_flags)
+> +					 u64 heap_flags,
+> +					 struct obj_cgroup *objcg)
+>  {
+>  	struct cma_heap *cma_heap = dma_heap_get_drvdata(heap);
+>  	struct cma_heap_buffer *buffer;
+> diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+> index c8959eadc71d..ad94bb5be736 100644
+> --- a/drivers/dma-buf/heaps/system_heap.c
+> +++ b/drivers/dma-buf/heaps/system_heap.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/err.h>
+>  #include <linux/highmem.h>
+>  #include <linux/mem_encrypt.h>
+> +#include <linux/memcontrol.h>
+>  #include <linux/mm.h>
+>  #include <linux/set_memory.h>
+>  #include <linux/module.h>
+> @@ -388,8 +389,6 @@ static struct page *alloc_largest_available(unsigned long size,
+>  		if (max_order < orders[i])
+>  			continue;
+>  		flags = order_flags[i];
+> -		if (mem_accounting)
+> -			flags |= __GFP_ACCOUNT;
+>  		page = alloc_pages(flags, orders[i]);
+>  		if (!page)
+>  			continue;
+> @@ -401,11 +400,13 @@ static struct page *alloc_largest_available(unsigned long size,
+>  static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  					    unsigned long len,
+>  					    u32 fd_flags,
+> -					    u64 heap_flags)
+> +					    u64 heap_flags,
+> +					    struct obj_cgroup *objcg)
+>  {
+>  	struct system_heap_buffer *buffer;
+>  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+>  	unsigned long size_remaining = len;
+> +	unsigned long nr_pages = PAGE_ALIGN(len) >> PAGE_SHIFT;
+>  	unsigned int max_order = orders[0];
+>  	struct system_heap_priv *priv = dma_heap_get_drvdata(heap);
+>  	bool cc_shared = priv->cc_shared;
+> @@ -416,10 +417,15 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  	struct page *page, *tmp_page;
+>  	int i, ret = -ENOMEM;
+>  
+> -	buffer = kzalloc_obj(*buffer);
+> -	if (!buffer)
+> +	if (!obj_cgroup_reserve_dmabuf(objcg, GFP_KERNEL, nr_pages))
+>  		return ERR_PTR(-ENOMEM);
+>  
+> +	buffer = kzalloc_obj(*buffer);
+> +	if (!buffer) {
+> +		ret = -ENOMEM;
+> +		goto cancel_charge;
+> +	}
+> +
+>  	INIT_LIST_HEAD(&buffer->attachments);
+>  	mutex_init(&buffer->lock);
+>  	buffer->heap = heap;
+> @@ -473,6 +479,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  	exp_info.size = buffer->len;
+>  	exp_info.flags = fd_flags;
+>  	exp_info.priv = buffer;
+> +	exp_info.objcg = objcg;
+>  	dmabuf = dma_buf_export(&exp_info);
+>  	if (IS_ERR(dmabuf)) {
+>  		ret = PTR_ERR(dmabuf);
+> @@ -498,6 +505,8 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+>  	list_for_each_entry_safe(page, tmp_page, &pages, lru)
+>  		__free_pages(page, compound_order(page));
+>  	kfree(buffer);
+> +cancel_charge:
+> +	obj_cgroup_cancel_dmabuf(objcg, nr_pages);
+>  
+>  	return ERR_PTR(ret);
+>  }
+> diff --git a/drivers/tee/tee_heap.c b/drivers/tee/tee_heap.c
+> index 007c00156520..83fd14a0aaec 100644
+> --- a/drivers/tee/tee_heap.c
+> +++ b/drivers/tee/tee_heap.c
+> @@ -167,7 +167,8 @@ static const struct dma_buf_ops tee_heap_buf_ops = {
+>  
+>  static struct dma_buf *tee_dma_heap_alloc(struct dma_heap *heap,
+>  					  unsigned long len, u32 fd_flags,
+> -					  u64 heap_flags)
+> +					  u64 heap_flags,
+> +					  struct obj_cgroup *objcg)
 
-I'd just like to make you aware a PR with some significant updates to the TF.org security incident handling process to make it more manageable for security teams:
-https://github.com/TrustedFirmware/tf_docs/pull/14
+FWIW, for the TEE heap change:
 
-This will be of especial interest to Trusted Stakeholders. I will look to merge this early in the New Year if there are no major concerns.
+Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com> # For TEE bits
 
-Regards
+-Sumit
 
-Dan.
-
-
-
+-- 
+Sumit Garg <sumit.garg@kernel.org>
