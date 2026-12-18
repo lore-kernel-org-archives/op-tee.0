@@ -2,66 +2,66 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AD0606A684
-	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 10:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BE9606A33D
+	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 10:11:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=Qkxrlj6x;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfYygy3t
+	dkim=pass (2048-bit key) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=LXDI8ypA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8M4JE15
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 9B32150387
-	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 10:11:03 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 6C68F5038E
+	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 10:11:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=lists.trustedfirmware.org; s=2024; t=1797588663;
-	bh=EbPLdCk4JTW5Qdwij26APc32s43dzsDkMkyzEd+oeM4=;
+	d=lists.trustedfirmware.org; s=2024; t=1797588692;
+	bh=p55NIpiNCXIsbkjcqSLxm+xWRze1SOKZakveN2slx8w=;
 	h=Subject:To:In-Reply-To:References:Date:CC:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From:Reply-To:From;
-	b=Qkxrlj6x+RDl+e4pq/myPTUD9UhailhsufcEj6GZSipEMewtr/pxlr9GY2OnyGDmk
-	 x6qgmKceK4H4Pxs63WHN76UqYP/xwIVVUytcUh3hszTBwNeScDbf7z8PdIyUqGWACY
-	 aAIgVCxKSm9dOaYPoqCgZPtDfw9SI6C9gpJ9BhXcZhWwCu76qGzZCzAP4D22su1Sda
-	 IQmbahBi/njNkq4gplC5obFLUBYG1/m/TbY6xpVsn/KN3gvf0nh4oketc8+H6pQFiw
-	 4dc2zULeqj/kXMvY4kIs9Zj8nKCZAE3A9JtbS86fWVmeY/YAlxmkKFXsyVCZIyTutv
-	 d/eanpyz0uv4w==
+	b=LXDI8ypAFnmC0RDylqiv04kclEOZTxKMYyU3J7hlhuv3ailtK2Mp5PIYNSYIYvvzG
+	 xeLe7VrpQZx5sgphZCNZE+5dnyQSNwAL/Rr9hgszo5AmeyFcNEVnlh+oT8nr9fHVcX
+	 eksWDd20nXyBLrlIaT6Ri5C8mMP2INDHvXPS+wN1XKGhEnQIWWjRlescFz5jErP69N
+	 DrDljvEX5VuNC9K1NGgM5JN3B0mwt2o3NqcRE+tAYu+29TbWAPmjZpbS9xnwL//oI6
+	 zXKsYynOWQazsKFi4N4yx+oX5N6WqMLyUkcWTRObGmys9bGMOPU2gTfeDqQZmzdk9h
+	 OsALX8FCCmWoQ==
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 1B11250384
-	for <op-tee@lists.trustedfirmware.org>; Fri, 18 Dec 2026 10:08:20 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id E46B050382
+	for <op-tee@lists.trustedfirmware.org>; Fri, 18 Dec 2026 10:08:22 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfYygy3t;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8M4JE15;
 	dkim-atps=neutral
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D5CB66129A
-	for <op-tee@lists.trustedfirmware.org>; Fri, 18 Dec 2026 10:08:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E3AD1F000DC;
-	Fri, 18 Dec 2026 10:08:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AB4146252F
+	for <op-tee@lists.trustedfirmware.org>; Fri, 18 Dec 2026 10:08:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 542011F000D9;
+	Fri, 18 Dec 2026 10:08:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588499;
-	bh=NS1yz6OGaclUooXXeKXaqC/bzcXOYCUA4eJe8f8yzdY=;
+	s=k20260515; t=1797588502;
+	bh=Y5OLww67lCYBCDyaFfZ75FquUN4tCeJmK0pnbh/OI08=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=lfYygy3tmSXt5UFBfPZPlQVy0N0vgnfL6ElZ0dagfddNYL9rTT2Uez4KroL+EroMe
-	 A5TEsOuAGJgMpdZDvrSGbaYrzeLVr0mH5xF+AGYWUCJkO8MlsubqPIowe6XRtA+E/f
-	 VLRC6IOk4i7wTKyk0cTalfdsmH7vdWyBxQ0Zv2TgFnYQnf8EjH/7VGZB/YpaTmeciU
-	 /IY1ci80qf9LgvJaEBnJpZ6SvOpCgGpbZFCYUPNhd46Yfq3GR/5kqvPEBsBb1R+MxB
-	 gElwSzMOnkUGIV+Pczh6zXii3cHR2T/HRciZLb5ISThwMIEKx/EmDtTPjekRTno4it
-	 mEd0YQpVATqNQ==
+	b=K8M4JE150a0GRPLta6Jm11UoHuKy7txKLz8zboc3ERbhfXiDqHJ1b6uiqykjzSLB/
+	 6iqS35Tq8KPzAJI9KwT0TKT//g/zq8eum5Wxx/bykzz8UUigzi2jpNomIKr4Sj6Zj6
+	 0w0K3isTKi6ByBtrmZEGdE0nJNfeQqt5FYkNeVjMvjDsTqYRm45xgTp9bG8QRp3LDD
+	 u/REvIZgmoCWRAcSUJSnq5b70kvRYDa0yBSjUABbW52HRb/vvatY03viG3S9vk5zSi
+	 5+r2tXP3qh+ni/muwyj8HOmKMXKAhvkWb1KmLGc+LH4w2jfMPbjAAwvSIq6blOCWv2
+	 mMhVSCbWvPeGA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 07/10] tee: optee: Serialise dynamic protmem pool
- teardown with refcount_dec_and_mutex_lock()
+Subject: Re: [PATCH 08/10] tee: Reject zero or overflowing page_count in
+ tee_shm_alloc_dma_mem()
 To: Lee Jones <lee@kernel.org>
-In-Reply-To: <20261211104200.3403178-8-lee@kernel.org>
+In-Reply-To: <20261211104200.3403178-9-lee@kernel.org>
 References: <20261211104200.3403178-1-lee@kernel.org>
- <20261211104200.3403178-8-lee@kernel.org>
+ <20261211104200.3403178-9-lee@kernel.org>
 Date: Fri, 18 Dec 2026 15:37:47 +0530
-Message-Id: <179758846735.13118.5327935450432446512.b4-review@b4>
+Message-Id: <179758846735.13118.12610675043408832208.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1043; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=EbPLdCk4JTW5Qdwij26APc32s43dzsDkMkyzEd+oeM4=;
- b=kA0DAAoW1BqjeU3rPJwByyZiAGslBf2gNu4kOnOK9MhuYUetBRc+cyprZmEtuLbI/Gmjn7Rqs
- Yh1BAAWCgAdFiEEZfX2lrYS/n1VOsgM1BqjeU3rPJwFAmslBf0ACgkQ1BqjeU3rPJyVZQD7BRFb
- W/Fs6ASAkpGlxaq7kB34hSrxWtetDIUt3wCogjIA/0RjMo8QqgHuDOu2yM/yoONwemNHhD0Z432
- 4466y5xQJ
+X-Developer-Signature: v=1; a=openpgp-sha256; l=857; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=p55NIpiNCXIsbkjcqSLxm+xWRze1SOKZakveN2slx8w=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVWf8Gp+3Uelb4Qevzv70WJx22SLtGHJv2/nOQZChD/
+ K+13aevdpSyMIhxMciKKbKkfv02bZvQv9pQqxM8MHNYmUCGMHBxCsBE0osZ/ke6T+ucdm5V2Vdx
+ xWdFjw98f7Jq+oRPL7TfqHNZP6r92BHHyLBx0rEJExlafaZE/4zc/5ZX9Y3Cd/m3psd95ljm2+0
+ XlWEGAA==
 X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-Rspamd-Action: no action
@@ -92,17 +92,17 @@ X-Spamd-Result: default: False [-7.60 / 15.00];
 	RCVD_TLS_LAST(0.00)[];
 	DKIM_TRACE(0.00)[kernel.org:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 1B11250384
+X-Rspamd-Queue-Id: E46B050382
 X-Spamd-Bar: -------
-Message-ID-Hash: U4D6ZPSP4HK7UVYKREATR7KXDOEVRANB
-X-Message-ID-Hash: U4D6ZPSP4HK7UVYKREATR7KXDOEVRANB
+Message-ID-Hash: KREHPR5UT3IRPOLMFUZDMHNJ2DWLXY6K
+X-Message-ID-Hash: KREHPR5UT3IRPOLMFUZDMHNJ2DWLXY6K
 X-MailFrom: sumit.garg@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
 CC: Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, Kees Cook <kees+treewide@kernel.org>, op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/U4D6ZPSP4HK7UVYKREATR7KXDOEVRANB/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/KREHPR5UT3IRPOLMFUZDMHNJ2DWLXY6K/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -117,21 +117,19 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> put_dyn_protmem() decrements rp->refcount to zero before acquiring
-> rp->mutex.  A concurrent get_dyn_protmem() can fail
-> refcount_inc_not_zero(), acquire rp->mutex first, observe a non-NULL
-> rp->gen_pool, and call refcount_inc() on a zero refcount while
-> put_dyn_protmem() subsequently destroys the pool.  Additionally,
-> init_dyn_protmem() publishes rp->refcount without release ordering
-> relative to rp->gen_pool initialisation for the lockless fast path.
+> tee_shm_alloc_dma_mem() computes page_count * PAGE_SIZE without
+> checking for zero or integer overflow, and
+> optee_protmem_alloc_dyn_pool() divides min_size by PAGE_SIZE without
+> rejecting values smaller than PAGE_SIZE.  Passing page_count == 0 or an
+> overflowing count into dma_alloc_pages() leads to zero-sized or
+> truncated DMA allocations.
 > 
-> Use refcount_dec_and_mutex_lock() in put_dyn_protmem() so the final
-> decrement to zero and pool release are atomic under rp->mutex, and
-> publish the initial refcount with release semantics in
-> init_dyn_protmem().
+> Validate page_count with a zero check and check_mul_overflow() in
+> tee_shm_alloc_dma_mem(), and reject min_size < PAGE_SIZE in
+> optee_protmem_alloc_dyn_pool().
 > 
-> Fixes: 2b78d79cdf96 ("optee: FF-A: dynamic protected memory allocation")
-> Closes: https://sashiko.dev/#/bug/linux-b5f17a7f-0f8f-4f04-918e-6dac8233df29
+> Fixes: ab09dd6d9201 ("tee: add tee_shm_alloc_dma_mem()")
+> Closes: https://sashiko.dev/#/bug/linux-e7005ef2-6d1a-4259-92b8-60d62935fc52
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Lee Jones <lee@kernel.org>
 
