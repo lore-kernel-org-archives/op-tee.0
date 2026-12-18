@@ -1,274 +1,147 @@
 Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.189])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B544606A681
-	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 11:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1C6606A33B
+	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 13:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=B4aBbgJM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngu2e6A7
+	dkim=pass (2048-bit key, unprotected) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=2IoVsXi3;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ZfK0KpsZ
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 994C25039D
-	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 11:04:47 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id BD93750384
+	for <op-tee@archiver.kernel.org>; Fri, 18 Dec 2026 13:39:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=lists.trustedfirmware.org; s=2024; t=1797591887;
-	bh=Wd3rbetoButmABBbczElUUevotUIIHiqUTx2ZkFuX2Q=;
-	h=Subject:To:In-Reply-To:References:Date:CC:List-Id:List-Archive:
+	d=lists.trustedfirmware.org; s=2024; t=1797601189;
+	bh=D9uK27WCY/t9CNGyGia1OJoQxTmoPk7MngFjceWof7Q=;
+	h=To:Subject:Date:In-Reply-To:References:CC:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From:Reply-To:From;
-	b=B4aBbgJMoH6JZeJJNNUNW/MsD1Xb7JBReQRHVq7PWbDFU8zbJ+36FkxNU/jJxeG2G
-	 yTbsVLd+a9fHZpns7QF2VuUiSttAPBBmO3/MfGXY3pNgSaM/3JhJwU5/cTDP50CRrf
-	 PTro1PT3Zv9BFhDBl+h2jDOs95zm+0QcgcATTPfPaipWArVbjapHCiiETSOSMsAg7V
-	 6gQTh5L6K/ztt6y1kCjxpaoBat4JRBG+AbwvrIQoTsqsfRJainjsJZgcjFdj4OzbQ5
-	 Fz/sK82pjhdrmw5F0kq2awdeiAL//5t/E5C/mXTnWS5ZChlzlgbNSVN7JLeVRPS/cI
-	 J01U0x7jk2PVQ==
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 314D05039D
-	for <op-tee@lists.trustedfirmware.org>; Fri, 18 Dec 2026 11:04:21 +0000 (UTC)
+	b=2IoVsXi3HLj3sE+Kh+VczGOWXsxKbOhsULwIhaQHoUrw3AmMGg4Ki4mI1L9YdPql7
+	 2o+NEBr/tbC3grfYHzus6Qs31adaMTKPzw8MysFBYobQX7EVGF0RFSv/27celX+A4p
+	 /3Zfc9VW0Iuf3n2r+FYSayU/DV3UMx63lUZQCaT5rL+hmmfIopfDFGB6WREDlt+mxJ
+	 7tlMSrphWYlZizBcFj3PfnWc0rhKpYg6PR0ciEKpPnI2wrfYLiXKZ+RzJJwVo7IOde
+	 T4UYiJk/zkd/uF7Rft+tLE1QWCdhFC7j6B82KElvqHQ/Sk0AUsy61RA/RLgdD2JNVw
+	 HA/Xevo8jmpRw==
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 5216844EF9
+	for <op-tee@lists.trustedfirmware.org>; Fri, 18 Dec 2026 11:50:23 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngu2e6A7;
+	dkim=pass (1024-bit key; unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ZfK0KpsZ;
 	dkim-atps=neutral
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A9346458BA;
-	Fri, 18 Dec 2026 11:04:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652621F000DE;
-	Fri, 18 Dec 2026 11:04:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591860;
-	bh=/DQragIpps+Q1zyO2CVGZkhqDjE0zslRpKScakf13MA=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=ngu2e6A7gVcG36c7qOzkDvd8kVPAyQbB5xBgNRavpuIynXNCaaBZduXwywk7H3RHv
-	 F2IFuKCWonjcwIdJw5OQtfpoVn6aIjOMKEH9PyOb2/L2DqcbMORBgSU1InvBSF1Dzz
-	 vGiYvVYK7oRbMGaYCsYPfNQvxf1sc6tKHmx7aXermX8RQ601m03bw4Lj4Mr6uM+oyn
-	 boQmhmjNCLiMsoRevuyOHyYZ+fBYOzjKFn3OAlHzWUXmdPUu3k3k/bsYqZ2GkvYLbK
-	 uPdh3ctAsxRQtp2hukG3h09HYC4vcKWEOxPBRRxKVuNglZgcJe2+LD2xYn5utlGUy3
-	 cBOcGyprdl/sw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797594619; bh=D9uK27WCY/t9CNGyGia1OJoQxTmoPk7MngFjceWof7Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZfK0KpsZYbFYnDS5n7VA8qS5BBUdHPanmhYUJipl2pxge3+l5TlpOKNQgr45cwkOd
+	 bo1xXqIqWGUrxJhFonJCr+7zgN1R5LCZrg3sJJyv2wNTj/oGYkwOH0A/26m9l4qeca
+	 4SjRw461Bn/ctRpDZ+OeJNxxYH53mRfP1awfbvQo=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id C8C29418; Fri, 18 Dec 2026 19:50:12 +0800
+X-QQ-mid: xmsmtpt1797594612tfwb7h188
+Message-ID: <tencent_52C233A145B5549DFEBBEFE82E544808950A@qq.com>
+X-QQ-XMAILINFO: NmRjDopJZVxOV6nqifMYY9p5ZF0osgzyDbvAK4YGRg05r7dWe4eKzb1WImtiQx
+	 hRkV7sEoDhFAqMOvCwAZhJyGdsYWpADRxCZKJSp+IGf/0o8xBcAVQRjU0hv/JA8+JB/6q2S1ZbFG
+	 RkFyiEiOXQT7EqSsNmCWknIqr2bGw9uziY2zrv986t/AyDcI8p0nrDcQb9kvPEtVbYZzLgrF2e9c
+	 FCyowdsuj1zISY2b8gV+dalQ2ss9HC8bdy9viMERKRWYoUtwKMtzz702UuOLyJGNBWAq1A75NAGw
+	 tvqFrnCzWWigMyVLqSr1wwqNQRRWLdMqUcWuN4dYRz4T7zXjjoracjbO7k/foVPzm9AK4d5wzFDo
+	 eY31SNG+EInq9y5Ar0M7B9Ohd5JsJmyQ4AoOk6tzzaGO7ma8aYpqwNTx4tCrPDXwP0XygVhq330d
+	 VIzjUhu7YSQZABqxp6+Ig3lYLcd8zsVXshGzdV9uTgfvleT232c4qqKaJRbtK8ocREYrSM5xSIhh
+	 78YTTTfps5RFAIFfBKJlKyTi8C8eh/NlQPBvxh+RBA1PXJLTboty4ikf5DVBp/tkfewYpB4LjZgP
+	 bj2D3CDnjosWdHbyVxpvn9YHcnrTmJStwhFrjy01GiQowSOWhqHkkWh8HFNg1GvsCxYAKOcpB9hf
+	 BgjBJ5YdkwufCLEDf5NY4Jv3DidGLTguPBCKx2D0nvcRsyYeGQBXWZIFw0FkTT36ATwnSfRUgava
+	 l+pYResZVNQWZOrdnYCM2ZM+CiEXUZBkG85rmmVUUWtL9FW+On4j1eI22fo1Wg86KeegFXjVAIPJ
+	 DkzYRyEkpBHpLCrWW+k+nQVT5tXorN4XmdEZ6H73xFscCy+XLry73Qbyl/lLbeTJkQIhwg3NZcWB
+	 vjrJCqpUz9N4OhogocReztX5IS0dyXh9YkM1FPSgbxV0msOijg4h/ZTS6k4+vWZK7EyuRyTtd2aF
+	 7+DUVGff1zP3MUAalRGrv9zC6UxF4r/KM1api66TAmf6c/b3ycmXfIzz6u02p0X5FsY9jR5K3cAE
+	 elELCORObx2BMoT5PXGC7y7uTRZG8=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+To: Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH 1/2] tee: avoid phys_addr_t truncation in static protected memory pool
+Date: Fri, 18 Dec 2026 19:50:11 +0800
+X-OQ-MSGID: <20261218115011.1129-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261206113813.9768-2-1045704958@qq.com>
+References: <20261206113813.9768-2-1045704958@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 9/9] optee: Unmap dynamic protected memory from
- direct map
-To: Vincent Donnefort <vdonnefort@google.com>
-In-Reply-To: <20261210175209.224169-10-vdonnefort@google.com>
-References: <20261210175209.224169-1-vdonnefort@google.com>
- <20261210175209.224169-10-vdonnefort@google.com>
-Date: Fri, 18 Dec 2026 16:33:54 +0530
-Message-Id: <179759183488.13118.574574643652463018.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5131; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=Wd3rbetoButmABBbczElUUevotUIIHiqUTx2ZkFuX2Q=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVhVV+Vi12cziSkPxa3Uu4JnTCCekzr6rerv8wcUdHy
- cVnKt43O0pZGMS4GGTFFFlSv36btk3oX22o1QkemDmsTCBDGLg4BWAi/bMYGT7c7g2of36VYZYP
- k3LS5faMeYbFR7VkvXdePhy6s+u1VibD/7JuE7E1nQz3rwl8sZq82DHPOSF4ad0xzgM9xY8/l9y
- fxQ8A
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+Content-Transfer-Encoding: 8bit
 X-Rspamd-Action: no action
-X-Spamd-Result: default: False [-6.00 / 15.00];
-	BAYES_HAM(-3.00)[100.00%];
-	WHITELIST_SPF_DKIM(-3.00)[kernel.org:d:+,kernel.org:s:+];
-	SUSPICIOUS_RECIPS(1.50)[];
-	DWL_DNSWL_LOW(-1.00)[kernel.org:dkim];
-	MID_RHS_NOT_FQDN(0.50)[];
-	DMARC_POLICY_ALLOW(-0.50)[kernel.org,quarantine];
-	R_SPF_ALLOW(-0.20)[+ip4:172.234.252.31:c];
-	R_DKIM_ALLOW(-0.20)[kernel.org:s=k20260515];
+X-Spamd-Result: default: False [-3.60 / 15.00];
+	BAYES_HAM(-2.90)[99.59%];
+	DMARC_POLICY_ALLOW(-0.50)[qq.com,quarantine];
+	R_MISSING_CHARSET(0.50)[];
+	RWL_MAILSPIKE_VERYGOOD(-0.20)[162.62.57.87:from];
+	R_SPF_ALLOW(-0.20)[+ip4:162.62.57.0/24];
+	R_DKIM_ALLOW(-0.20)[qq.com:s=s201512];
 	MIME_GOOD(-0.10)[text/plain];
-	ASN(0.00)[asn:63949, ipnet:172.234.224.0/19, country:SG];
+	ASN(0.00)[asn:132203, ipnet:162.62.56.0/22, country:CN];
+	RCVD_COUNT_ONE(0.00)[1];
 	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[25];
+	FREEMAIL_FROM(0.00)[qq.com];
 	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[172.234.252.31:from];
+	RCVD_IN_DNSWL_NONE(0.00)[162.62.57.87:from];
+	FREEMAIL_ENVFROM(0.00)[qq.com];
 	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TAGGED_RCPT(0.00)[dt];
+	MID_RHS_MATCH_FROM(0.00)[];
 	NEURAL_HAM(-0.00)[-1.000];
-	ALIAS_RESOLVED(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
 	FROM_EQ_ENVFROM(0.00)[];
-	DKIM_TRACE(0.00)[kernel.org:+]
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	DWL_DNSWL_NONE(0.00)[qq.com:dkim];
+	DKIM_TRACE(0.00)[qq.com:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 314D05039D
-X-Spamd-Bar: ------
-Message-ID-Hash: UGSKAYLOWRLGVSLFYCZX2YMDOD2JIJZ5
-X-Message-ID-Hash: UGSKAYLOWRLGVSLFYCZX2YMDOD2JIJZ5
-X-MailFrom: sumit.garg@kernel.org
-X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
-CC: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Rspamd-Queue-Id: 5216844EF9
+X-Spamd-Bar: ---
+X-MailFrom: 1045704958@qq.com
+X-Mailman-Rule-Hits: nonmember-moderation
+X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
+Message-ID-Hash: 2WQQSOQ3DEYFQQP6CBJDBDZAWLQCJ6IP
+X-Message-ID-Hash: 2WQQSOQ3DEYFQQP6CBJDBDZAWLQCJ6IP
+X-Mailman-Approved-At: Fri, 18 Dec 2026 13:39:46 +0000
+CC: Jens Wiklander <jenswi@kernel.org>, op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/UGSKAYLOWRLGVSLFYCZX2YMDOD2JIJZ5/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/2WQQSOQ3DEYFQQP6CBJDBDZAWLQCJ6IP/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
 List-Post: <mailto:op-tee@lists.trustedfirmware.org>
 List-Subscribe: <mailto:op-tee-join@lists.trustedfirmware.org>
-From: Sumit Garg via OP-TEE <op-tee@lists.trustedfirmware.org>
-Reply-To: Sumit Garg <sumit.garg@kernel.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+From: Jingyi Sun via OP-TEE <op-tee@lists.trustedfirmware.org>
+Reply-To: Jingyi Sun <1045704958@qq.com>
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> When memory is lent to secure world, fatal CPU speculative reads can
-> still occur while it retains a cacheable mapping. Use zap_direct_map()
-> and restore_direct_map() to unmap pages before lending and restore them
-> upon reclaim.
-> 
-> If the architecture cannot modify the direct map globally, a
-> lendable-dma-pool reserved-memory node can be used to back those
-> allocations.
-> 
-> Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
->
-> diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
-> index bf2c678108df..b6f698e25421 100644
-> --- a/drivers/tee/optee/protmem.c
-> +++ b/drivers/tee/optee/protmem.c
-> @@ -6,6 +6,7 @@
->  
->  #include <linux/errno.h>
->  #include <linux/genalloc.h>
-> +#include <linux/set_memory.h>
->  #include <linux/slab.h>
->  #include <linux/string.h>
->  #include <linux/tee_core.h>
-> @@ -21,6 +22,7 @@ struct optee_protmem_dyn_pool {
->  	u_int mem_attr_count;
->  	refcount_t refcount;
->  	u32 use_case;
-> +	bool unmapped;
->  	struct tee_shm *protmem;
->  	/* Protects when initializing and tearing down this struct */
->  	struct mutex mutex;
-> @@ -32,6 +34,33 @@ to_protmem_dyn_pool(struct tee_protmem_pool *pool)
->  	return container_of(pool, struct optee_protmem_dyn_pool, pool);
->  }
->  
-> +static int zap_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
-> +{
-> +	int ret;
-> +
-> +	ret = zap_direct_map(phys_to_page(rp->protmem->paddr),
-> +			     rp->protmem->size >> PAGE_SHIFT);
-> +	if (ret && ret != -ENODEV)
-> +		return ret;
-> +
-> +	rp->unmapped = !ret;
-> +
-> +	return 0;
-> +}
-> +
-> +static void restore_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
-> +{
-> +	if (WARN_ON(!rp->protmem))
-> +		return;
-> +
-> +	if (!rp->unmapped)
-> +		return;
-> +
-> +	restore_direct_map(phys_to_page(rp->protmem->paddr),
-> +			   rp->protmem->size >> PAGE_SHIFT);
-> +	rp->unmapped = false;
-> +}
-> +
->  static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
->  {
->  	int rc;
-> @@ -42,19 +71,15 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
->  		goto err_null_protmem;
->  	}
->  
-> -	/*
-> -	 * TODO unmap the memory range since the physical memory will
-> -	 * become inaccesible after the lend_protmem() call.
-> -	 *
-> -	 * If the platform supports a hypervisor at EL2, it will unmap the
-> -	 * intermediate physical memory for us and stop cache pre-fetch of
-> -	 * the memory.
-> -	 */
-> +	rc = zap_direct_map_dyn_protmem(rp);
-> +	if (rc)
-> +		goto err_put_shm;
-> +
->  	rc = rp->optee->ops->lend_protmem(rp->optee, rp->protmem,
->  					  rp->mem_attrs,
->  					  rp->mem_attr_count, rp->use_case);
->  	if (rc)
-> -		goto err_put_shm;
-> +		goto err_restore_direct_map;
->  	rp->protmem->flags |= TEE_SHM_DYNAMIC;
->  
->  	rp->gen_pool = gen_pool_create(PAGE_SHIFT, -1);
-> @@ -75,7 +100,12 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
->  	gen_pool_destroy(rp->gen_pool);
->  	rp->gen_pool = NULL;
->  err_reclaim:
-> -	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
-> +	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
+Hi Sumit,
 
-+1 to Sashiko's comment here [1]. tee_shm_put() still returns these pages to CMA while they are
-zapped from the direct map, and may still be owned by the secure world. The only safe option on
-reclaim failure is to leak rp->protmem instead, something like:
+Thank you for the review!
 
-  err_reclaim:
- -	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
- -		rp->unmapped = false;
- -		goto err_put_shm;
- -	}
- +	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
- +		/* <warn here for secure world leak> */
- +		goto err_null_protmem;
+You are completely right: static_protmem_pool_init() is the only in-tree
+caller of tee_protmem_static_pool_alloc(), and res.result.start is an
+unsigned long coming from a 32-bit SMC register, so no current in-tree
+32-bit caller can pass a pool address >= 4 GiB. And yes, our QEMU test
+called tee_protmem_static_pool_alloc() directly with a >= 4 GiB address
+to exercise the API.
 
-Maybe just add a warning for the user about leak to the secure world.
+The reason I included patch 1/2 is that tee_protmem_static_pool_alloc()
+is an EXPORT_SYMBOL_GPL API that takes a phys_addr_t (validating it with
+pfn_valid(PHYS_PFN(paddr)) and storing it in stp->pa_base), yet passes it
+directly to gen_pool_add(), which truncates to unsigned long -- unlike
+tee_shm_pool_alloc_res_mem() in tee_shm_pool.c which uses
+gen_pool_add_virt().
 
-BTW, freeing memory that is still lent to the secure world on reclaim failure is a pre-existing
-issue since commit 2b78d79cdf96 ("optee: FF-A: dynamic protected memory allocation"). So shouldn't
-this leak handling be a separate fix eligible for backport, with this patch on top of it?
+Since no current in-tree caller can trigger this on 32-bit, this
+definitely does not warrant Cc: stable. Would you prefer keeping it
+without Cc: stable as a defensive API fix for phys_addr_t consistency,
+or dropping patch 1/2 altogether?
 
-[1] https://lore.kernel.org/r/sashiko-outbox-264198@kernel.org
+Best regards,
+Jingyi
 
-> +		rp->unmapped = false;
-> +		goto err_put_shm;
-> +	}
-> +err_restore_direct_map:
-> +	restore_direct_map_dyn_protmem(rp);
->  err_put_shm:
->  	tee_shm_put(rp->protmem);
->  err_null_protmem:
-> @@ -111,7 +141,10 @@ static void release_dyn_protmem(struct optee_protmem_dyn_pool *rp)
->  	gen_pool_destroy(rp->gen_pool);
->  	rp->gen_pool = NULL;
->  
-> -	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
-> +	if (!rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
-> +		restore_direct_map_dyn_protmem(rp);
-> +	else
-> +		rp->unmapped = false;
-
-Ditto, rather:
-
- -	if (!rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
- -		restore_direct_map_dyn_protmem(rp);
- -	else
- -		rp->unmapped = false;
- +	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
- +		/* <warn here for secure world leak> */
- +		rp->protmem = NULL;
- +		return;
- +	}
- +	restore_direct_map_dyn_protmem(rp);
-
-Rest of the OP-TEE changes look good to me.
-
--Sumit
-
--- 
-Sumit Garg <sumit.garg@kernel.org>
