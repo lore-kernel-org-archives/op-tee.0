@@ -2,304 +2,247 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB723606A33F
-	for <op-tee@archiver.kernel.org>; Tue, 22 Dec 2026 16:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6382C606A339
+	for <op-tee@archiver.kernel.org>; Tue, 22 Dec 2026 21:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=GnHAsrgG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Ph3iP9
+	dkim=pass (2048-bit key, unprotected) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=Z5RWSBuo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcORtG59
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 438105035E
-	for <op-tee@archiver.kernel.org>; Tue, 22 Dec 2026 16:40:08 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id A902A5035E
+	for <op-tee@archiver.kernel.org>; Tue, 22 Dec 2026 21:46:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=lists.trustedfirmware.org; s=2024; t=1797957608;
-	bh=4BGXNwZWedu46cK3C41ITeX4hYi/5Odmi5esObPcGok=;
-	h=Date:Subject:To:CC:List-Id:List-Archive:List-Help:List-Owner:
-	 List-Post:List-Subscribe:List-Unsubscribe:From:Reply-To:From;
-	b=GnHAsrgG9HqtAEQ7ZneF51a45WFMEGtRqkMBJkZu1xKuBnXf8cO6alKRJthq0U6X1
-	 OadJvpISx64b0kZyn9Hi1Y2TZEnZYICtsIZ73dc6h2ZHNNTG5Z0hWkKGSC6kXBEDrG
-	 3aBb3sZHbAbcg1fd2yc4q/oPkTeNY9uc0k/F3Q1Q6yIXUmSL06jWmqabpXoIB04dQQ
-	 bATw+a3v4M/tZf166/mH8tF9etwI/vlrI+CznhF/WkYgFONmHBoc+7DBkP3dwycvlL
-	 SRwSqWJlJg4aVI4NticHc2uFzfJl9L+tuU4Xi1RrcH+NmgIEN3f1vK6Jip5rcQqfgB
-	 ewTfwxUt/xmbw==
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id EB257443E6
-	for <op-tee@lists.trustedfirmware.org>; Tue, 22 Dec 2026 16:40:02 +0000 (UTC)
+	d=lists.trustedfirmware.org; s=2024; t=1797976008;
+	bh=ljVMuYabRFlDKINdiltQvufqugf6WDvkoq/qY4yDIB0=;
+	h=Date:To:Subject:References:In-Reply-To:CC:List-Id:List-Archive:
+	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
+	 From:Reply-To:From;
+	b=Z5RWSBuoTrSXZuHMk3Y7BJYGwFT6uL03GhGMj+odteSGuhoUbxVE4ekDhO5FUYUA2
+	 NY4yTsHvCC4hVYraygilNQtLQWI2TKQ+lBS7QOmoX3TrcfxXEL4JqB/LsZz4OwYylY
+	 +/N7l9e7gP0hN6yPx1pH4dcIxzqU9e+7+cBQf7RtiPy2NLW8LmTUeM4iKIWsLriyPm
+	 JFL7Tn1RpQScWXk7qAVuCyCqy7eZW4rbF9yLy2vyq7KXC8SyRdDkcPHiuV9TLn8B0U
+	 upaMUJLrz3X5Nh8BxEll2nhlkwYGV1iwPP2F2tBL74fazLbXOhF08pfAIaKnXW3NoT
+	 iUE/0X00pOe1g==
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 6E4F744F7D
+	for <op-tee@lists.trustedfirmware.org>; Tue, 22 Dec 2026 21:46:43 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Ph3iP9;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcORtG59;
 	dkim-atps=neutral
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 34D1F61D2E;
-	Tue, 22 Dec 2026 16:40:02 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797957601;
-	b=gFpjxCrJDQ5vJPM2yTvLHM5jlv6nCktJDl4IJECgg+g0ezvDPXHAqYXi6YGejtaL4tpw
-	 5dYXLKF2OT82LjkGcCpS+0txic3S+r492iDwGXgg3JHKFPP9Zbso5rRnlPPIPSx6vlJyp
-	 GbZ135PeryxXmdm/uhhtstNQ7MfRC7pGKTDFrFu7+EfMF9txO6Tp9k0PTqM4EtLAeIjAp
-	 QldLn8bFEnf+nxskOspT1PqJHuF2e8N8ps3X2cfRw5R6pSOnVQtQu+V40ySkImvU+G3Wd
-	 gsI1Ut8GxKe65OMC3bj7H2iPJw0+swrWzV58rkT5+++DdpcpjyWj8pW7jl1vxWqX2ag==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797957601;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bDGih+SAw7GT2tZoiPCFGfIHbCESV9HdG46ZCjR1LwY=;
-	b=TMXltfm7UWo1LaI6H5GA45vpiTgcyxvi7tCNWIdZms/mU+a2ULXVLxej/QGG1ivoLKsZ
-	 11A+HWmctv03GwcSOuElApUeSwO8YSTosstkzx8q69y8v4ejcSAtHKjUyIQ9Yw6T1UiC+
-	 yaW/dQs2uyI82qzNzWtVbZ3VlAiCLqp6824KByS5+zd3ARs5d53ikDuD3qQxPijJybDez
-	 DJpG58PTRu9yk6ukc/QEu0a+GgYheJHO+Mh/s8wMvWyIieVxGtujESexpmV7Ay1235fvl
-	 ZFvYkVIYYxF5u7w19Qhug/9gpd/KoxqYjV3IDipk3CS78TowgKsboVx90VGd2dhUg7w==
-ARC-Authentication-Results: i=1; smtp.kernel.org;
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3CC721F000D9;
-	Tue, 22 Dec 2026 16:40:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A849843A5D;
+	Tue, 22 Dec 2026 21:46:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01491F000D9;
+	Tue, 22 Dec 2026 21:46:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797957601;
-	bh=bDGih+SAw7GT2tZoiPCFGfIHbCESV9HdG46ZCjR1LwY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=f3Ph3iP9C1aLvmOJvtVcssFRBlrzxscFr+mgW0gT8EmPD0pS60AFO28fIcvwoZGUH
-	 W4cDUWrd3OfrMEHDTtrrTN2Mnglw1ylVlxW3/aromd5e4pMIFcxIfSpNnxwEy996/j
-	 Ei5yGyBE4AZGdEci8hnMvNDNMheiFie6opo+rhjMNnxNovlAvX01zJU3XT9wWAnxnV
-	 o+7UMeDimOaTPFBq0EMF59dqgvDwX1FMpAuXAh/plhoxLutoHaXZSh/5vN5rDl2Yio
-	 oZIiogziNdl9j0xCxdkiSR+zY+qTPZMvTqIsBs/7ytZPQwbBKzIXU2PCAzxB6X4f+L
-	 WThp8XSqbnRqQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A98CD568AE;
-	Tue, 22 Dec 2026 16:40:00 +0000 (UTC)
-Date: Tue, 22 Dec 2026 18:39:59 +0200
-Subject: [PATCH RFC] tee: qcomtee: Allow shared memory above MAX_PAGE_ORDER
+	s=k20260515; t=1797976002;
+	bh=L1O+YcUKdqBtb96/IZKcc29r04bSKwZbCrDPiez79+I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RcORtG59ZhnkGkt8TB70nlU3hwcetQ+0TyxAz9D7nnS8vHoWKeja80UBvWKHZIyGx
+	 oGkueBoC0i1rO7xqYJJuvUrpijfIZN7MAo+4x4NBSsFquoALcuyxFm+vQasekRZtUL
+	 otVgevvfBISNoC9mqGgmjS5WGeq58vNV68DNfU99GEIqfS4SmU80SxAlcbiIvL8G6P
+	 df3JWDmp2t/AB2z2tIjh8w0lsAx1t289Bp5MaBEpAtJNifxeylH1gpFSxfOu/TClsV
+	 vDmoV5kA8GVSgbgISCUMMtMorFI+FG4p+Z1fYtk8vxA/HP65x9RwgFyBBEZJlpwu0r
+	 0RP4+KPFZyDFg==
+Date: Tue, 22 Dec 2026 21:46:40 +0000
+To: Harshal Dev <harshal.dev@oss.qualcomm.com>
+Subject: Re: [PATCH v3 0/3] Add support for a TEE agnostic Inline Crypto
+ Engine service
+Message-ID: <20261222214640.GD1103432@google.com>
+References: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-fix-qcomtee-contig-v1-1-9714b986324d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMD3bTMCt3C5PzcktRU3eT8vJLMdF1zo1QLM2MDExPLZEMloMaColS
- gKrCh0UpBbs5KsRDB4tKkrNTkEpBxSrW1AH2mC0t7AAAA
-X-Change-ID: 20261220-fix-qcomtee-contig-72e8630449c1
-To: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
- Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797957600; l=5756;
- i=andreilucianbogza@gmail.com; s=20261220; h=from:subject:message-id;
- bh=zYILkX87fvV0JbiTA6kZD+Wk4DkE9JDOqJXs3D7kjwU=;
- b=RcY7XdRs+dfpwu3FERPtvna45ncQDpUb4Ky49AEVlViqouWepHMROEZLXRGbdKa4TEhhTJjD/
- An40s4Is6BYCJwbhbebpspK5Kin0s1/SDOufU/Qw6Fj7gTgmocRttvW
-X-Developer-Key: i=andreilucianbogza@gmail.com; a=ed25519;
- pk=gSjsIM/k6grqTsVb+qCdydHCwYH5Q8QbPmETmkF3BvE=
-X-Endpoint-Received: by B4 Relay for andreilucianbogza@gmail.com/20261220
- with auth_id=1941
-X-Original-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
 X-Rspamd-Action: no action
-X-Spamd-Result: default: False [-6.00 / 15.00];
+X-Spamd-Result: default: False [-8.00 / 15.00];
 	WHITELIST_SPF_DKIM(-3.00)[kernel.org:d:+,kernel.org:s:+];
-	BAYES_HAM(-3.00)[100.00%];
-	FREEMAIL_REPLYTO_NEQ_FROM(2.00)[];
-	ARC_ALLOW(-1.00)[kernel.org:s=arc20260519:i=1];
+	BAYES_HAM(-3.00)[99.99%];
+	DWL_DNSWL_LOW(-1.00)[kernel.org:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[kernel.org,quarantine];
-	R_SPF_ALLOW(-0.20)[+ip4:172.105.4.254];
 	R_DKIM_ALLOW(-0.20)[kernel.org:s=k20260515];
+	R_SPF_ALLOW(-0.20)[+ip4:172.234.252.31];
 	MIME_GOOD(-0.10)[text/plain];
-	TAGGED_FROM(0.00)[andreilucianbogza.gmail.com];
-	RCVD_TLS_LAST(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_DN_SOME(0.00)[];
-	REPLYTO_DOM_NEQ_FROM_DOM(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,lists.trustedfirmware.org,gmail.com];
-	REPLYTO_DOM_NEQ_TO_DOM(0.00)[];
-	ALIAS_RESOLVED(0.00)[];
 	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_TWELVE(0.00)[15];
+	TO_DN_SOME(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[172.234.252.31:from];
+	MISSING_XM_UA(0.00)[];
+	ASN(0.00)[asn:63949, ipnet:172.234.224.0/19, country:SG];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_LAST(0.00)[];
+	ARC_NA(0.00)[];
+	NEURAL_HAM(-0.00)[-0.995];
+	FROM_HAS_DN(0.00)[];
 	FROM_EQ_ENVFROM(0.00)[];
-	FREEMAIL_REPLYTO(0.00)[gmail.com];
-	NEURAL_HAM(-0.00)[-1.000];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	DWL_DNSWL_BLOCKED(0.00)[kernel.org:dkim];
-	DKIM_TRACE(0.00)[kernel.org:+];
-	ASN(0.00)[asn:63949, ipnet:172.105.0.0/19, country:SG];
-	HAS_REPLYTO(0.00)[andreilucianbogza@gmail.com]
+	DKIM_TRACE(0.00)[kernel.org:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: EB257443E6
-X-Spamd-Bar: ------
-Message-ID-Hash: WBC2A6FZMUMTCG6GXCWZ74PUQZJXIRRO
-X-Message-ID-Hash: WBC2A6FZMUMTCG6GXCWZ74PUQZJXIRRO
-X-MailFrom: devnull+andreilucianbogza.gmail.com@kernel.org
+X-Rspamd-Queue-Id: 6E4F744F7D
+X-Spamd-Bar: -------
+Message-ID-Hash: G777BH3SZYHFO7F32RGLK2PMKPZDJLNX
+X-Message-ID-Hash: G777BH3SZYHFO7F32RGLK2PMKPZDJLNX
+X-MailFrom: ebiggers@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
-CC: linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org, Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+CC: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Neeraj Soni <neeraj.soni@oss.qualcomm.com>, Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Sumit Garg <sumit.garg@oss.qualcomm.com>, Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>, Jens Wiklander <jens.wiklander@oss.qualcomm.com>, Basant Kumar <basantk@qti.qualcomm.com>, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org, op-tee@lists.trustedfirmware.org
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/WBC2A6FZMUMTCG6GXCWZ74PUQZJXIRRO/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/G777BH3SZYHFO7F32RGLK2PMKPZDJLNX/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
 List-Post: <mailto:op-tee@lists.trustedfirmware.org>
 List-Subscribe: <mailto:op-tee-join@lists.trustedfirmware.org>
-From: Andrei-Lucian Bogza via B4 Relay via OP-TEE <op-tee@lists.trustedfirmware.org>
-Reply-To: andreilucianbogza@gmail.com, Andrei-Lucian Bogza via B4 Relay <devnull+andreilucianbogza.gmail.com@kernel.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+From: Eric Biggers via OP-TEE <op-tee@lists.trustedfirmware.org>
+Reply-To: Eric Biggers <ebiggers@kernel.org>
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-
-QTEE takes a memory object as one physically contiguous range, which the
-driver registers as an SHM bridge. TEE_IOC_SHM_ALLOC buffers therefore
-come from tee_dyn_shm_alloc_helper() and alloc_pages_exact(), which
-cannot serve anything above MAX_PAGE_ORDER, 4 MiB with 4K pages.
-
-The QSEECom compatible app loader takes the whole trusted application
-image in one memory object, so an application larger than that cannot be
-loaded: the allocation fails with -ENOMEM.
-
-Take buffers above MAX_PAGE_ORDER from alloc_contig_pages(). Smaller
-buffers keep the page allocator path. Without CONFIG_CONTIG_ALLOC the
-large request still fails with -ENOMEM, as before.
-
-Signed-off-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
----
-A trusted application larger than 4 MiB cannot be loaded through the
-qcomtee driver: the QSEECom compatible app loader wants the whole image
-in one memory object, and TEE_IOC_SHM_ALLOC cannot allocate more than
-MAX_PAGE_ORDER. The fingerprint application of the Motorola Edge 50 Pro
-(SM7550) is 15 MB.
-
-This patch takes such buffers from alloc_contig_pages(). It works on the
-phone, but I am not sure it is the allocator you want, hence the RFC.
-The questions I have:
-
-1. alloc_contig_pages() can fail once memory is fragmented. For an
-   application loaded at boot that has not been a problem here, but it
-   is not a guarantee. Is that acceptable, or should large buffers come
-   from a reserved CMA region?
-
-2. Should this be in tee_dyn_shm_alloc_helper() instead of the qcomtee
-   pool, so that other users of the helper get it too?
-
-3. Or should user space allocate the buffer from a CMA dma-heap and pass
-   it with TEE_IOC_SHM_REGISTER_FD? As far as I can see that does not
-   work for qcomtee today: a memory object needs shm->paddr, which
-   tee_shm_register_fd() only fills in for the TEE's own heaps.
-
-For reference, this is what I found in the sources Motorola published
-for this phone (release U2UM34.27-38-5: kernel, device tree and the
-securemsm drivers). The device tree reserves two reusable CMA regions,
-24 MiB and 32 MiB, and exposes them as the "qcom,qseecom" and
-"qcom,qseecom-ta" dma-heaps. The qseecom driver takes the application
-image as a dma-buf fd from user space. The in-kernel loader in smcinvoke
-takes its buffer from the SHM bridge pool, which is 4 MiB by default.
-That looks like option 3 with a reserved region, although I cannot see
-which heap the closed user space actually uses.
-
-A request above MAX_PAGE_ORDER currently also triggers the page
-allocator warning; that is addressed separately in [1].
-
-Tested on a Motorola Edge 50 Pro with v7.4-rc5 plus SM7550 support that
-is not upstream yet: the 15 MB application loads through
-TEE_IOC_SHM_ALLOC and the app loader, and fingerprint unlock works.
-Built with W=1, with and without CONFIG_CONTIG_ALLOC.
-
-The patch and this text were written with the help of an AI coding
-assistant (Claude, from Anthropic). I reviewed and tested them.
-
-[1] https://lore.kernel.org/r/20261026150345.284404-1-g.osokin@auroraos.dev
----
- drivers/tee/qcomtee/shm.c | 59 ++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 58 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/tee/qcomtee/shm.c b/drivers/tee/qcomtee/shm.c
-index b67909ef3f46..e0ba6e084da6 100644
---- a/drivers/tee/qcomtee/shm.c
-+++ b/drivers/tee/qcomtee/shm.c
-@@ -114,15 +114,72 @@ static int qcomtee_shm_unregister(struct tee_context *ctx, struct tee_shm *shm)
- 	return 0;
- }
- 
-+/*
-+ * QTEE takes a memory object as one physically contiguous range. A buffer
-+ * above MAX_PAGE_ORDER, e.g. a trusted application image passed to an app
-+ * loader, cannot come from the page allocator, so take it from the
-+ * contiguous memory allocator.
-+ */
-+#ifdef CONFIG_CONTIG_ALLOC
-+static int qcomtee_shm_alloc_contig(struct tee_shm *shm, size_t size)
-+{
-+	unsigned long nr_pages = PFN_UP(size);
-+	struct page *page;
-+	int ret;
-+
-+	page = alloc_contig_pages(nr_pages, GFP_KERNEL | __GFP_NOWARN,
-+				  numa_node_id(), NULL);
-+	if (!page)
-+		return -ENOMEM;
-+
-+	shm->kaddr = page_address(page);
-+	shm->paddr = page_to_phys(page);
-+	shm->size = nr_pages * PAGE_SIZE;
-+	memset(shm->kaddr, 0, shm->size);
-+
-+	ret = qcomtee_shm_register(shm->ctx, shm, NULL, nr_pages,
-+				   (unsigned long)shm->kaddr);
-+	if (ret) {
-+		free_contig_range(page_to_pfn(page), nr_pages);
-+		shm->kaddr = NULL;
-+	}
-+
-+	return ret;
-+}
-+
-+static void qcomtee_shm_free_contig(struct tee_shm *shm)
-+{
-+	qcomtee_shm_unregister(shm->ctx, shm);
-+	free_contig_range(PHYS_PFN(shm->paddr), PFN_DOWN(shm->size));
-+	shm->kaddr = NULL;
-+}
-+#else
-+static int qcomtee_shm_alloc_contig(struct tee_shm *shm, size_t size)
-+{
-+	return -ENOMEM;
-+}
-+
-+static void qcomtee_shm_free_contig(struct tee_shm *shm)
-+{
-+}
-+#endif
-+
- static int pool_op_alloc(struct tee_shm_pool *pool, struct tee_shm *shm,
- 			 size_t size, size_t align)
- {
-+	if (get_order(size) > MAX_PAGE_ORDER)
-+		return qcomtee_shm_alloc_contig(shm, size);
-+
- 	return tee_dyn_shm_alloc_helper(shm, size, align, qcomtee_shm_register);
- }
- 
- static void pool_op_free(struct tee_shm_pool *pool, struct tee_shm *shm)
- {
--	tee_dyn_shm_free_helper(shm, qcomtee_shm_unregister);
-+	/* shm->size is the request rounded up to a page: the same order. */
-+	if (get_order(shm->size) > MAX_PAGE_ORDER)
-+		qcomtee_shm_free_contig(shm);
-+	else
-+		tee_dyn_shm_free_helper(shm, qcomtee_shm_unregister);
- }
- 
- static void pool_op_destroy_pool(struct tee_shm_pool *pool)
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261220-fix-qcomtee-contig-72e8630449c1
-
-Best regards,
---  
-Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+On Tue, Dec 22, 2026 at 12:07:42PM +0530, Harshal Dev wrote:
+> Qualcomm platforms such as the IQ-9075 EVK now boot with both Qualcomm Trusted
+> Execution Environment (QTEE) and OP-TEE [1]. However, the Qualcomm Inline
+> Crypto Engine (ICE) driver currently only makes SCM calls into QTEE. With the
+> arrival of ICE support on OPTEE [2,3] for Qualcomm platforms, there is a need
+> for TrustZone (TZ) agnostic APIs which re-direct the call to the correct TZ at
+> runtime to request programming of the secure interfaces on the ICE hardware
+> block.
+>     
+> This patch series adds such TZ agnostic APIs to the ICE driver for requesting
+> secure services from either QTEE or OP-TEE depending on whether an SCM driver
+> back-end or a TEE client driver back-end is available at runtime.
+> 
+> The ICE driver is an independent platform driver which polls on the
+> availability of a TEE interface (SCM driver) before checking if the ICE secure
+> service is supported by QTEE by querying qcom_scm_is_available(). The TEE
+> subsystem currently does not provide any equivalent function for querying the
+> availability of a TEE interface, i.e. whether QCOMTEE or OPTEE have probed.
+> Thus, this series also adds support for a tee_find_device() function to the TEE
+> subsystem to enable drivers such as ICE to query the availability of a particular
+> TEE interface. Without the introduction of tee_find_device() the ICE driver
+> would indefinitely defer probe until the OPTEE ICE Pseudo TA becomes available
+> on the TEE bus implying that for OPTEE builds without the ICE PTA enabled, the
+> dependent UFS/SDHC storage driver will fail to come online.
+> 
+> The TEE bus based client driver for ICE introduced in this series has an ABI
+> with OP-TEE that is 1-1 identical with the SCM driver's ICE ABI with QTEE.
+> This is because both TEEs implement logically similar drivers with the exception
+> that OP-TEE currently does not have Hardware Key Manager v2 support and so the
+> inline encryption functionality with OP-TEE is currently limited to Qualcomm
+> platforms with only Hardware Key Manager v1.
+> 
+> Validation:
+> This series has been validated by attempting file system encryption via the
+> fscrypt tool on LeMans IQ-9075 EVK device which boots with OP-TEE and Kodiak
+> Rb3Gen2 device which boots with QTEE.
+> 
+> Merge Strategy:
+> All patches in this series except one touch Qualcomm firmware and soc drivers.
+> Hence, it should go via the QCOM-SoC tree. Request the TEE subsystem maintainers
+> to provide an Acknowledgement for this.
+> 
+> [1] https://ldts.github.io/qcom-buildroot/index.html
+> [2] https://github.com/OP-TEE/optee_os/pull/7906 (In review)
+> [3] https://github.com/OP-TEE/optee_os/pull/8137 (Draft, depends on PR#7906)
+> 
+> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
+> ---
+> Changes in v3:
+> - Removed circular dependency between ICE and ICE_TEE_SERVICE driver by
+>   directly exporting the required functions from ICE_TEE_SERVICE.
+> - Dropped patches 2 and 6 which introduced function pointer registration
+>   to qcom_scm and created circular dependency.
+> - Removed module_platform_driver() from qcom_ice_tee.c to avoid breaking
+>   modular builds.
+> - Fixed qcom_ice_tz_is_available() to use || instead of & which could have
+>   broken ICE on platforms with QTEE.
+> - Moved away from registering "optee" device on the platform bus via a
+>   tee_platform_device_register() API since it wasn't an acceptable
+>   abstraction and wasn't compatible with FF-A ABI.
+> - Introduced tee_find_device() function to the TEE subsystem to query the
+>   availability of a particular TEE back-end device.
+> - Updated qcom_ice_tee_wrapped_key_call() to avoid repeated tee_shm_va()
+>   calls and double clearing of out_buf.
+> - Link to v2: https://lore.kernel.org/r/20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com
+> 
+> Changes in v2:
+> - Merged the furnctionality of the middleware ICE service into the ICE
+>   driver as requested by Eric.
+> - Introduced tee_platform_device_register() to fix the issue of indefinite
+>   probe defer in the ICE driver when ICE PTA is not enabled in OPTEE as
+>   pointed out by Eric.
+> - Fixed type "Psuedo" in ICE TEE back-end commit.
+> - Fixed space based indentation with tab in ICE back-end Kconfig.
+> - Ensure tee_shm_get_va() failure is checked and ERR_PTR() returned.
+> - Validate out_shm size everywhere in qcom_ice_tee.c
+> - Zero the memory holding the key when TEE invoke call fails.
+> - Check failure from qcom_ice_tz_ops_register() during probe.
+> - Cross-check out_size and lt_key_size in qcom_ice_tee_generate_key().
+> - Always return 0 when qcom_ice_tee_probe() is success.
+> - Did not collect tags from Abel since significant rework undertaken.
+> - Link to v1: https://lore.kernel.org/r/20261021-ice-migrate-tee-svc-v1-0-b035be7aab0a@oss.qualcomm.com
+> 
+> ---
+> Harshal Dev (3):
+>       drivers: tee: Add tee_find_device() to check for a TEE dev
+>       firmware: qcom: Add a TEE bus based ICE back-end
+>       soc: qcom: ice: Migrate to the TZ agnostic ICE APIs
+> 
+>  MAINTAINERS                                |   8 +
+>  drivers/firmware/qcom/Kconfig              |  10 +
+>  drivers/firmware/qcom/Makefile             |   1 +
+>  drivers/firmware/qcom/qcom_ice_tee.c       | 396 +++++++++++++++++++++++++++++
+>  drivers/soc/qcom/Kconfig                   |   1 +
+>  drivers/soc/qcom/ice.c                     | 142 +++++++++--
+>  drivers/tee/tee_core.c                     |  18 ++
+>  include/linux/firmware/qcom/qcom_ice_tee.h |  32 +++
+>  include/linux/tee_drv.h                    |  17 ++
+>  9 files changed, 604 insertions(+), 21 deletions(-)
+> ---
+> base-commit: 8f7df005a7564bd7ffa75da9c3085d5b996f1e16
+> change-id: 20261021-ice-migrate-tee-svc-a5cd6959ae36
 
 
+I still don't understand why we need a separate TEE client driver here.
+
+As I suggested on v2, why can't qcom_ice call tee_client_open_context()
+and tee_client_open_session() directly and keep the TEE context and
+session in struct qcom_ice?
+
+The OP-TEE code can live in a separate source file compiled into
+qcom_ice, similar to how drivers/nvmem/stm32-romem.c handles its OP-TEE
+backend.
+
+That avoids adding tee_find_device(), avoids 'select QCOM_ICE_TEE'
+ignoring CONFIG_TEE dependencies, removes the global __ice_tee pointer,
+and eliminates synchronizing probe and removal between two separate
+drivers.
+
+In particular, tee_find_device() does not actually solve the probe
+ordering problem.  OP-TEE calls tee_device_register() before
+optee_enumerate_devices(), so tee_find_device() can succeed before
+qcom_ice_tee has probed. 
+
+Opening the ICE PTA session directly from qcom_ice avoids depending on
+enumeration altogether.
+
+Jens and Sumit, would that direct approach be acceptable from the TEE
+side?
+
+If so, the remaining question is how to distinguish OP-TEE not having
+probed yet from OP-TEE not being present at all, so we neither disable
+ICE prematurely nor defer storage probing forever. 
+
+For DT-based OP-TEE, stm32-romem.c checks for an enabled
+"linaro,optee-tz" DT node and defers only when it is present.
+
+Would checking DT for "linaro,optee-tz" and "qcom,scm" be sufficient for
+the platforms this series targets, or do we also need to handle FF-A
+OP-TEE without a DT node?
+
+- Eric
