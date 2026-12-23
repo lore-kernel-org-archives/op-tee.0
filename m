@@ -2,361 +2,170 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62025606A31A
-	for <op-tee@archiver.kernel.org>; Wed, 23 Dec 2026 06:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215E8606A339
+	for <op-tee@archiver.kernel.org>; Wed, 23 Dec 2026 11:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WmRmmgp1;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aQtWtlHD
+	dkim=pass (2048-bit key, unprotected) header.d=lists.trustedfirmware.org header.i=@lists.trustedfirmware.org header.a=rsa-sha256 header.s=2024 header.b=fNT57l/E;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT2azQcP
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id A820945495
-	for <op-tee@archiver.kernel.org>; Wed, 23 Dec 2026 06:24:12 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 668F450356
+	for <op-tee@archiver.kernel.org>; Wed, 23 Dec 2026 11:22:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=lists.trustedfirmware.org; s=2024; t=1798024939;
+	bh=ZFnCXdFni8Jfk1L6j/gvsm7EeBRmOVqg0RLDCfHQZ5U=;
+	h=To:Subject:Date:CC:List-Id:List-Archive:List-Help:List-Owner:
+	 List-Post:List-Subscribe:List-Unsubscribe:From:Reply-To:From;
+	b=fNT57l/Eey3Boymt/lKnrpABsDBfkPHdCZjg7F9x7+QHQrgHXUnh7t4E2whA6Mr2N
+	 RAs/6Ril8T12WZuDKUaCwQonNA61F+VeWMIuQHZzR2HHEYDwkTdp+tht757UAR38AX
+	 3LoIMMGmYUPC+5opqMbXp02nm5D407Xj2ponA9THZ0TQL0wFNgiUqYvMhADL4xY2pl
+	 LRIVqyTPHkat+pUN+NDt87KFx5T0AwBwnIAmC4sCbMicnXvC7jUvMxOC4RZOb7eQ8N
+	 qvcN0dYMekf8HTGhOS0vcAXPXcPGj7czYiHkiFw5/6CedPE3LScagLg0HYEVmbgg+R
+	 dfZR0lwTB072g==
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id A179440AB7
+	for <op-tee@lists.trustedfirmware.org>; Wed, 23 Dec 2026 11:22:11 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (2048-bit key; unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WmRmmgp1;
-	dkim=pass (2048-bit key; unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aQtWtlHD;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT2azQcP;
 	dkim-atps=neutral
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 0A16345495
-	for <op-tee@lists.trustedfirmware.org>; Wed, 23 Dec 2026 06:23:58 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41Ks61584868
-	for <op-tee@lists.trustedfirmware.org>; Wed, 23 Dec 2026 06:23:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	q+8tT+/pWs39+5IiXvT07oxzM05o9oWYXj1luUwkWFI=; b=WmRmmgp14WswnxSM
-	r6/SGc5bX8dXioOIHE8uPVvuhMsZhYhJIB2MXZWym3Nmed7sCg9ZWxkBou6ZKZpX
-	puNs0SNl3/XbGB+y08JR9vc/N44rMFOO+Ifo+OWQ2rNGMuP7Eztu7DCDYgXNcgnD
-	UldLVuJh3Uiyw6bowyneGx7AyijiReC2F1V7dJLWAHDk3PipwEm6ZRmLlt4ZH2yk
-	oxoahvR2QKyjk2x7P8/7oGQp6qRz2KMlXH90wiYmV9JYp7+v/nOl+7KemGehm65l
-	v8Cq0kif/Ztc4BqVB0ndpguFn14rVnA8HzH4WXxlPwNi1v1nAlW9WxklC33K1u3K
-	1eB+kA==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqwacabyr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <op-tee@lists.trustedfirmware.org>; Wed, 23 Dec 2026 06:23:57 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e28c8219d9so1272148b3a.2
-        for <op-tee@lists.trustedfirmware.org>; Tue, 22 Dec 2026 22:23:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798007037; x=1798611837; darn=lists.trustedfirmware.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=q+8tT+/pWs39+5IiXvT07oxzM05o9oWYXj1luUwkWFI=;
-        b=aQtWtlHD75lvbQz3E5uuZhh7FZ2RgK2DTubCNTzpk2/l/wuhyzeXzrNqEJ1TMla2NA
-         t3tVDEH3fthXRjC14BTcC0OMN+6moYv4NHl0uUEXBFrFjQ3yVIcrKRDuPo1/kupa6EbH
-         1AIfxtngtWu5FSV35NqFRGxDMdMLWVoFsIZRD6CCb95BzTx+tbFv0X/A6HHiKNLyC0BJ
-         xPDxfZ/AgnZRs6h47dab/TWBv+Evm481c0DjwdkUHDV7avFnaq0o8Buf+6Ygyq2gIx+B
-         OmnxNPPYKgpnuqI9kPtIt9VmHWhTvIxsqG+6fmlCEETfK3PYVU7cW34RU4ekaWOZ3zIs
-         EEGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798007037; x=1798611837;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=q+8tT+/pWs39+5IiXvT07oxzM05o9oWYXj1luUwkWFI=;
-        b=OX5aeGOu5X2mwusGOx0TJJGhybvkYwjCTqDuyudxoHx+RoRZoUJhwzJeFFBvIQv799
-         nze+yvYB1DahGXTYqRXQrVp2pXA6Q0SgMVnzp6IoGvs/ioH4bXBlK/LvdgYa2bYRpfKr
-         fGUhz5LJof7O8KWlNobu057AMOHBwxu84vlYpdF9/JFgNHMrQ3Jv2H3GrKC9VFLahj12
-         xv+O6di5mzpPyiga4eBzTPAfEDc6ze2uDjtsqyTbYWyBcAXaXIEoZYxQBniTYOQpWm1a
-         5BzXAQA19kMgU4Aafw6mrz/yqtrqqdNVuQP2s7f6N0xCwV5kOTLvehYB9s0DsgQaqo4T
-         0f2g==
-X-Forwarded-Encrypted: i=1; AL+hErGByQnTpryvDZI/Jb8cNLZ7DuJyZaTcwxNRI/bX48rGGp4On1krUexT3gpphzbkeGIoBeNNKcM=@lists.trustedfirmware.org
-X-Gm-Message-State: AB4q+uEFkz6EXRQdNTfzc1UdAM2rDulNwHp9CT17CoLGvCcVkcxahnpV
-	ZeFSBLw8+0CCbGRGHbla3fUbDE571ZEA8hwIsJIl4a7H1lWdw2OBOvLkkSAH6SFzh7Jvy1lGl3g
-	7HY8VRUH5tLBzrpzP9lxeJfjZJq/HfHU1/S9jQC7xhYfQXgqE4CkX8ISWH3lTul1AvfCU2y3U
-X-Gm-Gg: AZFdTZe1hx8F+4DHgVM87rzG549UyjGDLN8Am2ZzsJx1RwlGgwHAy1w2HwqFBsErutl
-	DCjSx7k6b/vtmt0bYbw10dcOUhaUwb28pumm123GvuKJsZy0sO0stu8da7PTslSIj4j5fMhC5Mf
-	uXw9gV2QRtnvPmck2v5TMQcO6JXquyLnJLINBVW8nINQb1KzGROsZMbYyj2Luvg1/XzWTzRzKKd
-	2t90OzKQYt9Tmb66dsmv49HTONACoQ5GgGvbjCtJLRCZICqV1OGtRMPQF4c7KR2y1JvlZIUsVYX
-	pRXoSNAsXmntmmE1Za71p5yYwPuh7aTo+pPNU3+dvJUhaQvqXColQ5VT6MYc+bQAEUsYEkTFAAZ
-	WL8a1F21/dpiucWu8I531JTljUgJ8fg72R8rdvod67n26qxxdEzRHBn2vOdIwvIk+0B/m0voPkm
-	UpSUiY/kLY1Q==
-X-Received: by 2002:a05:6a00:4214:b0:8e3:8263:7cd9 with SMTP id d2e1a72fcca58-8f274d9ea17mr3713598b3a.15.1798007036752;
-        Tue, 22 Dec 2026 22:23:56 -0800 (PST)
-X-Received: by 2002:a05:6a00:4214:b0:8e3:8263:7cd9 with SMTP id d2e1a72fcca58-8f274d9ea17mr3713578b3a.15.1798007036102;
-        Tue, 22 Dec 2026 22:23:56 -0800 (PST)
-Received: from [10.218.26.96] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462529bbsm9961918b3a.23.2026.12.22.22.23.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 22:23:55 -0800 (PST)
-Message-ID: <85ada4e3-e0b6-41a9-a851-3d1bf4e057c1@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 11:53:49 +0530
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 20A04609FC;
+	Wed, 23 Dec 2026 11:22:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAD4C1F000D9;
+	Wed, 23 Dec 2026 11:22:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798024930;
+	bh=IErD7/vQzsBPbBGKy6ge6w4bpz9nPJufGSDXf52rM6k=;
+	h=From:To:Cc:Subject:Date;
+	b=kT2azQcP5dWv96bwXAU/SU7YtEINO3ZTtrTR0O/Ft///KjB6HLOPzIQM7GRq8wqXO
+	 tLQn9ewAwA6V9eCTnpEj8dfuXJy4XcucT6o76Syors258FOCUaYHC8T+sZFVX7eSjP
+	 Xrh8OMz5HmgGSwgiUjLDoQBU5ik2UiXSgsysZYhHuFn7oXPqw+z8dDLw8Ord8pwRxf
+	 1eotLdGcWCjsFikJWTswhXiEFCeVU0o/c8IHOoNSgxu1xWUSdA89DDmgS5BZm3La5l
+	 30HbbjrEbjcBimpZ6PESd4y/HbIcXzF758PrNAJkL9Y6TAWYG6ZyMrEj9fV5wssmt7
+	 VPGK9rtdNrIAw==
+To: lee@kernel.org
+Subject: [PATCH v2 00/10] tee: Fix validation, refcounting, and lifecycle issues
+Date: Wed, 23 Dec 2026 11:20:27 +0000
+Message-ID: <20261223112206.439748-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] Add support for a TEE agnostic Inline Crypto
- Engine service
-To: Eric Biggers <ebiggers@kernel.org>
-References: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
- <20261222214640.GD1103432@google.com>
-Content-Language: en-US
-From: Harshal Dev <harshal.dev@oss.qualcomm.com>
-Organization: Qualcomm
-In-Reply-To: <20261222214640.GD1103432@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: BYHAWEZguG_oNzE1wUr4QTYYW_oecfSa
-X-Authority-Analysis: v=2.4 cv=dqZOmFg4 c=1 sm=1 tr=0 ts=6b2b68fd cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=_EMmJvYMAAAA:8 a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=0JFt0dRqzOEzqAnLYVwA:9 a=qcg49hLlgF0N60+LroqrWnV/Vu4=:19 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22 a=emCv1hD2LFd8cNRmW21v:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyMyBTYWx0ZWRfXzQFO4OSrUSnx
- F570cIQ21Ixq6dpOvAqyAQXKkqO2KeUt9Apcqj6NuX9AF4aZSUWlY8YaiJp9Pg4zTek5b3g1Ric
- 3obpLTvs9CTvu2ipFlasTp0hoOMGhLGNRpel2WA+Gw+XGagJU8+ZvdKrkjYzgDdEZrQPsDuafMN
- GPSJktvp+UUXsRj7xqWHTMPYpoe7MebVQEYbzKbGJZ6xr3KQJW5l8LT25iXFd8mSyinBJCxU1qf
- ebazw7tALmoHXTv1YVhfCfg+iTFSsZrWwbYQD0HpwN01rTyYdx2ViJzPTu5L6IDH4yNI5+kyY+b
- aWeUpBObrrNSAytaZlDBCKQ3jRQUPki50Bb/50xYMPcNJBcKrKZq5UDuipJP+6KxcBviK1ceP4J
- GXXk7Ou+maahXUM49HOmyCWnU+51S3x0EXJo+m5UyzP3lNbxksAgW1b25NB7Di2acI1kL6AVeIY
- Aqh4ZptRwb29P6A44iQ==
-X-Proofpoint-ORIG-GUID: BYHAWEZguG_oNzE1wUr4QTYYW_oecfSa
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyMyBTYWx0ZWRfX3+dYow+ZNGEo
- XQcUHk7Vx7xMpvHum0SSc5UcQ3lLHhdk6ar6NdhwsPTc4UvKzm/ZN9iYSfy8QVmCPtZ/o/0lOgn
- zylxiFblxDRYu6Z/xHzfoRAqS8A9kgM=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 adultscore=0
- priorityscore=1501 suspectscore=0 bulkscore=0 clxscore=1015
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230023
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Rspamd-Action: no action
-X-Spamd-Result: default: False [-6.00 / 15.00];
-	BAYES_HAM(-3.00)[100.00%];
-	DWL_DNSWL_MED(-2.00)[qualcomm.com:dkim];
-	DMARC_POLICY_ALLOW(-0.50)[oss.qualcomm.com,none];
-	R_DKIM_ALLOW(-0.20)[qualcomm.com:s=qcppdkim1,oss.qualcomm.com:s=google];
-	R_SPF_ALLOW(-0.20)[+ip4:205.220.168.131];
+X-Spamd-Result: default: False [-7.00 / 15.00];
+	WHITELIST_SPF_DKIM(-3.00)[kernel.org:d:+,kernel.org:s:+];
+	BAYES_HAM(-3.00)[99.99%];
+	MID_CONTAINS_FROM(1.00)[];
+	DWL_DNSWL_LOW(-1.00)[kernel.org:dkim];
+	DMARC_POLICY_ALLOW(-0.50)[kernel.org,quarantine];
+	R_SPF_ALLOW(-0.20)[+ip4:172.105.4.254];
+	R_DKIM_ALLOW(-0.20)[kernel.org:s=k20260515];
 	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
 	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[12];
 	ARC_NA(0.00)[];
-	HAS_ORG_HEADER(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[15];
 	MIME_TRACE(0.00)[0:+];
-	ASN(0.00)[asn:26211, ipnet:205.220.168.0/24, country:US];
-	NEURAL_HAM(-0.00)[-0.974];
-	RCVD_IN_DNSWL_NONE(0.00)[209.85.210.198:received];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
+	ASN(0.00)[asn:63949, ipnet:172.105.0.0/19, country:SG];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	NEURAL_HAM(-0.00)[-0.999];
+	DNSWL_BLOCKED(0.00)[172.105.4.254:from];
 	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	DNSWL_BLOCKED(0.00)[205.220.168.131:from];
+	FREEMAIL_CC(0.00)[vger.kernel.org,javigon.com,oss.qualcomm.com,ti.com,canonical.com,kernel.org,lists.trustedfirmware.org,gmail.com];
 	RCVD_TLS_LAST(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[op-tee@lists.trustedfirmware.org];
-	RCVD_COUNT_THREE(0.00)[4];
-	DKIM_TRACE(0.00)[qualcomm.com:+,oss.qualcomm.com:+]
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DKIM_TRACE(0.00)[kernel.org:+]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 0A16345495
+X-Rspamd-Queue-Id: A179440AB7
 X-Spamd-Bar: ------
-Message-ID-Hash: K2KRVSBEMVYIVW2CAAGI5LYJ6WEYOWEA
-X-Message-ID-Hash: K2KRVSBEMVYIVW2CAAGI5LYJ6WEYOWEA
-X-MailFrom: harshal.dev@oss.qualcomm.com
+Message-ID-Hash: PMRC27R6NLXAIHHVPAOGUBVLMMYKAEYQ
+X-Message-ID-Hash: PMRC27R6NLXAIHHVPAOGUBVLMMYKAEYQ
+X-MailFrom: lee@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0; nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size; news-moderation; no-subject; digests; suspicious-header
-CC: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Neeraj Soni <neeraj.soni@oss.qualcomm.com>, Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Sumit Garg <sumit.garg@oss.qualcomm.com>, Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>, Jens Wiklander <jens.wiklander@oss.qualcomm.com>, Basant Kumar <basantk@qti.qualcomm.com>, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org, op-tee@lists.trustedfirmware.org
+CC: linux-kernel@vger.kernel.org, =?UTF-8?q?Javier=20Gonz=C3=A1lez?= <javier@javigon.com>, Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, Andreas Dannenberg <dannenberg@ti.com>, Aristo Chen <aristo.chen@canonical.com>, Jens Wiklander <jenswi@kernel.org>, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, Rodrigo Zaiden <rodrigoffzz@gmail.com>, Sumit Garg <sumit.garg@kernel.org>, Ulf Hansson <ulfh@kernel.org>
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/K2KRVSBEMVYIVW2CAAGI5LYJ6WEYOWEA/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/PMRC27R6NLXAIHHVPAOGUBVLMMYKAEYQ/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
 List-Post: <mailto:op-tee@lists.trustedfirmware.org>
 List-Subscribe: <mailto:op-tee-join@lists.trustedfirmware.org>
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+From: Lee Jones via OP-TEE <op-tee@lists.trustedfirmware.org>
+Reply-To: Lee Jones <lee@kernel.org>
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Eric,
-
-On 23-12-2026 03:16 am, Eric Biggers wrote:
-> On Tue, Dec 22, 2026 at 12:07:42PM +0530, Harshal Dev wrote:
->> Qualcomm platforms such as the IQ-9075 EVK now boot with both Qualcomm Trusted
->> Execution Environment (QTEE) and OP-TEE [1]. However, the Qualcomm Inline
->> Crypto Engine (ICE) driver currently only makes SCM calls into QTEE. With the
->> arrival of ICE support on OPTEE [2,3] for Qualcomm platforms, there is a need
->> for TrustZone (TZ) agnostic APIs which re-direct the call to the correct TZ at
->> runtime to request programming of the secure interfaces on the ICE hardware
->> block.
->>     
->> This patch series adds such TZ agnostic APIs to the ICE driver for requesting
->> secure services from either QTEE or OP-TEE depending on whether an SCM driver
->> back-end or a TEE client driver back-end is available at runtime.
->>
->> The ICE driver is an independent platform driver which polls on the
->> availability of a TEE interface (SCM driver) before checking if the ICE secure
->> service is supported by QTEE by querying qcom_scm_is_available(). The TEE
->> subsystem currently does not provide any equivalent function for querying the
->> availability of a TEE interface, i.e. whether QCOMTEE or OPTEE have probed.
->> Thus, this series also adds support for a tee_find_device() function to the TEE
->> subsystem to enable drivers such as ICE to query the availability of a particular
->> TEE interface. Without the introduction of tee_find_device() the ICE driver
->> would indefinitely defer probe until the OPTEE ICE Pseudo TA becomes available
->> on the TEE bus implying that for OPTEE builds without the ICE PTA enabled, the
->> dependent UFS/SDHC storage driver will fail to come online.
->>
->> The TEE bus based client driver for ICE introduced in this series has an ABI
->> with OP-TEE that is 1-1 identical with the SCM driver's ICE ABI with QTEE.
->> This is because both TEEs implement logically similar drivers with the exception
->> that OP-TEE currently does not have Hardware Key Manager v2 support and so the
->> inline encryption functionality with OP-TEE is currently limited to Qualcomm
->> platforms with only Hardware Key Manager v1.
->>
->> Validation:
->> This series has been validated by attempting file system encryption via the
->> fscrypt tool on LeMans IQ-9075 EVK device which boots with OP-TEE and Kodiak
->> Rb3Gen2 device which boots with QTEE.
->>
->> Merge Strategy:
->> All patches in this series except one touch Qualcomm firmware and soc drivers.
->> Hence, it should go via the QCOM-SoC tree. Request the TEE subsystem maintainers
->> to provide an Acknowledgement for this.
->>
->> [1] https://ldts.github.io/qcom-buildroot/index.html
->> [2] https://github.com/OP-TEE/optee_os/pull/7906 (In review)
->> [3] https://github.com/OP-TEE/optee_os/pull/8137 (Draft, depends on PR#7906)
->>
->> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
->> ---
->> Changes in v3:
->> - Removed circular dependency between ICE and ICE_TEE_SERVICE driver by
->>   directly exporting the required functions from ICE_TEE_SERVICE.
->> - Dropped patches 2 and 6 which introduced function pointer registration
->>   to qcom_scm and created circular dependency.
->> - Removed module_platform_driver() from qcom_ice_tee.c to avoid breaking
->>   modular builds.
->> - Fixed qcom_ice_tz_is_available() to use || instead of & which could have
->>   broken ICE on platforms with QTEE.
->> - Moved away from registering "optee" device on the platform bus via a
->>   tee_platform_device_register() API since it wasn't an acceptable
->>   abstraction and wasn't compatible with FF-A ABI.
->> - Introduced tee_find_device() function to the TEE subsystem to query the
->>   availability of a particular TEE back-end device.
->> - Updated qcom_ice_tee_wrapped_key_call() to avoid repeated tee_shm_va()
->>   calls and double clearing of out_buf.
->> - Link to v2: https://lore.kernel.org/r/20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com
->>
->> Changes in v2:
->> - Merged the furnctionality of the middleware ICE service into the ICE
->>   driver as requested by Eric.
->> - Introduced tee_platform_device_register() to fix the issue of indefinite
->>   probe defer in the ICE driver when ICE PTA is not enabled in OPTEE as
->>   pointed out by Eric.
->> - Fixed type "Psuedo" in ICE TEE back-end commit.
->> - Fixed space based indentation with tab in ICE back-end Kconfig.
->> - Ensure tee_shm_get_va() failure is checked and ERR_PTR() returned.
->> - Validate out_shm size everywhere in qcom_ice_tee.c
->> - Zero the memory holding the key when TEE invoke call fails.
->> - Check failure from qcom_ice_tz_ops_register() during probe.
->> - Cross-check out_size and lt_key_size in qcom_ice_tee_generate_key().
->> - Always return 0 when qcom_ice_tee_probe() is success.
->> - Did not collect tags from Abel since significant rework undertaken.
->> - Link to v1: https://lore.kernel.org/r/20261021-ice-migrate-tee-svc-v1-0-b035be7aab0a@oss.qualcomm.com
->>
->> ---
->> Harshal Dev (3):
->>       drivers: tee: Add tee_find_device() to check for a TEE dev
->>       firmware: qcom: Add a TEE bus based ICE back-end
->>       soc: qcom: ice: Migrate to the TZ agnostic ICE APIs
->>
->>  MAINTAINERS                                |   8 +
->>  drivers/firmware/qcom/Kconfig              |  10 +
->>  drivers/firmware/qcom/Makefile             |   1 +
->>  drivers/firmware/qcom/qcom_ice_tee.c       | 396 +++++++++++++++++++++++++++++
->>  drivers/soc/qcom/Kconfig                   |   1 +
->>  drivers/soc/qcom/ice.c                     | 142 +++++++++--
->>  drivers/tee/tee_core.c                     |  18 ++
->>  include/linux/firmware/qcom/qcom_ice_tee.h |  32 +++
->>  include/linux/tee_drv.h                    |  17 ++
->>  9 files changed, 604 insertions(+), 21 deletions(-)
->> ---
->> base-commit: 8f7df005a7564bd7ffa75da9c3085d5b996f1e16
->> change-id: 20261021-ice-migrate-tee-svc-a5cd6959ae36
-> 
-> 
-> I still don't understand why we need a separate TEE client driver here.
-> 
-> As I suggested on v2, why can't qcom_ice call tee_client_open_context()
-> and tee_client_open_session() directly and keep the TEE context and
-> session in struct qcom_ice?
-> 
-> The OP-TEE code can live in a separate source file compiled into
-> qcom_ice, similar to how drivers/nvmem/stm32-romem.c handles its OP-TEE
-> backend.
-
-Answered last.
-
-> 
-> That avoids adding tee_find_device(), avoids 'select QCOM_ICE_TEE'
-> ignoring CONFIG_TEE dependencies, removes the global __ice_tee pointer,
-> and eliminates synchronizing probe and removal between two separate
-> drivers.
-> 
-> In particular, tee_find_device() does not actually solve the probe
-> ordering problem.  OP-TEE calls tee_device_register() before
-> optee_enumerate_devices(), so tee_find_device() can succeed before
-> qcom_ice_tee has probed. 
-> 
-> Opening the ICE PTA session directly from qcom_ice avoids depending on
-> enumeration altogether.
->
-
-Even though the way stm32-romem.c is doing it seems to work, it has exactly
-the same problem that you and Sashiko pointed out here with the current
-implementation of tee_find_device(). A race condition bug.
-
-stm32_bsec_optee_ta_open() defers probe until the tee_client_open_context()
-is able to find the OPTEE device via the same class_find_device() that
-tee_find_device() uses. And so it's possible that even though
-tee_client_open_context() succeeds, the STM32MP BSEC PTA has not yet been
-enumerated on the TEE bus (equivalent to qcom_ice_tee being probed), and so
-stm32_bsec_ta_open_session() could fail even though the PTA is available
-in the OPTEE build flashed on the device, just not yet enumerated.
-So the same race exists.
-
-The correct solution here I believe is to change the implementation of
-tee_find_device() to return a device (or true) only after both the OPTEE
-driver and all the PTAs for it have been enumerated. This ensures that
-tee_client_open_session() reliably fails only when the PTA is not present
-and that it doesn't race with tee_client_open_context().
- 
-> Jens and Sumit, would that direct approach be acceptable from the TEE
-> side?
-> 
-> If so, the remaining question is how to distinguish OP-TEE not having
-> probed yet from OP-TEE not being present at all, so we neither disable
-> ICE prematurely nor defer storage probing forever. 
-> 
-> For DT-based OP-TEE, stm32-romem.c checks for an enabled
-> "linaro,optee-tz" DT node and defers only when it is present.
-> 
-> Would checking DT for "linaro,optee-tz" and "qcom,scm" be sufficient for
-> the platforms this series targets, or do we also need to handle FF-A
-> OP-TEE without a DT node?
-
-I was not aware that a driver like stm32-romem.c existed. But based on this
-discussion it is clear that it has a race condition bug. If we re-implement
-tee_find_device() the way I suggested, we can fix the race condition in this
-driver as well. :)
-
-On the point of merging the qcom_ice_tee.c code into qcom_ice, it can be
-done as you suggested. We can directly call tee_find_device() first and then
-tee_client_open_*() APIs like stm32-romem.c, and move away from the
-independent TEE client driver model if Sumit and Jens are on-board as well.
-
-Regards,
-Harshal
-
-> 
-> - Eric
-
+VGhlc2UgaXNzdWVzIHdlcmUgcmVwb3J0ZWQgYnkgU2FzaGlrby4NCg0KVGhpcyBzZXJpZXMgcmVz
+b2x2ZXMgdGVuIGlzc3VlcyBhY3Jvc3MgdGhlIFF1YWxjb21tIFRFRSwgT1AtVEVFLCBhbmQNCmNv
+cmUgVEVFIGRyaXZlcnMgY292ZXJpbmcgaW5wdXQgcGFyYW1ldGVyIHZhbGlkYXRpb24sIG9iamVj
+dCByZWZlcmVuY2UNCmxlYWtzLCBRVEVFIG1lc3NhZ2UgYnVmZmVyIGJvdW5kcyBjaGVja3MsIHBy
+b2JlIHJlZ2lzdHJhdGlvbiBvcmRlcmluZywNCndvcmtxdWV1ZSBsaWZlY3ljbGUgdGVhcmRvd24s
+IGR5bmFtaWMgcHJvdG1lbSBwb29sIHJlZmNvdW50aW5nLCBETUENCmFsbG9jYXRpb24gb3ZlcmZs
+b3cgY2hlY2tzLCBhbmQgTlVMTCBzaGFyZWQtbWVtb3J5IGhhbmRsaW5nLg0KDQp2MSA9PiB2MjoN
+CiAtIFJlYmFzZSBvbnRvIGxhdGVzdCBsaW51eC1uZXh0DQogLSBDb2xsZWN0IEFja2VkLWJ5IGFu
+ZCBSZXZpZXdlZC1ieSB0YWdzIGZyb20gU3VtaXQgR2FyZyBvbiBwYXRjaGVzIDEsDQogICAyLCA1
+LCBhbmQgNyAoZHJvcCB2MSBSZXZpZXdlZC1ieSBvbiBwYXRjaGVzIDQgYW5kIDggZm9sbG93aW5n
+IHJld29yaykNCiAtIERyb3AgdjEgcGF0Y2ggOSAob3B0ZWVfbm90aWZfd2FpdCgpIGNsZWFudXAp
+IHBlciBTdW1pdCBHYXJnDQogLSBxY29tdGVlIChwYXRjaCAzKTogZHJvcCB0aGUgcmVkdW5kYW50
+IHFjb210ZWVfbXNnX2FyZ3MoKSBjaGVjaywNCiAgIHNuYXBzaG90IG1zZy0+Y291bnRzIGFuZCBz
+aGFyZWQtbWVtb3J5IG9mZnNldC9zaXplL29iamVjdC1JRCBmaWVsZHMNCiAgIHdpdGggUkVBRF9P
+TkNFKCksIGFuZCB2YWxpZGF0ZSBhc3luYyBidWZmZXIgb2Zmc2V0cywgb2JqZWN0IGNvdW50cywN
+CiAgIGFuZCBjb25zdW1lZCBzaXplcyBpbiBxY29tdGVlX2dldF9hc3luY19idWZmZXIoKSwgYXN5
+bmNfcmVsZWFzZSgpLA0KICAgYW5kIHFjb210ZWVfZmV0Y2hfYXN5bmNfcmVxcygpDQogLSBxY29t
+dGVlIChwYXRjaCA0KTogc3luY2hyb25pc2UgZHJpdmVyIHRlYXJkb3duIGFnYWluc3QgcmFjaW5n
+IHVzZXINCiAgIG9wZW5zIHdpdGggcWNvbXRlZS0+Y3R4X2xvY2svY2xvc2luZywgaG9sZCBhIHJl
+ZmNvdW50IG9uIHFjb210ZWUtPmN0eA0KICAgYWNyb3NzIHVzZXIgY29udGV4dHMsIGRlc3Ryb3kg
+cWNvbXRlZS0+d3EgYWZ0ZXIgdW5yZWdpc3RlciwgYW5kDQogICBkb2N1bWVudCB0aGUgbmV3IHN0
+cnVjdCBmaWVsZHMgaW4ga2VybmVsLWRvYw0KIC0gb3B0ZWUgKHBhdGNoIDYpOiBtb3ZlIElOSVRf
+V09SSygmb3B0ZWUtPnNjYW5fYnVzX3dvcmssIC4uLikgaW50bw0KICAgcHJvYmUgYmVmb3JlIHRl
+ZV9kZXZpY2VfcmVnaXN0ZXIoKSBhbmQgY2FsbCBkaXNhYmxlX3dvcmtfc3luYygpIGF0DQogICB0
+aGUgc3RhcnQgb2Ygb3B0ZWVfc21jX3JlbW92ZSgpIGFuZCBvcHRlZV9mZmFfcmVtb3ZlKCkgYmVm
+b3JlIFNITQ0KICAgY2FjaGUgLyBhc3luYyBub3RpZmljYXRpb24gdGVhcmRvd24NCiAtIHRlZSAv
+IG9wdGVlIChwYXRjaCA4KToga2VlcCBtaW5fc2l6ZSBhcyB1NjQgaW4gZ2V0X3Byb3RtZW1fY29u
+ZmlnKCkNCiAgIGFuZCBvcHRlZV9wcm90bWVtX2FsbG9jX2R5bl9wb29sKCksIHZhbGlkYXRlIGFn
+YWluc3QgemVybyBhbmQNCiAgIFNJWkVfTUFYIC0gKFBBR0VfU0laRSAtIDEpLCBhbmQgcm91bmQg
+dXAgd2l0aCBESVZfUk9VTkRfVVAoKSBzbw0KICAgbm9uLXplcm8gc3ViLXBhZ2UgcmVxdWVzdHMg
+c3VjY2VlZCBvbiAxNksvNjRLIHBhZ2Uga2VybmVscw0KIC0gdGVlIC8gb3B0ZWUgKHBhdGNoZXMg
+OS0xMCk6IHNwbGl0IHRoZSBOVUxMIHRlZV9zaG0gZ3VhcmQgaW4NCiAgIHRlZV9zaG1fZ2V0X3Zh
+KCkgYW5kIHRoZSBSUE1CIFJQQyBlcnJvci1jaGVjayBmaXggaW50byB0d28gc2VwYXJhdGUNCiAg
+IGNvbW1pdHMgd2l0aCBkaXN0aW5jdCBGaXhlcyB0YWdzDQoNCkNjOiAiSmF2aWVyIEdvbnrDoWxl
+eiIgPGphdmllckBqYXZpZ29uLmNvbT4NCkNjOiBBbWlycmV6YSBaYXJyYWJpIDxhbWlycmV6YS56
+YXJyYWJpQG9zcy5xdWFsY29tbS5jb20+DQpDYzogQW5kcmVhcyBEYW5uZW5iZXJnIDxkYW5uZW5i
+ZXJnQHRpLmNvbT4NCkNjOiBBcmlzdG8gQ2hlbiA8YXJpc3RvLmNoZW5AY2Fub25pY2FsLmNvbT4N
+CkNjOiBKZW5zIFdpa2xhbmRlciA8amVuc3dpQGtlcm5lbC5vcmc+DQpDYzogbGludXgtYXJtLW1z
+bUB2Z2VyLmtlcm5lbC5vcmcNCkNjOiBvcC10ZWVAbGlzdHMudHJ1c3RlZGZpcm13YXJlLm9yZw0K
+Q2M6IFJvZHJpZ28gWmFpZGVuIDxyb2RyaWdvZmZ6ekBnbWFpbC5jb20+DQpDYzogU3VtaXQgR2Fy
+ZyA8c3VtaXQuZ2FyZ0BrZXJuZWwub3JnPg0KQ2M6IFVsZiBIYW5zc29uIDx1bGZoQGtlcm5lbC5v
+cmc+DQoNCkxlZSBKb25lcyAoMTApOg0KICB0ZWU6IHFjb210ZWU6IFZhbGlkYXRlIGFsbCBwYXJh
+bWV0ZXJzIGZvciBURUVfT0JKUkVGX05VTEwgY3JlZGVudGlhbHMNCiAgdGVlOiBxY29tdGVlOiBS
+ZWxlYXNlIGlucHV0IG9iamVjdHMgcmF0aGVyIHRoYW4gaW5wdXQgYnVmZmVycyBvbiBlcnJvcg0K
+ICB0ZWU6IHFjb210ZWU6IFZhbGlkYXRlIFFURUUgbWVzc2FnZSBidWZmZXIgb2Zmc2V0cyBhbmQg
+c2l6ZXMNCiAgdGVlOiBxY29tdGVlOiBEZWZlciB0ZWVfZGV2aWNlX3JlZ2lzdGVyKCkgdW50aWwg
+cHJvYmUgaW5pdGlhbGlzYXRpb24NCiAgICBjb21wbGV0ZXMNCiAgdGVlOiBxY29tdGVlOiBSZWxl
+YXNlIGNhbGxiYWNrIGlucHV0IG9iamVjdCByZWZlcmVuY2VzIG9uIGVhcmx5IGludm9rZQ0KICAg
+IHZhbGlkYXRpb24gZXJyb3JzDQogIHRlZTogb3B0ZWU6IEluaXRpYWxpc2Ugc2Nhbl9idXNfd29y
+ayBpbiBwcm9iZSBhbmQgY2FuY2VsIGl0IG9uIHJlbW92YWwNCiAgdGVlOiBvcHRlZTogU2VyaWFs
+aXNlIGR5bmFtaWMgcHJvdG1lbSBwb29sIHRlYXJkb3duIHdpdGgNCiAgICByZWZjb3VudF9kZWNf
+YW5kX211dGV4X2xvY2soKQ0KICB0ZWU6IFJlamVjdCB6ZXJvIG9yIG92ZXJmbG93aW5nIHBhZ2Vf
+Y291bnQgaW4gdGVlX3NobV9hbGxvY19kbWFfbWVtKCkNCiAgdGVlOiBHdWFyZCBhZ2FpbnN0IE5V
+TEwgc2htIGluIHRlZV9zaG1fZ2V0X3ZhKCkNCiAgdGVlOiBvcHRlZTogQ2hlY2sgdGVlX3NobV9n
+ZXRfdmEoKSBlcnJvcnMgaW4NCiAgICBoYW5kbGVfcnBjX2Z1bmNfcnBtYl9mcmFtZXMoKQ0KDQog
+ZHJpdmVycy90ZWUvb3B0ZWUvY29yZS5jICAgICAgICAgIHwgIDMgKy0NCiBkcml2ZXJzL3RlZS9v
+cHRlZS9mZmFfYWJpLmMgICAgICAgfCAgNCArKw0KIGRyaXZlcnMvdGVlL29wdGVlL29wdGVlX3By
+aXZhdGUuaCB8ICAxICsNCiBkcml2ZXJzL3RlZS9vcHRlZS9wcm90bWVtLmMgICAgICAgfCAyMyAr
+KysrLS0tLQ0KIGRyaXZlcnMvdGVlL29wdGVlL3JwYy5jICAgICAgICAgICB8ICA0ICsrDQogZHJp
+dmVycy90ZWUvb3B0ZWUvc21jX2FiaS5jICAgICAgIHwgIDQgKysNCiBkcml2ZXJzL3RlZS9xY29t
+dGVlL2FzeW5jLmMgICAgICAgfCA3MSArKysrKysrKysrKysrKysrKysrLS0tLQ0KIGRyaXZlcnMv
+dGVlL3Fjb210ZWUvY2FsbC5jICAgICAgICB8IDUyICsrKysrKysrKysrKystLS0tDQogZHJpdmVy
+cy90ZWUvcWNvbXRlZS9jb3JlLmMgICAgICAgIHwgOTMgKysrKysrKysrKysrKysrKysrKysrKysr
+LS0tLS0tLQ0KIGRyaXZlcnMvdGVlL3Fjb210ZWUvcWNvbXRlZS5oICAgICB8ICA4ICsrKw0KIGRy
+aXZlcnMvdGVlL3RlZV9zaG0uYyAgICAgICAgICAgICB8IDE1ICsrKy0tDQogMTEgZmlsZXMgY2hh
+bmdlZCwgMjE4IGluc2VydGlvbnMoKyksIDYwIGRlbGV0aW9ucygtKQ0KDQotLSANCjIuOTguMC5y
+YzIuMzA3LmcyNDRiNTZkYmE4LWdvb2cNCg0K
