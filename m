@@ -2,71 +2,70 @@ Received: from lists.trustedfirmware.org (lists.trustedfirmware.org [18.214.241.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E6D606A31F
-	for <op-tee@archiver.kernel.org>; Tue, 29 Dec 2026 09:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4F4606A31F
+	for <op-tee@archiver.kernel.org>; Tue, 29 Dec 2026 09:04:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SE2sp/hU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQ9I8pRR
 Received: from lists.trustedfirmware.org (localhost [127.0.0.1])
-	by lists.trustedfirmware.org (Postfix) with ESMTP id 8535150389
-	for <op-tee@archiver.kernel.org>; Tue, 29 Dec 2026 09:03:40 +0000 (UTC)
+	by lists.trustedfirmware.org (Postfix) with ESMTP id 2150A5038A
+	for <op-tee@archiver.kernel.org>; Tue, 29 Dec 2026 09:04:10 +0000 (UTC)
 Authentication-Results: lists.trustedfirmware.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SE2sp/hU;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQ9I8pRR;
 	dkim-atps=neutral
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
-	by lists.trustedfirmware.org (Postfix) with ESMTPS id 6177144FAA
-	for <op-tee@lists.trustedfirmware.org>; Fri, 25 Dec 2026 23:12:45 +0000 (UTC)
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-33e5ae86ff2so867067eec.0
-        for <op-tee@lists.trustedfirmware.org>; Fri, 25 Dec 2026 15:12:45 -0800 (PST)
+Received: from mail-dl2-f10.google.com (mail-dl2-f10.google.com [74.125.229.138])
+	by lists.trustedfirmware.org (Postfix) with ESMTPS id 8F8E840AAE
+	for <op-tee@lists.trustedfirmware.org>; Sat, 26 Dec 2026 00:08:08 +0000 (UTC)
+Received: by mail-dl2-f10.google.com with SMTP id a92af1059eb24-1b56273f6d0so963275c88.1
+        for <op-tee@lists.trustedfirmware.org>; Fri, 25 Dec 2026 16:08:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798240364; x=1798845164; darn=lists.trustedfirmware.org;
+        d=gmail.com; s=20260707; t=1798243687; x=1798848487; darn=lists.trustedfirmware.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=913b4U+rVMg7bP6UZ+LyQKp4iDPnLz9lVo1/axJQYdA=;
-        b=SE2sp/hUhtCHIyslrTTu/MIdM9knhdtQ6MNwbwXtaSGAJo7fLoycXvs3NeG5dVTtxu
-         GSuSjSIVqWm4tKTNMUdVPhFEiAf0Ptsz2bVo2IY+sxBL82OcOJIYUZ/eRoynoPgtqVrV
-         ztW+PKggCKCHQZYq8g6JFeavcFfMtJTBhuBbx26ANHIhllI+mnuir4RUKGFoW69oXvgm
-         Gu2CCwj6Su2iEdA0dHN5SBUAkoitD4rDl186P3heXnuzfjCGXQVzzq+L1vOqf3WuRTAJ
-         ymMPoebvHQFUQ5ZQmgRfSIZhgEl/F451/tdC3/alcoEaujwElP9rA45gGMUx+nV6Gt3o
-         HkYQ==
+        bh=M3gwZq5KHtokE9i4dQmHFY3V7LwX79n1aE9umiuzmLo=;
+        b=pQ9I8pRRgUovluqYsE/wfAAAYv2PZ7dzEuGf5P7LxL0WshpENWnRc4SKPSjn6LAZvj
+         i2qwT3pCnor4Qy3KLyLUnnzx+FCO498lhVsd7Tm3EGoX4LhHsYifi45arFTQLEzfaJlI
+         QjYq4CQKcNFjntQVYY4WAGcGrYpnVaMFHXvi4KbOoQOeoySLHfCJOb/q8zkZ+E0+lceU
+         ysqozsksVnx08RDyOuW7nsfMYHAOd7dRQ+zzlz97Rfad2L6/qQYidVdFb1jvWbHCsS3y
+         X3TaqQ5p5E5ZNbV79THozqOu0lCuKslDPFr/pJKmvXbQkPLxgoQkFBFEcD6TSKUAqFwe
+         QLiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798240364; x=1798845164;
+        d=1e100.net; s=20260707; t=1798243687; x=1798848487;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=913b4U+rVMg7bP6UZ+LyQKp4iDPnLz9lVo1/axJQYdA=;
-        b=Txofv/Y+lfzUdvMCOci56rLB/FjaFzyx4C2H6zyY1mo8Oyw+JxlVPpNkk6tTS1CrXt
-         6PamykEWfpgSKZ+0TBwi1wKJ8mneNoz0iE6DhqRac/G4icZzHg0gI4WG9WYr+d7f40dG
-         m906bgQkO8OCe7DJWaHsjcGkDiNVSyCETkr4LYyG4EHGVRjnfnnH7okSlXfvUWEPkJy2
-         9xMXkUBhx8uSctN+9sa0mT3+olsIAdm61wqcr8GRQaCAB2NU1X6PncXnttEk3uni1I9w
-         6/htc5hHVzEissPP5p/v9ZTZ6o8gfJ1E7fp+XQh/h/JPfJU/NCLnWV4EbocAmfoSDoSO
-         42Uw==
-X-Forwarded-Encrypted: i=1; AL+hErEIhoOx7S2LuNPRz9Ts2XH9OBME+8GpJHNr34UU2Pue2L+FF5uQpe5yBpNFoF70q8v42bJIN+A=@lists.trustedfirmware.org
-X-Gm-Message-State: AB4q+uGGCECU5TguE7sZsSLOs470NQVZK615TWXvfX3JIy1obJ4Na0Os
-	ocPhfEHxawyddrDVEyd/6OGKj50T8vcFCAuZj4usHmLxEyJAOuECLoh9
-X-Gm-Gg: AZFdTZe4vQk+afsnCuy3nAYynQGccRuCW6Eqi3w8J0FwZ3xW6027s5RMkQghTcTIqnE
-	pNaiBGWe4P4e0PL2fLnZPAcsTRcZ2y1vIvuKqvkTXEazcERGQnMZ5LN+KoMuUHMRle7EuoavODz
-	XxWBXFXkFjrNJOWWs9DRZGKzDc+kH28wzpxa8o7zKsemvHcHnBzX5f1KeVSqGHY+pQWytrE2v98
-	RZy7fd2QSq5DgHCrzUFY7O8L95hf0x/zKXpVs3SnrigYcY+h7S2Vphw8w8fp5eoA6rLjr9HliYU
-	9BodVXkIZ2fh+a4mqUOLcJV4kM0CMI4XVEJnkYRcxhiq2Bd6gOHxoFLDbhAJNMQk+GoxIMKttM5
-	WdpaOJJXSrUVxdYsEJRULMQzXUfDsje3+uSZ5NdMuaLcNtJx/ZpvDSOpPnlaWkN9liK5cAXQtNr
-	2d+EjfZIVNpoDwedepQ0cTh6Rmn//PDWt25I1VsJwSs67CZ/68d7eUJ+8wZDO/xf7purpDju/Yn
-	jzI00CInXSlU3dFeGNQnHYfwv/dj6ELMVUwLllIcYtRNM9pkPpDPfEF1SXjIiQzqrWA2C2ipHhk
-	2A5qB0XPRf0yomRtkqZlvnW50eJIAV1bGWnbKd3tAytyKzWmUhxHU716etuvFOq6XaqgLBz5a10
-	M6oSRhVnG6LPGCDY7PcCjTqjNSNkUaGtnGOY4CpxnNbIIhPC7vprpJ7LG1WR4dKDR77t9kPPPW9
-	PV7hsc0YO1ttPqftSAfE0=
-X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr17215086eec.17.1798240364222;
-        Fri, 25 Dec 2026 15:12:44 -0800 (PST)
+        bh=M3gwZq5KHtokE9i4dQmHFY3V7LwX79n1aE9umiuzmLo=;
+        b=Y7OVCtaLaFTtD5CYJd4LaSdvFqsN6Msf01FHMJf+CgwohUK2GdRIssnsryPn+gaoxv
+         t16oTlVQiBvooOzS36arYYWQ+xswnD27w4ocGM38u9mLMgvezaw+X5Npk+yKi6dhmuw8
+         KYIljNRyb+QDFIsXUA2ItvccMNV0mnwl3e8AetwEQRRhs+vvqjzpyCgl+HJBAZ4N8klb
+         Rdlu+Q/YdyGIWsCWSXPEfR4q88YhoG8CjyXi0PA7IMw7MLhDCxwlj+m08Oup4UICb91j
+         VMrIZqdSEptUCEb6X3bablAxnhgHRY4lSR0j/LbFjCa6mk7rkzNWxPZ4Y5LGKpo80bR3
+         sShg==
+X-Forwarded-Encrypted: i=1; AL+hErGK1HpIxgzRkQ6/jjliIF2+HNhnQWoGfaXCkEfGd4pfGqMBQ0LyA+n4U4I9Eyl7CWyZpj2KzO4=@lists.trustedfirmware.org
+X-Gm-Message-State: AB4q+uENzak/DRzZOnGqbVQ6NH1I5QlTg3b4WXMOGjcJq0o9WBXU8XoA
+	8XnLX11W0xyNYZDaFD7nYITap49wM2DzYKfpGbuJcrxwhJ4nlqz41nHY
+X-Gm-Gg: AZFdTZePAVJ1fZlJ5h98WQy0vZhvr7GseFI6odzHWKawIcJpTezt5QTeAXBNWyXENO6
+	37FQiDAmQNdkNC+DgVEMpsX88LEzHmYlt44uV9tXmY1EfCP0fqa9axJFi7JWm8htMGM5M32v6Vl
+	CyjYBKU9aPSYYa0FbiK0wAxXrM6hgCbaJ2REYVF6MhlOpu1qcNLXQC8RdZuBMEYdwfLQcKlQr0K
+	HwK6u3VohDaFqiTq67fCqbeOPmaDZ8M8zQm7uJ0JiL3CTE4VmBar2KGCW25zOp4BcBCjGfK4rug
+	F65tuJ34RX4y7CBhei8F2KPhwb2ODYqsSF1h1doQ1LqD+duNbA02vmd3h+r/mRKyOhdUFWhk6yh
+	lVopOrcJm4lh0Hko6So7ezQt0Oiv2rszeCfBxKPeFbfLoW+XvUisOhd7EjgSrjdU/hvOgvMhsOx
+	lY9VaPnV8M8SQMghOpPOD+fcWW0pxHlfHknH4uuvWXoyCcreiGQDcGJrN0hyNLTZV8HidVJkVuo
+	2n3bSOPNUmv/oQ98AfAQudmFSkVgPB1T4Wec6s7KWG8gCtoneg78YdveG5YEjkZBsOR5Z8Ajnjr
+	94gQH7jXqyQFhC3VqB1RKA4ZAeDg1hGAzcZFbpf3gyhKQgzcXuHpbuIrnCh1eflXu2Sj7YXolat
+	PCTd1MF5YrzHe53jvS9bNQDR+V2Zwe3Xj/v16W80NUEMJ+Lr0AntdObdfvykGhxPmD/JcOlryh1
+	R2sZ0NmBbM+Y1LS3CJO6s=
+X-Received: by 2002:a05:7300:2d07:b0:38d:1577:6877 with SMTP id 5a478bee46e88-38d15778dfamr11847833eec.12.1798243687437;
+        Fri, 25 Dec 2026 16:08:07 -0800 (PST)
 Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm28373076eec.23.2026.12.25.15.12.43
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm28231361eec.28.2026.12.25.16.08.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:12:43 -0800 (PST)
+        Fri, 25 Dec 2026 16:08:07 -0800 (PST)
 From: Hungyu Lin <dennylin0707@gmail.com>
-To: Balint Dobszay <balint.dobszay@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
+To: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
 	Jens Wiklander <jenswi@kernel.org>
-Subject: [PATCH] tee: tstee: reject an invoke request without parameters
-Date: Fri, 25 Dec 2026 23:12:24 +0000
-Message-ID: <20261225231224.25818-1-dennylin0707@gmail.com>
+Subject: [PATCH] tee: qcomtee: user: reject a response to a release request
+Date: Sat, 26 Dec 2026 00:07:50 +0000
+Message-ID: <20261226000750.58504-1-dennylin0707@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -83,37 +82,37 @@ X-Spamd-Result: default: False [-2.50 / 15.00];
 	FREEMAIL_ENVFROM(0.00)[gmail.com];
 	FREEMAIL_FROM(0.00)[gmail.com];
 	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_CC(0.00)[kernel.org,lists.trustedfirmware.org,lists.infradead.org,vger.kernel.org,gmail.com];
+	FREEMAIL_CC(0.00)[kernel.org,vger.kernel.org,lists.trustedfirmware.org,gmail.com];
 	TO_DN_SOME(0.00)[];
 	ARC_NA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	DKIM_TRACE(0.00)[gmail.com:+];
 	ASN(0.00)[asn:15169, ipnet:74.125.0.0/16, country:US];
 	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[74.125.229.9:from];
+	DNSWL_BLOCKED(0.00)[74.125.229.138:from];
 	RCVD_COUNT_TWO(0.00)[2];
 	FROM_EQ_ENVFROM(0.00)[];
 	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	PREVIOUSLY_DELIVERED(0.00)[op-tee@lists.trustedfirmware.org];
-	RCPT_COUNT_SEVEN(0.00)[9];
-	NEURAL_HAM(-0.00)[-0.994];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	NEURAL_HAM(-0.00)[-0.991];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RWL_MAILSPIKE_POSSIBLE(0.00)[74.125.229.9:from];
+	RWL_MAILSPIKE_POSSIBLE(0.00)[74.125.229.138:from];
 	FROM_HAS_DN(0.00)[]
 X-Rspamd-Server: lists.trustedfirmware.org
-X-Rspamd-Queue-Id: 6177144FAA
+X-Rspamd-Queue-Id: 8F8E840AAE
 X-Spamd-Bar: --
 X-MailFrom: dennylin0707@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-op-tee.lists.trustedfirmware.org-0
-Message-ID-Hash: 52243EQXXN54RM3M2XFPVGMP44SQZPVU
-X-Message-ID-Hash: 52243EQXXN54RM3M2XFPVGMP44SQZPVU
+Message-ID-Hash: GI3ITD2R7GJUQJ6JJ6DQB4Y47DICWKT4
+X-Message-ID-Hash: GI3ITD2R7GJUQJ6JJ6DQB4Y47DICWKT4
 X-Mailman-Approved-At: Tue, 29 Dec 2026 09:00:08 +0000
-CC: Sumit Garg <sumit.garg@kernel.org>, op-tee@lists.trustedfirmware.org, trusted-services@lists.trustedfirmware.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, dennylin0707@gmail.com
+CC: Sumit Garg <sumit.garg@kernel.org>, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org, dennylin0707@gmail.com
 X-Mailman-Version: 3.3.5
 Precedence: list
 List-Id: <op-tee.lists.trustedfirmware.org>
-Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/52243EQXXN54RM3M2XFPVGMP44SQZPVU/>
+Archived-At: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/message/GI3ITD2R7GJUQJ6JJ6DQB4Y47DICWKT4/>
 List-Archive: <https://lists.trustedfirmware.org/archives/list/op-tee@lists.trustedfirmware.org/>
 List-Help: <mailto:op-tee-request@lists.trustedfirmware.org?subject=help>
 List-Owner: <mailto:op-tee-owner@lists.trustedfirmware.org>
@@ -127,35 +126,40 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tstee_invoke_func() reads the shared memory ID and the request length
-from param[0], but it never checks arg->num_params. When TEE_IOC_INVOKE
-is called with num_params set to 0, tee_ioctl_invoke() does not allocate
-the parameter array and passes NULL to the driver. If the session is
-valid, this leads to a NULL pointer dereference.
+qcomtee_user_object_release() queues a request to tell the supplicant that
+an object has been released. No one waits for the response, so the
+completion in this request is never initialized. However,
+qcomtee_user_object_submit() only looks up the request by its ID and then
+calls complete() on it. A supplicant that answers a release request with
+TEE_IOC_SUPPL_SEND while it is still queued makes complete() use the
+uninitialized completion, which crashes the kernel.
 
-To fix this, return -EINVAL when there are no parameters.
+To fix this, return -EINVAL for a release request and leave it in the
+queue, so that the supplicant can still receive it.
 
-Fixes: c835e5a3153c ("tee: tstee: Add Trusted Services TEE driver")
+Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
- drivers/tee/tstee/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/tee/qcomtee/user_obj.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/tee/tstee/core.c b/drivers/tee/tstee/core.c
-index 79ae5d161638..1415673e7874 100644
---- a/drivers/tee/tstee/core.c
-+++ b/drivers/tee/tstee/core.c
-@@ -172,6 +172,9 @@ static int tstee_invoke_func(struct tee_context *ctx,
- 	u64 handle;
- 	u16 opcode;
+diff --git a/drivers/tee/qcomtee/user_obj.c b/drivers/tee/qcomtee/user_obj.c
+index ff424fc364b5..e5efd8a6afb6 100644
+--- a/drivers/tee/qcomtee/user_obj.c
++++ b/drivers/tee/qcomtee/user_obj.c
+@@ -671,6 +671,11 @@ int qcomtee_user_object_submit(struct tee_context *ctx,
+ 	/* See comments for reqs_lock in qcomtee_user_object_select(). */
+ 	guard(mutex)(&ctxdata->reqs_lock);
  
-+	if (!arg->num_params)
++	/* RELEASE does not require any response. */
++	ureq = idr_find(&ctxdata->reqs_idr, req_id);
++	if (ureq && ureq->op == QCOMTEE_MSG_OBJECT_OP_RELEASE)
 +		return -EINVAL;
 +
- 	xa_lock(&ctxdata->sess_list);
- 	sess = xa_load(&ctxdata->sess_list, arg->session);
- 
+ 	ureq = ureq_dequeue(ctxdata, req_id);
+ 	if (!ureq)
+ 		return -EINVAL;
 -- 
 2.43.0
 
